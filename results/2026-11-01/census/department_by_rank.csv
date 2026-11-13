@@ -1,0 +1,9 @@
+dept_category,Professor,Associate professor,Assistant professor,Lecturer,Research assistant
+Agriculture & forestry,1,1,1,2,0
+Bioengineering & biotechnology,13,18,12,1,8
+Computer science & informatics,23,21,28,1,9
+"Mathematics, statistics & physical sciences",5,3,3,0,0
+Medicine & pharmacy,11,11,10,1,7
+"Molecular biology, genetics & biology",15,6,12,1,4
+Other,0,1,2,5,0
+Other engineering,12,5,8,2,1

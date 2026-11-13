@@ -1,0 +1,789 @@
+%% Generated numbers: python -m mbt.numbers. Do not type numbers by hand.
+%% References: python tools/journal_bibs.py writes refs_bib.bib from refs.bib.
+\PassOptionsToPackage{numbers,square,sort&compress}{natbib}
+\RequirePackage{silence}% the journal class loads subfloat, subfig and appendix, whose warnings concern the class
+\WarningsOff[subfloat,subfig,appendix]
+\documentclass[webpdf,contemporary,large]{oup-authoring-template}
+\usepackage{iftex}
+\ifPDFTeX% pdfLaTeX (Overleaf): Turkish letters as single glyphs, so the PDF text can be searched and copied
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}% Latin Modern, the font of the XeLaTeX build
+\fi
+\usepackage{microtype}% fewer overfull and loose lines
+\usepackage{bookmark}% PDF outline without level warnings
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }% the class's script font at every size it uses
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6>rsfs5<6-8>rsfs7<8->rsfs10}{}
+\makeatletter\let\@author\@empty\makeatother% the class appends authors to LaTeX's "no author" default
+\usepackage{booktabs,xcolor,xurl}
+\input{numbers.tex}
+\newcommand{\figdir}{../results/\SnapshotLabel/figures}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\journaltitle{Briefings in Bioinformatics}
+\DOI{DOI HERE}
+\copyrightyear{2026}
+\pubyear{2026}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Review}
+\firstpage{1}
+
+\title[Mapping Bioinformatics in T\"urkiye]{Mapping Bioinformatics in T\"urkiye: A Network-Based Review of Researchers, Institutions, and Research Themes}
+\author[1]{Mustafa Eren Ko\c{c}}
+\author[1,$\ast$]{Ali \c{C}akmak}
+\authormark{Ko\c{c} and \c{C}akmak}
+\address[1]{\orgdiv{Department of Computer Engineering}, \orgname{Istanbul Technical University},
+\orgaddress{\state{Istanbul}, \country{T\"urkiye}}}
+\corresp[$\ast$]{Corresponding author. \href{mailto:ali.cakmak@itu.edu.tr}{ali.cakmak@itu.edu.tr}
+ORCID: M.~E.~Ko\c{c} 0009-0006-1599-8266; A.~\c{C}akmak 0000-0002-1382-6130.}
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+\abstract{Bioinformatics in T\"urkiye has grown quickly, but, to our knowledge, no study has described the community as a whole: who its members are,
+where they work and where they trained, and how they
+collaborate. We combine the national academic registry (Y\"OK Akademik) with OpenAlex to
+build a census of \NMembers{} bioinformatics researchers at \NUniversities{} universities
+and analyse their co-authorship, advisor--student and project networks. The community is
+young (half published their first bioinformatics work in or after \MedianEntryYear) and
+concentrated: \BigThreeShare\% work in Istanbul, Ankara or \.Izmir. It is split between
+computational departments (\ComputationalShare\%) and life-science and medical departments
+(\LifeScienceShare\%), with bioengineering in between (\HybridShare\%; \CultureOther\% in other departments). The co-authorship
+network is fragmented: \NetIsolates{} members have no co-author inside the community, and
+the largest component holds \NetLccShare\% of members, held together by a few brokers
+(\NBrokers{} members carry \BrokerBetweennessShare\% of all betweenness). Ties follow
+university, region and department culture, not rank. Domestic outside co-authors, rather
+than foreign ones, connect most of the community. \PhdAbroadShare\% of members hold a foreign
+doctorate, mostly from the United States; returnees publish more with international
+co-authors, and internationally co-authored works have a higher field-normalised impact
+(median field-weighted citation impact, FWCI, \FwciIntl{} vs \FwciDomestic). Topic similarity reveals \MissedPairs{} pairs of
+similar researchers who have never published together, almost all across universities.
+We discuss how bridging collaborations, training and shared infrastructure, including the
+open portal trbio.info, could strengthen the field.}
+\keywords{bioinformatics community; co-authorship network; scientometrics; research collaboration; T\"urkiye; OpenAlex}
+
+\begin{document}
+\maketitle
+% ---------------------------------------------------------------------------------------
+\section{Introduction}
+National views of a research field answer questions that global indexes cannot: where the
+researchers are trained, which departments employ them, and how institutional policy shapes
+their collaboration. Bibliometric studies of Turkish science usually start from publication
+indexes and therefore miss local records such as supervised theses, funded projects and the
+department of appointment. The few that add the national thesis records show what the indexes
+leave out: only 4 of 29 Turkish theses on retinoblastoma were ever published
+\citep{aykut2024retinoblastoma}, and the topics of 5,543 biochemistry theses diverge from
+international publication trends \citep{ozdemir2025biochemistry}. For an interdisciplinary field
+like bioinformatics, whose members sit in computer science, engineering, biology and
+medicine, these records are essential: the department decides who counts as a colleague,
+and the thesis record shows who trained whom.
+
+We use the Turkish national academic registry Y\"OK Akademik, which lists every academic's
+appointment, education, supervised theses, projects and patents, and link it to OpenAlex
+\citep{priem2022openalex} through strict identity matching. The resulting curated
+catalogue is published as the portal trbio.info \citep{trbio}. This review uses a dated
+snapshot of that catalogue to answer five questions: who the community is; how its members
+collaborate; how universities are connected; where members trained and how lineages
+spread; and which themes the country specialises in. National portraits of the field exist for Russia \citep{nawaz2024russia}, China
+\citep{wei2008china}, India \citep{gupta2015india}, France \citep{danchin2000france} and Mexico
+\citep{armentamedina2020mexico}, and a bibliometric study covers South Africa
+\citep{molatudi2009southafrica}. In Africa, the continental network H3ABioNet shows how a community
+can be built deliberately \citep{mulder2016h3abionet}, and accounts of bioinformatics education and
+of national platforms such as BurkinaBioinfo describe how such capacity grows
+\citep{tastanbishop2015africa,tibiri2025burkina}. A bibliometric analysis of 25 years of this
+journal traces the field's shift from foundational methods and databases to integrative multi-omics
+and AI-driven research \citep{tian2026bib25}. For T\"urkiye, the only
+community account we found describes the student society RSG-Turkey
+\citep{kaya2022rsgturkey}. Scientometric studies of Turkish science have examined publication
+incentives \citep{tonta2018monetary}, institutional influences on the social sciences
+\citep{onder2008institutional}, the software-engineering community \citep{garousi2015turkishse}
+and thesis output in biochemistry and ophthalmology
+\citep{ozdemir2025biochemistry,aykut2024retinoblastoma}; to our knowledge none covers
+bioinformatics.
+
+% ---------------------------------------------------------------------------------------
+\section{Historical and Institutional Context}
+\paragraph{Training and Meetings.} Bioinformatics in T\"urkiye grew out of departments of
+informatics, computer engineering and molecular biology. The Graduate School of Informatics of
+the Middle East Technical University (METU), founded in 1996 \citep{web_metu_ii}, organised
+the first International Symposium on Health Informatics and Bioinformatics (HIBIT) in
+November 2005 \citep{web_hibit07}; the series reached its 19th edition in 2026
+\citep{web_hibit2026}. The first dedicated graduate programmes accepted students in 2009, at
+METU and at Kadir Has University \citep{web_metu_bioinf,web_khas}. By 2022, graduate
+programmes in bioinformatics existed at more than ten universities, while comprehensive
+undergraduate education was limited to a single programme, and the student society
+RSG-Turkey, seeded in 2011, had become a national meeting point for early-career researchers
+\citep{kaya2022rsgturkey}. Dedicated programmes are thus recent, which is consistent with the short academic lineages
+reported in Section~\ref{sec:training}.
+
+\paragraph{Funding.} National research funding comes mainly from the Scientific and
+Technological Research Council of T\"urkiye (T\"UB\.ITAK): programme 1001 funds regular
+research projects of up to three years, 1002 short rapid-support projects, and 3501 projects
+of early-career researchers within seven years of their doctorate
+\citep{web_tubitak1001,web_tubitak1002,web_tubitak3501}. Universities fund research through
+their own scientific research project (BAP) budgets, regulated by the Council of Higher
+Education since 2016 \citep{web_bap}. The Health Institutes of T\"urkiye (T\"USEB), founded by
+Law 6569 in 2014 and affiliated with the Ministry of Health, have funded health research and
+development projects, mainly on vaccines, drugs, medical devices, diagnostic kits and artificial
+intelligence, since their first call in 2019; by the end of 2025 they had supported 1,940 projects
+with a total budget of about 1.98 billion Turkish lira \citep{web_tuseb_projects,web_tuseb2025}.
+T\"urkiye has taken part in EU framework programmes since
+2003 and has been associated with Horizon Europe since 2021 \citep{web_ec_turkiye}; in
+Horizon 2020, Turkish partners took part in 812 projects \citep{web_abgov}. T\"urkiye is
+neither a member nor an observer of ELIXIR, the European infrastructure for life-science
+data \citep{crosswell2012elixir,web_elixir}. The project records of the catalogue mirror this
+mix: of the \FundTotal{} project records listed by members, \FundBap\% are university research
+funds, \FundTubitak\% T\"UB\.ITAK projects, \FundTuseb\% T\"USEB projects (\FundTusebN{} records of
+\FundTusebMembers{} members) and only \FundIntl\% international or EU-funded projects
+(Supplementary Table~S1). Project funding is therefore mostly domestic, while the international
+embedding of the field (below) comes mainly through co-authorship.
+
+\paragraph{Infrastructure.} TRUBA, the national e-science infrastructure operated by
+T\"UB\.ITAK ULAKB\.IM since 2003, provides high-performance computing free of charge to
+researchers at Turkish universities and had more than 6,000 registered users in 2024
+\citep{web_truba,web_oecd_truba}. The National Center for High Performance Computing (UHeM) at
+Istanbul Technical University has served academic and industrial users since 2006
+\citep{web_uhem}. The Turkish genome project opened a portal sharing variants from 557 healthy
+individuals in 2023 \citep{web_genome_portal}, and T\"USEB's National Genome and Bioinformatics
+Project had sequenced the whole genomes of 2,500 healthy individuals by 2025 \citep{web_tuseb2025}.
+
+\paragraph{Expansion of the University System.} Three laws in 2006--2008 founded 41 new state
+universities \citep{web_law5467,web_law5662,web_law5765}; in November 2026 the Council of Higher
+Education listed 128 state and 74 foundation universities, with the National Defence University and
+the Turkish-Japanese University of Science and Technology listed separately \citep{web_yok_unis}.
+The expansion shapes where
+bioinformaticians are hired: \NewUniShare\% of catalogue members work at universities founded
+in 2006 or later (Section~\ref{sec:census}).
+
+% ---------------------------------------------------------------------------------------
+\section{Data and Approach}\label{sec:data}
+\paragraph{Sources and Identity.} Y\"OK Akademik profiles were collected for the members of
+the trbio.info catalogue and matched to OpenAlex authors, almost always through ORCID; ambiguous identities are
+left unmatched rather than guessed \citep{trbio}. \IdMatched{} of the \NMembers{} members
+are matched; for the median matched member with at least five Y\"OK-listed works, \IdMedianOverlap\%
+of those works are also attributed to the matched OpenAlex author, and the \IdLow{} members below
+20\% were checked against sources (all identities correct; the low shares reflect national publications
+that OpenAlex does not index or works of a same-name researcher, which were then excluded).
+The \SelUnmatched{} unmatched members resemble the \SelMatched{} matched ones: their median
+score is \SelScoreUnmatched{} against \SelScoreMatched{} ($p=\SelScoreP$, Mann--Whitney test), and
+\SelProfUnmatched\% of them are full professors (matched \SelProfMatched\%), \SelCompUnmatched\% work
+in computational departments (\SelCompMatched\%) and \SelStateUnmatched\% at state universities
+(\SelStateMatched\%). Leaving them out of the network analyses is therefore unlikely to bias the
+results. Publications are the portal's curated list per researcher
+(after de-duplication and correction of misattributed works); OpenAlex supplies
+authorships with affiliations and countries, topics, open-access status and citation indicators for \OaWorks{} of the bioinformatics works (affiliation countries are known for
+\IntlWorks{} of them). Field-normalised impact is OpenAlex's field-weighted citation impact (FWCI):
+the citations a work has received divided by those expected for works of the same type, publication
+year and subfield, so that 1.0 is the world average \citep{web_openalex_fwci}.
+
+\paragraph{Who Counts as a Bioinformatician.} The catalogue applies a transparent score:
+bioinformatics keywords in the researcher's fields, plus bioinformatics articles and
+proceedings weighted by journal quartile, patents and supervised theses, with a minimum score for inclusion and a 10\% minimum share of bioinformatics
+publications for researchers whose fields do not name bioinformatics. In this snapshot each field match scores \WField{} points; each bioinformatics article
+scores \WArticle{} points multiplied by its journal-quartile weight (Q1 \QOne, Q2 \QTwo, Q3 \QThree,
+Q4 \QFour); each bioinformatics conference paper scores \WProc{} and each matching patent or
+supervised thesis \WPatent; the catalogue requires at least \MinScore{} points. The snapshot of \SnapshotLabel{} contains
+\NMembers{} catalogue members among \NRecords{} scored records. We reproduced every member's
+bioinformatics publication counts with the portal's own scoring code (no mismatches).
+Because any threshold is a choice, we repeat the main analyses for stricter definitions
+(minimum score 250, 300 and 400, and an article-only 10\% rule; Section~\ref{sec:robust}).
+
+\paragraph{Sub-Fields.} Each member carries up to several of \NAreas{} curated sub-field
+labels assigned by a local large language model (Gemma, gemma4:e4b, served by Ollama) from
+publication titles. We report
+the OpenAlex topics most over-represented among the members carrying each label as a
+face-validity check (Supplementary Table~S2), and agreement with an independent three-labeller panel (micro F1
+\ValSubFOne; precision \ValSubPrecision, recall \ValSubRecall); sub-field results are therefore
+indicative.
+
+\paragraph{Networks.} Two members are linked when they co-authored an article or
+proceedings paper (either both list it, or one appears among the other's OpenAlex
+authors); the weight is the number of shared works. We also build layers that add
+Turkish-affiliated outside co-authors and all outside co-authors, a project layer from
+Y\"OK project author lists, an advisor--student layer from supervised doctoral theses
+(accepted only when the student's own Y\"OK doctorate confirms the thesis) and a topic layer from term frequency--inverse document frequency (TF-IDF) vectors of OpenAlex primary topics. Network measures follow standard
+definitions \citep{newman2001coauthorship,watts1998smallworld,colizza2006richclub,
+blondel2008louvain,hagberg2008networkx}; random baselines use degree-preserving rewiring.
+All code is open (Data availability), and every number in this paper is generated from the
+snapshot.
+
+\paragraph{Validation and Reproducibility.} Because a definition built on keywords admits some
+researchers from neighbouring fields, three large language models (Claude, Codex and Grok),
+labelling independently, judged anonymous dossiers
+(rank, department, fields of study and recent publication titles) for 200 sampled records:
+\ValPrecision\% of the sampled catalogue members were judged bioinformatics researchers by the panel majority (no human
+expert labelled the sample), and
+the sub-field labels agreed moderately with the panel (micro F1 \ValSubFOne). The panel reached
+a majority decision on \ValDecided{} of the 200 dossiers. Agreement between labellers varied
+(Cohen's $\kappa$ \ValKappaCG{} between Claude and Grok, \ValKappaCC{} between Claude and Codex and
+\ValKappaXG{} between Codex and Grok), which is why we use the majority label rather than any
+single model. Within the sample, the catalogue contains \ValRecall\% of the records that the panel
+judged to be bioinformatics researchers. All analyses
+read one checksummed snapshot; re-running the pipeline on a later snapshot regenerates every
+number, table and figure in this paper and its supplement.
+
+% ---------------------------------------------------------------------------------------
+\section{The Community at a Glance}\label{sec:census}
+The catalogue lists \NMembers{} researchers at \NUniversities{} universities in \NCities{}
+cities. Growth is recent: half of the members published their first bioinformatics work
+in or after \MedianEntryYear, and \EntrantsSinceTwentySixteen\% entered in 2016 or later
+(Fig.~\ref{fig:growth}A). Together they authored \UniqueBioWorks{} distinct bioinformatics
+works.
+
+The community is concentrated. Istanbul alone hosts \IstanbulShare\% of members and the
+three largest cities \BigThreeShare\%; the Gini coefficient of members across cities is
+\GiniCities{} and across universities \GiniUniversities{} (Supplementary Fig.~S1). The ten largest
+universities employ \TopTenUniShare\% of members. Foundation (private, non-profit)
+universities employ \FoundationShare\%, and universities founded in 2006 or later
+\NewUniShare\%, so the post-2006 expansion has spread the field beyond the traditional
+centres, albeit thinly.
+
+Members work in strikingly different departments (Fig.~\ref{fig:growth}B).
+\ComputationalShare\% are in computational departments (computer science, other
+engineering, mathematics and statistics) and \LifeScienceShare\% in life-science and medical
+departments, with \HybridShare\% in bioengineering and biotechnology. This ``two cultures'' structure, a department-based proxy for method developers versus method
+users, recurs in the collaboration patterns
+below.
+
+\paragraph{Output.} Of the \UniqueBioWorks{} distinct bioinformatics works, \OutArticles{} are
+journal articles and \OutProceedings{} conference papers (\OutProcShare\%). Article output
+doubled within a decade, from \OutArtEarly{} articles in 2011--2015 to \OutArtLate{} in
+2021--2025. Conference papers peaked in \OutProcPeakYear{} and their share has fallen from
+\OutProcShareMid\% of works in 2015--2019 to \OutProcShareLate\% in 2021--2025, so the field's
+output is moving from conference proceedings to journals. National rules that apply to all
+universities reward this shift: the academic incentive regulation scores a research article in a
+journal indexed by the Web of Science at 60 or 80 points times the journal's quartile weight (1 for
+Q1 down to 0.25 for Q4), against 15 points for a full paper at a refereed international conference
+\citep{web_tesvik}, and the associate-professorship criteria of the Interuniversity Board, for
+example in engineering, require at least 40 points from articles in Q1--Q3 journals while counting
+at most 10 points from scientific meetings \citep{web_uak}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig1_growth_departments.pdf}
+\caption{Growth and composition. (A) Cumulative members by the year of their first
+bioinformatics work. (B) Department of appointment, coloured by culture.}
+\label{fig:growth}
+\end{figure*}
+
+\paragraph{Ranks, Regions and Institutions.} The catalogue is senior-heavy but not top-heavy:
+\RankProfessor\% of members are full professors, \RankAssociate\% associate and
+\RankAssistant\% assistant professors, \RankResearchAssistant\% research assistants and
+\RankLecturer\% lecturers. Beyond Istanbul, the Aegean region (\RegionAegean\%), West Anatolia
+around Ankara (\RegionWestAnatolia\%) and East Marmara (\RegionEastMarmara\%) host most of the
+remaining members, while the whole of southeastern Anatolia accounts for \RegionSoutheast\%
+and the eastern Black Sea region for \RegionEastBlackSea\%. By the age of their university,
+\UniAgeOld\% of members work at universities founded before 1982, \UniAgeMiddle\% at those
+founded between 1982 and 2005, and \NewUniShare\% at universities founded in 2006 or later; the
+newest universities therefore already employ a large share of the community, usually one or
+two researchers each. Departments differ in seniority as well: full professors are
+\ProfShareMolBio\% of members in molecular biology, genetics and biology departments, against
+\ProfShareCS\% in computer science and informatics, \ProfShareMed\% in medicine and pharmacy and
+\ProfShareBioeng\% in bioengineering and biotechnology. Molecular biology and genetics
+departments are thus the most senior part of the field, and the other large department groups
+have similar, lower shares of full professors.
+
+% ---------------------------------------------------------------------------------------
+\section{Researcher Collaboration Network}
+The co-authorship network among members has \NetEdges{} ties (mean degree
+\NetMeanDegree). It is fragmented: \NetIsolates{} members have no co-author inside the
+community, the network splits into \NetComponents{} components, and the largest component
+holds \NetLccNodes{} members (\NetLccShare\%; Fig.~\ref{fig:network}). Restricting ties to
+bioinformatics works fragments it further (largest component \BioOnlyLccShare\%).
+
+Within the largest component, the network is a small world: clustering is
+\NetClustering{} against \NetClusteringRewired{} in degree-preserving rewired graphs, at a
+similar path length (\NetPathLength{} vs \NetPathLengthRewired; $\sigma=\NetSigma$). Its
+densest core (k-core \NetMaxKcore) has \NetKcoreSize{} members. Louvain partitioning finds
+\LouvainCommunities{} communities with high modularity (\LouvainModularity), i.e. groups
+that collaborate internally.
+
+\textbf{Brokers.} The \NBrokers{} members with the highest betweenness (the top 5\% of members with at least one
+tie) account
+for \BrokerBetweennessShare\% of all betweenness; removing them shrinks the largest
+component to \LccAfterBrokers\% of its size. We describe brokers as a role, not as
+individuals: they come from all three cultures (Supplementary Table~S3) and have a much higher median degree
+than other connected members (\BrokerDegree{} vs \OthersDegree). They are also more senior and
+more often in Istanbul: \BrokerProfShare\% are full professors (\OthersProfShare\% of other
+connected members) and \BrokerIstanbulShare\% work in Istanbul (\OthersIstanbulShare\%). The
+network's cohesion therefore rests on a small group of senior researchers in the largest city,
+which makes it sensitive to retirements and moves.
+
+\textbf{Who collaborates with whom.} Ties are strongly homophilous by place and culture:
+\SameUniObserved\% of ties (unweighted) join members of the same university (\SameUniExpected\%
+expected under degree-preserving random pairing), \SameRegionObserved\% the same region
+(\SameRegionExpected\% expected) and \SameCultureObserved\% the same department culture
+(\SameCultureExpected\% expected; assortativity \CultureAssortativity). There is little assortative mixing by rank (assortativity \RankAssortativity), by score
+(\ScoreAssortativity) or by degree (\DegreeAssortativity): members of different seniority and
+standing collaborate about as often as chance predicts.
+
+\textbf{Domestic or foreign glue?} Adding co-authors outside the catalogue who have a
+Turkish affiliation raises the share of members in the largest component from
+\LayerCoreShare\% to \LayerTrShare\%; adding all foreign co-authors raises it only to
+\LayerAllShare\%. The community is therefore connected mainly through Turkish-affiliated co-authors outside the
+catalogue; adding foreign-affiliated co-authors increases connectivity only slightly. The number
+of components falls from \NetComponents{} to \LayerTrComponents{} when Turkish-affiliated outside
+co-authors are added, and only to \LayerAllComponents{} when all outside co-authors are added.
+Many members who look isolated in the catalogue therefore work with Turkish colleagues who are
+not in it.
+
+\textbf{Bridging.} The fragmentation is not fixed by a few links: connecting the five
+next-largest components to the largest would raise its share to \BridgeFive\%, ten to
+\BridgeTen\%. Most members outside the largest component are isolates or belong to small groups:
+the second-largest component has only \SecondComponent{} members, and there are \SmallComponents{}
+groups of two to \SecondComponent{} members besides the \NetIsolates{} isolates. Many connected
+members are only loosely attached: \DegreeOne{} have a single co-author in the community and
+\DegreeTwo{} have two, so the largest component itself depends on many single ties.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\linewidth]{\figdir/fig2_network_brokers.pdf}
+\caption{Largest component of the co-authorship network. Colour: department culture; size:
+degree; rings: brokers (top 5\% betweenness). No individual is labelled.}
+\label{fig:network}
+\end{figure*}
+
+\paragraph{A Modest Rich Club.} The degree distribution is skewed (mean
+\NetMeanDegree, maximum \NetMaxDegree), and the best-connected members are only moderately
+interconnected: against degree-preserving randomisations, the normalised rich-club
+coefficient is only modestly above one (Supplementary Table~S4). The densest core
+(k-core \NetMaxKcore) has only \NetKcoreSize{} members. A discrete core--periphery model
+\citep{borgatti2000coreperiphery} fitted to the largest component places its best core at the
+\CpCoreSize{} highest-degree members (\CpCoreShare\% of the component), but the fit (correlation
+\CpRho) is no better than in degree-preserving randomisations (mean \CpRhoRandom, maximum
+\CpRhoRandomMax{} over \CpNRandom{} graphs; $p=\CpP$): the apparent core is what the skewed
+degrees alone produce. The field is thus held together by a few
+brokers and by many small, locally clustered groups rather than by an elite core.
+
+% ---------------------------------------------------------------------------------------
+\section{University Network}
+Weighted by shared works, \WithinUniShare\% of researcher ties are within a university; of the ties between
+universities, \BetweenSameCityShare\% stay in the same city. \UniPairsLinked{} of
+\UniPairs{} possible university pairs are linked, and \UniLinked{} of the \NUniversities{}
+universities have at least one tie to another university (Fig.~\ref{fig:map}). A gravity model estimated by Poisson
+pseudo-maximum likelihood \citep{santossilva2006ppml} shows that ties scale with the
+universities' size (ratio \GravityMass{} per unit of log size product) while distance has no
+detectable effect once region is included (ratio \GravityDistance, $p=\GravityDistanceP$);
+universities in the same region but different cities are more likely to be linked at all
+(logit odds ratio \GravityRegionLogit, 95\% CI \GravityRegionLogitLow--\GravityRegionLogitHigh).
+The disparity backbone \citep{serrano2009backbone} of the university network keeps \UniBackbone{}
+of the \UniPairsLinked{} links but \UniBackboneWeight\% of the shared works; it joins
+\UniBackboneNodes{} universities in \UniBackboneCities{} cities, \UniBackboneIstanbul{} of its links
+involve an Istanbul university and \UniBackboneSameCity{} join two universities of the same city.
+The universities with the most partner universities are \UniHubOne{} (\UniHubOneDeg),
+\UniHubTwo{} (\UniHubTwoDeg) and \UniHubThree{} (\UniHubThreeDeg). Aggregated to cities, the
+backbone of the \MapInstitutions{} Turkish institutions on the community's works is dominated by
+the Istanbul--Ankara axis with spokes to \.Izmir, Kayseri, Adana, Antalya, and Erzurum
+(Supplementary Fig.~S2). In the count model,
+universities in the same region but in different cities have about \GravityRegion{} times as many
+ties
+($p=\GravityRegionP$), so the regional effect shows mainly in whether two universities
+collaborate at all rather than in how much.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig3_university_map.pdf}
+\caption{University collaboration network. Nodes are universities (area: catalogue members; colour:
+state or foundation university), placed at their city; Istanbul's universities are drawn in the
+circle above the city, which is joined to its location. Lines join universities whose members
+co-authored; dark lines form the disparity backbone ($\alpha=0.05$), wider for more shared works.
+Only universities with at least five members are named. Map: Natural Earth.}
+\label{fig:map}
+\end{figure*}
+
+\paragraph{What Drives University Ties.} In the gravity model, a one-unit increase in the log
+product of the two universities' member counts multiplies the expected number of ties by
+\GravityMass, so larger groups attract collaboration roughly in proportion to their size.
+Physical distance adds little once regions are accounted for (ratio \GravityDistance,
+$p=\GravityDistanceP$), but universities in the same region and in different cities are
+markedly more likely to collaborate at all (odds ratio \GravityRegionLogit, 95\% CI
+\GravityRegionLogitLow--\GravityRegionLogitHigh). Regional proximity, more than kilometres,
+shapes who works with whom; this is consistent with shared regional events, joint student
+supervision and short-distance mobility, and it suggests that regional hubs could help the
+universities outside the three metropolitan centres.
+
+% ---------------------------------------------------------------------------------------
+\section{Training Origins and Advisor--Student Networks}\label{sec:training}
+\PhdAbroadShare\% of members (\PhdAbroad) obtained their doctorate abroad, \PhdUsShare\% of
+them in the United States, followed by the United Kingdom and Germany
+(Fig.~\ref{fig:training}A; \PhdGB{} and \PhdDE{} members respectively); domestic doctorates
+come from \PhdDomesticUnis{} universities, led by \PhdDomOne{} (\PhdDomOneN{} members),
+\PhdDomTwo{} (\PhdDomTwoN) and \PhdDomThree{} (\PhdDomThreeN). Domestic training is thus spread
+over many institutions rather than concentrated in a single school.
+Controlling for rank, career length and department culture, returnees have a share of
+internationally co-authored works \ReturneeIntl{} percentage points higher (95\% CI
+\ReturneeIntlLow--\ReturneeIntlHigh), but their field-normalised impact ($p=\ReturneeFwciP$)
+and network degree ($p=\ReturneeDegreeP$) do not differ detectably.
+
+From supervised doctoral theses we confirmed \AdvisorLinks{} advisor--student links
+(\AdvisorLinksTitle{} by thesis-title agreement), \AdvisorLinksCatalogue{} of them inside the
+catalogue. They form \Families{} academic families; most are a single advisor with one or
+two students, the largest has \LargestFamily{} people over \MaxGenerations{} generations
+(Fig.~\ref{fig:training}B). Lineages are short, consistent with a young field in which
+most members were trained in other disciplines. The largest families are rooted in engineering,
+medical and computer-science departments and extend across several universities, so lineages
+carry the field beyond the institutions that seeded it (Supplementary Table~S5); the largest
+family alone spans \LargestFamilyUnis{} universities. In the two largest families, most
+descendants work in a different department culture from the founding advisor
+(Fig.~\ref{fig:training}C), so lineages also carry the field across disciplines.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig4_training_lineage.pdf}
+\caption{Training. (A) Country of doctorate. (B) Sizes of academic families built from
+confirmed advisor--student links. (C) The four largest families as trees, advisor above student;
+colour gives the department culture of catalogue members; open circles are scored records outside
+the catalogue. No individual or university is labelled.}
+\label{fig:training}
+\end{figure*}
+
+\paragraph{Returnees in More Detail.} Without controls, returnees have a larger share of
+internationally co-authored works (mean \RetIntlMeanReturnee\% vs \RetIntlMeanDomestic\%), a
+larger share of top-10\% works (\RetTopTenMeanReturnee\% vs \RetTopTenMeanDomestic\%;
+$p=\RetTopTenP$), a higher mean field-normalised impact ($p=\RetFwciP$) and higher betweenness
+($p=\RetBetweennessP$). In the adjusted models (international share, impact and degree), only the
+international-collaboration difference remains; the unadjusted impact difference attenuates once
+rank, career length and department culture are taken into account.
+
+% ---------------------------------------------------------------------------------------
+\section{Research Themes and Specialisation}
+The \WorksWithTopic{} bioinformatics works with an OpenAlex topic span \DistinctTopics{}
+topics in \DistinctSubfields{} subfields. Among the LLM sub-field labels, multi-omics integration,
+structural bioinformatics, systems and network biology and pharmacogenomics are the most
+common (Supplementary Table~S6): multi-omics integration is carried by \AreaMultiOmics\% of
+labelled members, structural bioinformatics by \AreaStructural\% and cancer genomics by
+\AreaCancer\%. Several areas that grow quickly internationally remain small: single-cell
+genomics (\AreaSingleCell\%), metagenomics and microbiome analysis (\AreaMetagenomics\%) and
+transcriptomics (\AreaTranscriptomics\%). Labels combine in recognisable ways: the most frequent
+pair is \CoocFirstA{} with \CoocFirstB{} (\CoocFirstN{} members), followed by \CoocSecondA{} with
+\CoocSecondB{} (\CoocSecondN), i.e. a data-integration profile and a molecular-modelling profile.
+Co-authors share sub-fields more than chance (mean Jaccard \CoauthorJaccard{} vs
+\CoauthorJaccardNull{} under label permutation).
+
+\paragraph{Two Cultures, Different Topics.} The department cultures specialise differently
+(Fig.~\ref{fig:culture}). Structural bioinformatics is a label of \CultStructComp\% of the labelled
+members in computational departments and \CultStructHybrid\% in hybrid ones, but of
+\CultStructLife\% in life-science and medical departments; cancer genomics (\CultCancerLife\% against
+\CultCancerComp\% in computational departments) and comparative genomics (\CultCompLife\% against
+\CultCompComp\%) lean the other way, and multi-omics integration is most common in the hybrid
+bioengineering departments (\CultOmicsHybrid\%). Method developers and method users thus work on
+partly different problems, which the bridging collaborations discussed below would bring together.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig7_culture_subfields.pdf}
+\caption{Share of the labelled members of each department culture carrying each LLM sub-field
+label (members can carry several labels; the eight members in other departments are not shown).}
+\label{fig:culture}
+\end{figure}
+
+\paragraph{University Profiles.} University profiles differ markedly (Fig.~\ref{fig:heatmap}).
+Among the \UniProfiles{} universities shown, systems and network biology is the most frequent
+label (alone or tied) at \UniLeadSystems, structural bioinformatics at \UniLeadStructural,
+multi-omics integration at \UniLeadOmics{} and pharmacogenomics and drug discovery at
+\UniLeadPharma. Because most universities have only a handful of members, a single group often
+defines a university's profile; the profiles describe local strengths rather than institutional
+strategies.
+
+Revealed comparative advantage \citep{balassa1965rca} (RCA), the share of a topic in the
+community's works divided by its share in a reference output, shows what the community specialises
+in. We compute it within core bioinformatics topics, the \RcaCoreTopics{} OpenAlex topics of the
+fields Biochemistry, Genetics and Molecular Biology, and Computer Science in which the community
+publishes (\RcaCoreShare\% of its works with a topic), against all works with a Turkish affiliation
+and against all works worldwide (Supplementary Tables~S7 and S8). Relative to Turkish output, the
+most over-represented topic is \emph{\RcaTopName}, which holds \RcaTopShare\% of the community's
+works in these topics but only \RcaTopBase\% of Turkish output (RCA \RcaTopValue), followed by
+\RcaHighList. The community is least represented in \RcaLowList{} (RCA down to \RcaLowValue).
+Against world output, the leading topics are similar (\RcaWorldTopList). Bioinformaticians thus
+concentrate on computational methods, while much of the country's applied biomedical and
+agricultural output in the same fields comes from outside the community.
+Since 2021, deep learning appears in \EmergingDeepLearning\% of the community's
+bioinformatics works, COVID-19 in \EmergingCovid\%, single-cell methods in
+\EmergingSingleCell\% and protein structure prediction in \EmergingStructure\%. The release of
+AlphaFold 2 in 2021 \citep{jumper2021alphafold} has not raised the community's attention to
+structural biology: works on protein structure, structure prediction, folding, molecular dynamics,
+docking or homology modelling made up \StructBroadPre\% of its bioinformatics works in 2016--2020
+and \StructBroadPost\% in 2021--2025, and only \StructPostWorks{} works since 2021 name structure
+prediction or AlphaFold.
+
+\textbf{Missed collaborations.} Topic similarity computed without shared works separates co-author pairs only weakly (area under the ROC curve, AUC, \TopicAuc), so many similar researchers do not
+collaborate. Among the 5\% most similar pairs, \MissedPairs{} have never published
+together; \MissedCrossUni\% of them are across universities, and realising them would reduce
+the number of components from \NetComponents{} to \MissedComponentsAfter. Funded-project ties overlap substantially with co-authorship: \ProjectAlsoCoauthor\% of project ties are also
+co-author ties, but only \CoauthorAlsoProject\% of co-author ties share a project. The project
+layer has only \ProjectTies{} ties, so funded projects, as recorded in Y\"OK, follow existing
+collaborations more often than they create new ones.
+
+Because topic similarity predicts co-authorship only weakly, the missed pairs are better read as
+opportunities than as forecasts. Whether such pairs
+go on to collaborate, and how well link-prediction models and the collaborator recommender that
+runs on the portal's researcher pages anticipate new co-authorships, is evaluated in a companion
+paper that describes the trbio.info resource (Ko\c{c} and \c{C}akmak, submitted).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig5_university_subfields.pdf}
+\caption{Sub-field profiles of universities with at least five members (share of members
+carrying each LLM sub-field label).}
+\label{fig:heatmap}
+\end{figure*}
+
+\paragraph{Face Validity of the Sub-Field Labels.} The OpenAlex topics most over-represented
+among members carrying a label usually match it; for example, members labelled with
+pharmacogenomics and drug discovery publish disproportionately on computational drug
+discovery methods (Supplementary Table~S2). Topic trends follow international shifts: the
+share of works mentioning deep learning, neural networks or transformers rose in the last
+five years, in line with the field's international turn to AI-driven research
+\citep{tian2026bib25}, while COVID-19 work peaked in 2021 and then declined.
+
+% ---------------------------------------------------------------------------------------
+\section{International Embedding and Change over Time}
+\IntlShare\% of the community's bioinformatics works with known affiliations have a foreign
+co-author, down to \IntlShareRecent\% since 2021; partners come from
+\PartnerCountries{} countries, led by the United States (\PartnerUS\% of works with known
+countries), Canada (\PartnerCA\%), the United Kingdom (\PartnerGB\%) and Germany (\PartnerDE\%;
+Fig.~\ref{fig:intl}A). The partner list mirrors the doctorate countries: the United States leads
+both, and the United Kingdom and Germany are among the first four in each.
+Internationally co-authored works have a higher field-normalised impact (median FWCI
+\FwciIntl{} vs \FwciDomestic; top-10\% share \TopTenIntl\% vs \TopTenDomestic\%).
+\OpenAccessShare\% of the works covered by OpenAlex are open access. For the median member, \ForeignOutsideMedian\%
+of co-authors outside the community are abroad.
+
+Over five-year windows, the network consolidates: the largest component of the cumulative network grew from \LccTwentyTen\% of the members with a
+publication by 2010 to \LccTwentyTwenty\% by 2020 and
+\LccTwentyTwentyFive\% by 2025 (Fig.~\ref{fig:intl}B). Fig.~\ref{fig:intl}C shows how today's
+largest component formed: groups that were still separate in 2010 and 2015 were joined by new
+ties by 2020. New entrants tend to attach to
+already well-connected members (mean degree percentile of the incumbents they join
+\AttachPercentileFirst{} in the earliest transition and \AttachPercentileLast{} in the
+latest; 0.5 means no preference), a pattern consistent with preferential attachment
+\citep{barabasi1999scaling}. Within each window, the network also became denser: mean degree rose
+from \WinDegreeFirst{} in 2001--2005 to \WinDegreeLast{} in 2021--2025, average clustering from
+\WinClusteringFirst{} to \WinClusteringLast{} and the largest component within a window from
+\WinLccFirst\% to \WinLccLast\% of active members. New members increasingly start their careers at
+new universities: of the members whose first publication appeared in 2006--2010, \EntrantsNewUniA\%
+now work at universities founded in 2006 or later, rising to \EntrantsNewUniB\% for 2011--2015 and
+\EntrantsNewUniC\% for 2016--2020.
+
+Network position is only weakly related to impact: membership of the largest component is
+associated with a \ImpactLccTopTen-point higher share of top-10\% works ($p=\ImpactLccTopTenP$),
+while degree is not associated with mean FWCI ($p=\ImpactDegreeFwciP$), after controls; the
+association of largest-component membership with log mean FWCI is also weak (coefficient
+\ImpactLccFwci, $p=\ImpactLccFwciP$). Being connected inside the national community thus
+matters little for impact, whereas international co-authorship is clearly associated with it at
+the level of works. Fig.~\ref{fig:position} shows the same picture without controls: members with
+no co-author in the catalogue have a median FWCI of \PosIsolatedFwci{} (\PosIsolatedN{} members) and
+the best-connected members of the largest component \PosHubFwci{} (\PosHubN), with wide overlap.
+Rising-star status, which the portal gives to researchers whose bioinformatics works make up at
+least 30\% of their articles and conference papers and at least half of whose bioinformatics works
+appeared in the last five years (2022--2026), is not related to network position either: \RisingInLcc{} of the \RisingN{} rising stars are in the largest component, a share similar
+to that of other members (Fisher's exact test, $p=\RisingFisherP$), and neither degree
+($p=\RisingDegreeP$) nor betweenness ($p=\RisingBetweenP$) predicts the flag once career length is
+taken into account.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig6_international_time.pdf}
+\caption{(A) Partner countries: share of works with a co-author in each country. (B)
+Share of active members in the largest component, cumulative (circles) and within each
+window (squares). (C) Members of the 2025 largest component with the ties they had at the end of
+each period, in one layout; colour gives the department culture. Counts below each panel cover
+all linked members. No individual is labelled.}
+\label{fig:intl}
+\end{figure*}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/fig8_position_impact.pdf}
+\caption{Median field-weighted citation impact (FWCI, interquartile range as bars) of members by
+their number of co-authors in the catalogue, inside and outside the largest component. Groups with
+fewer than three members are not shown; the dashed line marks the world average.}
+\label{fig:position}
+\end{figure}
+
+\paragraph{Open Access and Growth.} Of the community's bioinformatics works covered by OpenAlex, \OaGold\% are gold
+open access, \OaGreen\% green, \OaHybrid\% hybrid, \OaBronze\% bronze and \OaDiamond\% diamond, while
+\OaClosed\% remain closed. The open-access share has been stable for a decade: \OaShareEarly\% of
+the works from 2011--2015 and \OaShareLate\% of those from 2021--2025 are open access. The number
+of members active in a five-year window grew from
+\ActiveFirst{} in 2001--2005 to \ActiveLast{} in 2021--2025, and the ties among them from
+\TiesFirst{} to \TiesLast. The rank correlation between a member's degree and the number of
+new ties in the next window was \AttachRhoFirst{} in the earliest and \AttachRhoLast{} in the
+latest transition: the best-connected members gain somewhat more new ties, but the association is weak.
+
+% ---------------------------------------------------------------------------------------
+\section{Gender and Research Output}
+First names were labelled female, male or unisex/uncertain by three independent labellers;
+only unanimous labels are used, which classifies \GenderClassified\% of members. These are
+name-inferred categories, not self-reported gender, and some misclassification is possible. Women are
+\FemaleShare\% of the classified members, but their share falls with rank, from
+\FemaleResearchAssistant\% of research assistants and \FemaleAssistant\% of assistant
+professors to \FemaleAssociate\% of associate and \FemaleProfessor\% of full professors. It
+also differs by culture: \FemaleComputational\% in computational departments,
+\FemaleLifeScience\% in life-science and medical departments and \FemaleHybrid\% in
+bioengineering. Collaboration shows no gender homophily (\SameGenderObserved\% of ties join
+members of the same gender, \SameGenderExpected\% expected). Women and men do not differ detectably in degree, largest-component membership or betweenness;
+women's mean field-normalised impact is somewhat lower ($p=\GenderFwciP$), a difference we
+report without causal interpretation given the small groups (Supplementary Table~S9). Women also have a somewhat
+lower mean share of internationally co-authored works (\GenderIntlFemale\% vs \GenderIntlMale\%,
+$p=\GenderIntlP$). The rank gradient is
+the clearest gender pattern: women are about half of the members at entry level and fewer
+among associate and full professors.
+
+% ---------------------------------------------------------------------------------------
+\section{Tools and Resources}
+The community has published \NTools{} named tools and resources with a Turkish affiliation
+on the paper: \NToolsMethods{} methods and models, \NToolsSoftware{} software tools and
+pipelines, \NToolsWeb{} web servers, \NToolsDatabases{} databases and \NToolsData{} datasets or
+benchmarks (Supplementary Table~S10). The earliest dates from \ToolsFirstYear and
+\ToolsSinceTwentySixteen{} were published in 2016 or later, in line with the growth of the
+community. They appear mostly in the field's core journals: Bioinformatics
+(\ToolsVenueBioinformatics), Nucleic Acids Research (\ToolsVenueNar) and BMC Bioinformatics
+(\ToolsVenueBmc). The median tool paper has been cited \ToolsMedianCitations{} times. Methods
+and models dominate, and databases and web servers, which need long-term hosting, are a minority; this is the part of the record that is most at risk when a group's funding
+or staff change, and it is where shared infrastructure would help most
+(Section~\ref{sec:outlook}).
+
+% ---------------------------------------------------------------------------------------
+\section{Robustness}\label{sec:robust}
+The headline findings hold under stricter community definitions. At a minimum score of 400
+the catalogue shrinks to \SensMembersFourHundred{} members, the share in the three largest
+cities is \SensBigThreeFourHundred\% and the largest component holds \SensLccFourHundred\%;
+under the article-only 10\% rule (\SensMembersRule{} members) it holds \SensLccRule\%.
+Concentration, department cultures and the international share change little; only the
+degree of fragmentation depends on the threshold (Supplementary Table~S11). Fragmentation falls as
+the definition tightens: at a minimum score of 250 (\SensMembersTwoFifty{} members) there are
+\SensComponentsTwoFifty{} components and the largest holds \SensLccTwoFifty\%, at 300
+\SensComponentsThreeHundred{} components and \SensLccThreeHundred\%, and at 400
+\SensComponentsFourHundred{} components; isolates fall from \SensIsolatesBase\% of members to
+\SensIsolatesFourHundred\%. Most isolates therefore lie in the lower part of the score range,
+and the core of the community is better connected than the full catalogue suggests. The
+article-only rule, which counts only articles towards the 10\% share, keeps more isolates
+(\SensIsolatesRule\%). The international share rises slightly with the threshold
+(\SensIntlBase\% to \SensIntlFourHundred\%).
+
+% ---------------------------------------------------------------------------------------
+\section{T\"urkiye among National Bioinformatics Communities}
+Accounts of other national communities give a frame for these results, although they use
+different sources and methods, so the comparison is qualitative. In China, bioinformatics had what Wei and Yu call a
+``delayed and patchy start'' at the end of the 1980s and expanded in the late 1990s and early 2000s,
+and its critical mass combined overseas returnees with domestically trained doctorate holders
+\citep{wei2008china}. T\"urkiye shows the same mix: \PhdAbroadShare\% of members trained abroad,
+and the rest at \PhdDomesticUnis{} domestic universities. The review of Russia in this journal
+names information technology, pharmaceuticals, biotechnology and agriculture as drivers and
+places national high-performance computing and large genome-sequencing programmes at the centre
+of the field \citep{nawaz2024russia}; T\"urkiye has comparable national assets in TRUBA, UHeM and
+the national genome projects \citep{web_truba,web_uhem,web_genome_portal,web_tuseb2025}. In India,
+government schemes, grid computing and close collaboration between scientists and clinicians shaped
+the field \citep{gupta2015india}. In Africa, H3ABioNet was built because most institutions lacked
+experienced faculty to train bioinformaticians, and it shows how a deliberately designed network
+can grow a field \citep{mulder2016h3abionet,tastanbishop2015africa}; at the national level, the
+BurkinaBioinfo platform in Burkina Faso has combined courses, shared high-performance computing and
+support for local wet laboratories, and has trained more than 250 scientists
+\citep{tibiri2025burkina}. A diagnostic of bioinformatics in Mexico found too few specialists,
+academic programmes and infrastructure, little public investment and weak ties between public and
+private institutions, and called for a national network and public policy
+\citep{armentamedina2020mexico}. T\"urkiye already has many small
+groups; the fragmentation we measure suggests that it would gain from a lighter version of the
+same idea, a network that links existing groups rather than one that creates them. Bibliometric studies of bioinformatics in South Africa \citep{molatudi2009southafrica} and
+the history of genome research in France \citep{danchin2000france} complete the picture of
+national accounts. Compared with these studies, the Turkish case adds department, training and
+supervision records from a national registry, which make it possible to separate the
+two-culture structure, the training origins and the academic lineages of the community.
+
+% ---------------------------------------------------------------------------------------
+\section{Recommendations and Outlook}\label{sec:outlook}
+\textbf{Bridge the network.} Fragmentation is the field's main structural weakness. Joint
+supervision across universities, national workshops and small bridging grants could target
+the hundreds of similar but unconnected researcher pairs identified here. The portal's researcher
+pages now suggest potential collaborators of this kind; their retrospective evaluation is reported
+with the resource (companion paper).
+
+\textbf{Train across cultures.} The split between computational and life-science
+departments is visible in who collaborates with whom; joint graduate programmes and
+co-advised theses would build bridges early.
+
+\textbf{Share infrastructure.} The \NTools{} tools and resources listed in
+Supplementary Table~S10 are scattered across journals and group web pages; a maintained
+national registry, linked from trbio.info, would make them findable and help keep web
+servers alive. T\"urkiye has no formal national participation in ELIXIR \citep{web_elixir}; joining ELIXIR, even as an observer, and pairing the
+national high-performance computing of TRUBA and UHeM \citep{web_truba,web_uhem} with the national
+genome data \citep{web_genome_portal,web_tuseb2025} under shared access rules would give the
+community common infrastructure.
+
+\textbf{trbio.info as community infrastructure.} The catalogue, its curation workflow and
+its open data release make the analyses in this paper repeatable as the community grows.
+
+\textbf{Strengthen regions.} Collaboration follows regions rather than distance, and most
+universities outside Istanbul, Ankara and \.Izmir have one or two bioinformaticians. Regional
+hubs that pool computing, teaching and seminars across nearby universities would give these
+researchers a local community and a route into the national network.
+
+\textbf{Keep returnees connected.} Researchers trained abroad bring international
+co-authorship with them. Return and reintegration programmes that fund joint projects with
+former host groups, and that involve domestic colleagues, could spread these links beyond
+the individuals who hold them.
+
+\textbf{Open science.} Two thirds of the community's works are already open access; national
+support for open data and software releases, and for keeping published web servers online,
+would turn the many tools listed in Supplementary Table~S10 into durable resources.
+
+\textbf{Use national records.} Global indexes alone would have missed much of what this review
+reports. For the median member, only \IdMedianOverlap\% of the Y\"OK-listed works are attributed to
+the member's OpenAlex author, mainly because national publications are not indexed (the reason found in the checked
+cases);
+departments, doctoral supervision and funded projects are not in OpenAlex at all. Mapping studies
+of other national communities could use their national academic registries in the same way, and
+the code released with this paper can be adapted for that purpose.
+
+\textbf{Limitations.} The catalogue depends on public Y\"OK and OpenAlex records and on
+strict identity matching, so the \IdUnmatched{} members without a confirmed OpenAlex author are
+kept without OpenAlex data and are absent from the networks;
+keyword-based inclusion is an approximation, so the main analyses are repeated under stricter
+definitions (Section~\ref{sec:robust}; Supplementary Table~S11); the LLM-assigned sub-fields agree
+only moderately with an independent panel (micro F1 \ValSubFOne) and are checked for face validity
+(Supplementary Table~S2), so sub-field results are indicative; co-authorship measures
+collaboration only partly; associations with impact are not causal.
+
+\section*{Key Points}
+\begin{itemize}\itemsep0pt
+\item Linking national academic records (Y\"OK) with OpenAlex gives, to our knowledge, the first census and
+  network map of bioinformatics researchers in T\"urkiye (\NMembers{} researchers,
+  \NUniversities{} universities).
+\item The co-authorship network is fragmented (\NetComponents{} components; largest
+  \NetLccShare\%) and geographically concentrated; a few senior brokers connect it.
+\item One third of researchers trained abroad, mainly in the United States; returnees are
+  more internationally connected, and internationally co-authored works have higher impact.
+\item Within core bioinformatics topics, the community specialises, relative to Turkish output,
+  in computational methods (genomic and regulatory networks, machine learning, phylogenomics, text
+  mining) and has published \NTools{} named tools and resources.
+\item Hundreds of topically similar but unconnected researcher pairs, almost all across
+  universities, point to concrete bridging opportunities.
+\end{itemize}
+
+\section*{Data Availability}
+Analysis code (MIT licence) and aggregate results: \url{https://github.com/mustafaerenkoc44/mapping-bioinformatics-turkiye}.
+A de-identified co-authorship edge list, the aggregate tables and the code of this version (CC BY 4.0 and MIT): \url{https://doi.org/10.5281/zenodo.24208634}. Results
+are reported in aggregate; no individual is named or ranked (KVKK).
+
+\section*{Funding}
+This work received no specific grant from any funding agency. The portal runs on a server of the 
+Bioinformatics Lab, Department of Computer Engineering, Istanbul Technical University.
+
+\section*{Conflict of Interest}
+None declared. The authors develop and maintain the trbio.info portal, which is free and
+non-commercial.
+
+\section*{Acknowledgements}
+Use of artificial-intelligence tools: a local large language model (Gemma, served by Ollama)
+assigns the portal's sub-field labels, and three large language models (Claude, Codex and Grok)
+served as independent labellers in the validation (Section~\ref{sec:data}). AI coding and writing
+assistants were used to help develop the analysis code and to draft and edit the text. The
+authors checked all code, numbers and text and take full responsibility for the content.
+
+\section*{Author Contributions}
+M.E.K.: software, data curation, formal analysis, visualisation, writing (original draft).
+A.\c{C}.: conceptualisation, supervision, writing (review and editing).
+
+\bibliographystyle{unsrtnat-bib}
+\bibliography{refs_bib}
+
+\begin{biography}{}{\author{Mustafa Eren Ko\c{c}} is at the Department of Computer Engineering,
+Istanbul Technical University, T\"urkiye. Mustafa Eren Ko\c{c} developed the trbio.info portal, its
+data pipeline and the analyses reported here.}
+\end{biography}
+
+\begin{biography}{}{\author{Ali \c{C}akmak} is a faculty member in the Department of Computer Engineering at Istanbul Technical University. His research interests include bioinformatics, data mining, data management, databases, and data science.}
+\end{biography}
+\end{document}

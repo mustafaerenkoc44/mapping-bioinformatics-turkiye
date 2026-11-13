@@ -1,0 +1,154 @@
+name,type,year,title,venue,doi,citations
+HotSprint,Database,2007,HotSprint: database of computational hot spots in protein interfaces,Nucleic Acids Research,10.1093/nar/gkm813,113
+mESAdb,Database,2010,mESAdb: microRNA Expression and Sequence Analysis Database,Nucleic Acids Research,10.1093/nar/gkq1256,40
+HotRegion,Database,2011,HotRegion: a database of predicted hot spot clusters,Nucleic Acids Research,10.1093/nar/gkr929,99
+iSNP,Database,2012,"iSNP: An integrated, automatically updated SNP database",International Symposium on Health Informatics and Bioinformatics (HIBIT),10.1109/hibit.2012.6209052,0
+GLASS,Database,2015,GLASS: a comprehensive database for experimentally validated GPCR-ligand associations,Bioinformatics,10.1093/bioinformatics/btv302,149
+RTFAdb,Database,2017,RTFAdb: A database of computationally predicted associations between retrotransposons and transcription factors in the human and mouse genomes,Genomics,10.1016/j.ygeno.2017.11.002,16
+DORMAN,Database,2019,DORMAN: Database of Reconstructed MetAbolic Networks,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2019.2944905,4
+MiST 3.0,Database,2019,MiST 3.0: an updated microbial signal transduction database with an emphasis on chemosensory systems,Nucleic Acids Research,10.1093/nar/gkz988,140
+MODOMICS,Database,2021,MODOMICS: a database of RNA modification pathways. 2021 update,Nucleic Acids Research,10.1093/nar/gkab1083,819
+CROssBAR,Database,2021,CROssBAR: comprehensive resource of biomedical relations with knowledge graph representations,Nucleic Acids Research,10.1093/nar/gkab543,44
+iNetModels 2.0,Database,2021,iNetModels 2.0: an interactive visualization and database of multi-omics data,Nucleic Acids Research,10.1093/nar/gkab254,47
+bHLHDB,Database,2022,bHLHDB: A next generation database of basic helix loop helix transcription factors based on deep learning model,Journal of Bioinformatics and Computational Biology,10.1142/s0219720022500147,4
+CiliaMiner,Database,2023,CiliaMiner: an integrated database for ciliopathy genes and ciliopathies,Database,10.1093/database/baad047,28
+Expansin gene family database,Database,2023,Expansin gene family database: A comprehensive bioinformatics resource for plant expansin multigene family,Journal of Bioinformatics and Computational Biology,10.1142/s0219720023500154,10
+CilioGenics,Database,2024,CilioGenics: an integrated method and database for predicting novel ciliary genes,Nucleic Acids Research,10.1093/nar/gkae554,28
+OmniPath,Database,2025,OmniPath: integrated knowledgebase for multi-omics analysis,Nucleic Acids Research,10.1093/nar/gkaf1126,23
+MetaboliticsDB,Database,2025,MetaboliticsDB: A Database of Metabolomics Analyses,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbbio.2025.3563807,0
+DARKIN,Dataset / benchmark,2025,DARKIN: a zero-shot benchmark for phosphosite–dark kinase association using protein language models,Bioinformatics,10.1093/bioinformatics/btaf480,0
+BioTriplex,Dataset / benchmark,2026,BioTriplex : a full-text annotated corpus for fine-tuning language models in gene-disease relation extraction tasks,Bioinformatics,10.1093/bioinformatics/btag037,0
+PRISM,Method / model,2005,PRISM: protein interactions by structural matching,Nucleic Acids Research,10.1093/nar/gki585,207
+HingeProt,Method / model,2007,HingeProt: Automated prediction of hinges in protein structures,Proteins Structure Function and Bioinformatics,10.1002/prot.21613,223
+DNABINDPROT,Method / model,2010,DNABINDPROT: fluctuation-based predictor of DNA-binding residues within a network of interacting residues,Nucleic Acids Research,10.1093/nar/gkq396,55
+SUMOtr,Method / model,2010,SUMOtr: SUMOylation site prediction based on 3D structure and hydrophobicity,International Symposium on Health Informatics and Bioinformatics (HIBIT),10.1109/hibit.2010.5478899,5
+M4B,Method / model,2012,M4B: A novel method for designing and ordering of the genetic devices,International Symposium on Health Informatics and Bioinformatics (HIBIT),10.1109/hibit.2012.6209054,1
+MCPath,Method / model,2013,MCPath: Monte Carlo path generation approach to predict likely allosteric pathways and functional residues,Nucleic Acids Research,10.1093/nar/gkt284,72
+HomSI,Method / model,2013,HomSI: a homozygous stretch identifier from next-generation sequencing data,Bioinformatics,10.1093/bioinformatics/btt686,44
+CISAPS,Method / model,2015,CISAPS: Complex Informational Spectrum for the Analysis of Protein Sequences,Advances in Bioinformatics,10.1155/2015/909765,52
+DynaFace,Method / model,2015,DynaFace: Discrimination between Obligatory and Non-obligatory Protein-Protein Interactions Based on the Complex’s Dynamics,PLoS Computational Biology,10.1371/journal.pcbi.1004461,14
+REFBSS,Method / model,2015,REFBSS: Reference based similarity search in biological network databases,IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB),10.1109/cibcb.2015.7300279,1
+BIOSSES,Method / model,2017,BIOSSES: a semantic sentence similarity estimation system for the biomedical domain,Bioinformatics,10.1093/bioinformatics/btx238,164
+GateKeeper,Method / model,2017,GateKeeper: a new hardware architecture for accelerating pre-alignment in DNA short read mapping,Bioinformatics,10.1093/bioinformatics/btx342,111
+DeepDTA,Method / model,2018,DeepDTA: deep drug–target binding affinity prediction,Bioinformatics,10.1093/bioinformatics/bty593,1724
+Hercules,Method / model,2018,Hercules: a profile HMM-based hybrid error correction algorithm for long reads,Nucleic Acids Research,10.1093/nar/gky724,41
+MIMOSA,Method / model,2018,MIMOSA: Algorithms for Microbial Profiling,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2018.2830324,3
+Shouji,Method / model,2019,Shouji: a fast and efficient pre-alignment filter for sequence alignment,Bioinformatics,10.1093/bioinformatics/btz234,85
+MEXCOwalk,Method / model,2019,MEXCOwalk: mutual exclusion and coverage based random walk to identify cancer modules,Bioinformatics,10.1093/bioinformatics/btz655,33
+Path2Surv,Method / model,2019,Path2Surv: Pathway/gene set-based survival analysis using multiple kernel learning,Bioinformatics,10.1093/bioinformatics/btz446,30
+RBPSponge,Method / model,2019,RBPSponge: genome-wide identification of lncRNAs that sponge RBPs,Bioinformatics,10.1093/bioinformatics/btz448,19
+InTAD,Method / model,2019,InTAD: chromosome conformation guided analysis of enhancer target genes,BMC Bioinformatics,10.1186/s12859-019-2655-2,16
+ST-Steiner,Method / model,2019,ST-Steiner: a spatio-temporal gene discovery algorithm,Bioinformatics,10.1093/bioinformatics/btz110,14
+SPADIS,Method / model,2019,SPADIS: An Algorithm for Selecting Predictive and Diverse SNPs in GWAS,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2019.2935437,13
+MDeePred,Method / model,2020,MDeePred: novel multi-channel protein featurization for deep learning-based binding affinity prediction in drug discovery,Bioinformatics,10.1093/bioinformatics/btaa858,116
+SneakySnake,Method / model,2020,"SneakySnake: a fast and accurate universal genome pre-alignment filter for CPUs, GPUs and FPGAs",Bioinformatics,10.1093/bioinformatics/btaa1015,65
+Apollo,Method / model,2020,"Apollo: a sequencing-technology-independent, scalable and accurate assembly polishing algorithm",Bioinformatics,10.1093/bioinformatics/btaa179,53
+DeepKinZero,Method / model,2020,DeepKinZero: zero-shot learning for predicting kinase–phosphosite associations involving understudied kinases,Bioinformatics,10.1093/bioinformatics/btaa013,47
+PAMOGK,Method / model,2020,PAMOGK: a pathway graph kernel-based multiomics approach for patient clustering,Bioinformatics,10.1093/bioinformatics/btaa655,28
+ChemBoost,Method / model,2020,ChemBoost: A Chemical Language Based Approach for Protein – Ligand Binding Affinity Prediction,Molecular Informatics,10.1002/minf.202000212,23
+VALOR2,Method / model,2020,VALOR2: characterization of large-scale structural variants using linked-reads,Genome biology,10.1186/s13059-020-01975-8,21
+Potpourri,Method / model,2020,Potpourri: An Epistasis Test Prioritization Algorithm via Diverse SNP Selection,Journal of Computational Biology,10.1089/cmb.2020.0429,3
+miRCoop,Method / model,2020,miRCoop: Identifying Cooperating miRNAs via Kernel Based Interaction Tests,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2020.3047901,1
+MatchMaker,Method / model,2021,MatchMaker: A Deep Learning Framework for Drug Synergy Prediction,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2021.3086702,188
+AMULET,Method / model,2021,AMULET: a novel read count-based method for effective multiplet detection from single nucleus ATAC-seq data,Genome biology,10.1186/s13059-021-02469-x,107
+SNF-NN,Method / model,2021,SNF-NN: computational method to predict drug-disease interactions using similarity network fusion and neural networks,BMC Bioinformatics,10.1186/s12859-020-03950-3,58
+IGPRED,Method / model,2021,IGPRED : Combination of convolutional neural and graph convolutional networks for protein secondary structure prediction,Proteins Structure Function and Bioinformatics,10.1002/prot.26149,19
+RDDSVM,Method / model,2021,RDDSVM: accurate prediction of A-to-I RNA editing sites from sequence using support vector machines,Functional & Integrative Genomics,10.1007/s10142-021-00805-9,10
+PrognosiT,Method / model,2021,PrognosiT: Pathway/gene set-based tumour volume prediction using multiple kernel learning,BMC Bioinformatics,10.1186/s12859-021-04460-6,2
+PRER,Method / model,2021,PRER: A patient representation with pairwise relative expression of proteins on biological networks,PLoS Computational Biology,10.1371/journal.pcbi.1008998,1
+DeepSide,Method / model,2022,DeepSide: A Deep Learning Approach for Drug Side Effect Prediction,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2022.3141103,43
+miRModuleNet,Method / model,2022,miRModuleNet: Detecting miRNA-mRNA Regulatory Modules,Frontiers in Genetics,10.3389/fgene.2022.767455,40
+ProbC,Method / model,2022,ProbC: joint modeling of epigenome and transcriptome effects in 3D genome,BMC Genomics,10.1186/s12864-022-08498-5,29
+SENSDeep,Method / model,2022,SENSDeep: An Ensemble Deep Learning Method for Protein–Protein Interaction Sites Prediction,Interdisciplinary Sciences Computational Life Sciences,10.1007/s12539-022-00543-x,23
+BioCode,Method / model,2022,BioCode: A Data-Driven Procedure to Learn the Growth of Biological Networks,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2022.3165092,21
+PersonaDrive,Method / model,2022,PersonaDrive: a method for the identification and prioritization of personalized cancer drivers,Bioinformatics,10.1093/bioinformatics/btac329,18
+CONGA,Method / model,2022,CONGA: Copy number variation genotyping in ancient genomes and low-coverage sequencing data,PLoS Computational Biology,10.1371/journal.pcbi.1010788,6
+voomSOM,Method / model,2022,voomSOM: voom-based Self-Organizing Maps for Clustering RNASequencing Data,Current Bioinformatics,10.2174/1574893618666221205154712,2
+NMSDR,Method / model,2022,NMSDR: Drug repurposing approach based on transcriptome data and network module similarity,Molecular Informatics,10.1002/minf.202200077,1
+BERT2OME,Method / model,2023,BERT2OME: Prediction of 2′-O-Methylation Modifications From RNA Sequence by Transformer Architecture Based on BERT,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2023.3237769,44
+BLEND,Method / model,2023,"BLEND: a fast, memory-efficient and accurate mechanism to find fuzzy seed matches in genome analysis",NAR Genomics and Bioinformatics,10.1093/nargab/lqad004,38
+PriPath,Method / model,2023,"PriPath: identifying dysregulated pathways from differential gene expression via grouping, scoring, and modeling with an embedded feature selection approach",BMC Bioinformatics,10.1186/s12859-023-05187-2,33
+miRdisNET,Method / model,2023,miRdisNET: Discovering microRNA biomarkers that are associated with diseases utilizing biological knowledge-based machine learning,Frontiers in Genetics,10.3389/fgene.2022.1076554,31
+GeNetOntology,Method / model,2023,"GeNetOntology: identifying affected gene ontology terms via grouping, scoring, and modeling of gene expression data utilizing biological knowledge-based machine learning",Frontiers in Genetics,10.3389/fgene.2023.1139082,21
+PiDeeL,Method / model,2023,PiDeeL: metabolic pathway-informed deep learning model for survival analysis and pathological classification of gliomas,Bioinformatics,10.1093/bioinformatics/btad684,9
+Predator,Method / model,2023,Predator: Predicting the Impact of Cancer Somatic Mutations on Protein-Protein Interactions,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2023.3262119,7
+DCDA,Method / model,2023,DCDA: CircRNA–Disease Association Prediction with Feed-Forward Neural Network and Deep Autoencoder,Interdisciplinary Sciences Computational Life Sciences,10.1007/s12539-023-00590-y,6
+MOKPE,Method / model,2023,MOKPE: drug–target interaction prediction via manifold optimization based kernel preserving embedding,BMC Bioinformatics,10.1186/s12859-023-05401-1,6
+PANACEA,Method / model,2023,PANACEA: network-based methods for pharmacotherapy prioritization in personalized oncology,Bioinformatics,10.1093/bioinformatics/btad022,2
+MuDCoD,Method / model,2023,MuDCoD: multi-subject community detection in personalized dynamic gene networks from single-cell RNA sequencing,Bioinformatics,10.1093/bioinformatics/btad592,2
+ASCARIS,Method / model,2023,ASCARIS: Positional feature annotation and protein structure-based representation of single amino acid variations,Computational and Structural Biotechnology Journal,10.1016/j.csbj.2023.09.017,1
+miRcorrNetPro,Method / model,2023,miRcorrNetPro: Unraveling Algorithmic Insights through Cross-Validation in Multi-Omics Integration for Comprehensive Data Analysis,IEEE International Conference on Bioinformatics and Biomedicine (BIBM),10.1109/bibm58861.2023.10385425,1
+NaProGraph,Method / model,2023,NaProGraph: Network Analyzer for Interactions between Nucleic Acids and Proteins,Current Bioinformatics,10.2174/0115748936266189231004110412,0
+DeepPTM,Method / model,2024,DeepPTM: Protein Post-translational Modification Prediction from Protein Sequences by Combining Deep Protein Language Model with Vision Transformers,Current Bioinformatics,10.2174/0115748936283134240109054157,45
+DRGAT,Method / model,2024,DRGAT: Predicting Drug Responses Via Diffusion-Based Graph Attention Network,Journal of Computational Biology,10.1089/cmb.2024.0807,31
+UTRGAN,Method / model,2024,UTRGAN: learning to generate 5′ UTR sequences for optimized translation efficiency and gene expression,Bioinformatics Advances,10.1093/bioadv/vbaf134,22
+AirLift,Method / model,2024,AirLift: A Fast and Comprehensive Technique for Remapping Alignments Between Reference Genomes,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbb.2024.3433378,5
+TextNetTopics-SFTS-SBTS,Method / model,2024,TextNetTopics-SFTS-SBTS: TextNetTopics Scoring Approaches Based Sequential Forward and Backward,Lecture notes in computer science,10.1007/978-3-031-64636-2_26,1
+LBSA-DRIVER,Method / model,2024,LBSA-DRIVER: A Novel Approach to Identify Cancer Driver Genes Using List-Based Simulated Annealing,Current Bioinformatics,10.2174/0115748936302984240604061302,0
+DeepAllo,Method / model,2025,DeepAllo: allosteric site prediction using protein language model (pLM) with multitask learning,Bioinformatics,10.1093/bioinformatics/btaf294,19
+RNAtranslator,Method / model,2025,RNAtranslator: Modeling protein-conditional RNA design as sequence-to-sequence natural language translation,PLoS Computational Biology,10.1371/journal.pcbi.1013541,7
+GAT-HiC,Method / model,2025,GAT-HiC: Efficient Reconstruction of 3D Chromosome Structure via Residual Graph Attention Neural Networks,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbbio.2025.3633195,7
+LYCEUM,Method / model,2025,LYCEUM: learning to call copy number variants on low-coverage ancient genomes,Bioinformatics,10.1093/bioinformatics/btaf244,3
+PathDisGene,Method / model,2025,"PathDisGene: Discovering Informative Gene Groups for Disease Diagnosis Using Pathway-Disease Associations and a Grouping, Scoring, Modeling-Based Machine Learning Approach",International Joint Conference on Biomedical Engineering Systems and Technologies (BIOSTEC),10.5220/0013378200003911,2
+GNNMutation,Method / model,2025,GNNMutation: a heterogeneous graph-based framework for cancer detection,BMC Bioinformatics,10.1186/s12859-025-06133-0,1
+EnSCAN,Method / model,2025,EnSCAN: ENsemble Scoring for prioritizing CAusative variaNts across multiplatform GWASs for late-onset alzheimer’s disease,BioData Mining,10.1186/s13040-025-00436-x,0
+DeepSynBa,Method / model,2026,DeepSynBa: actionable drug combination prediction with complete dose-response profiles,Bioinformatics,10.1093/bioinformatics/btag416,1
+SELFormerMM,Method / model,2026,"SELFormerMM: multimodal molecular representation learning via SELFIES, structure, text, and knowledge graph integration",Bioinformatics,10.1093/bioinformatics/btag451,0
+ConGen,Method / model,2026,ConGen: Targeted Molecule Generation Through Contrastive Learning and Latent Optimization,Molecular Informatics,10.1002/minf.70038,0
+PUFFIN,Method / model,2026,PUFFIN: protein unit discovery with functional supervision,Bioinformatics,10.1093/bioinformatics/btag265,0
+STAR-GO,Method / model,2026,STAR-GO: improving protein function prediction by learning to hierarchically integrate ontology-informed semantic embeddings,Bioinformatics,10.1093/bioinformatics/btag146,0
+Deeptaxim,Method / model,2026,Deeptaxim: Comprehensive classification analysis for taxonomic datasets using image-based deep-learning models,Computational Biology and Chemistry,10.1016/j.compbiolchem.2026.109063,0
+MOSAIC,Method / model,2026,MOSAIC: MOtif Set With Maximal InfluenCe on Network,IEEE Transactions on Computational Biology and Bioinformatics,10.1109/tcbbio.2026.3713273,0
+GraphXtract,Method / model,2026,GraphXtract: Adaptive Graph-Based Sentence Selection for Resource-Efficient Lay Summarization with Large Language Models,"ACM International Conference on Bioinformatics, Computational Biology, and Health Informatics (ACM-BCB)",10.1145/3807503.3819376,0
+MetabOmics,Method / model,2026,MetabOmics: Metabolism-Oriented Omics Data Integration,"ACM International Conference on Bioinformatics, Computational Biology, and Health Informatics (ACM-BCB)",10.1145/3807503.3819462,0
+mFLIP,Method / model,2026,mFLIP: metabolic flux interval prediction,BMC Bioinformatics,10.1186/s12859-026-06500-5,0
+LCPan,Method / model,2026,LCPan: efficient variation graph construction using locally consistent parsing,Genome biology,10.1186/s13059-026-04088-w,0
+ChiBE,Software / pipeline,2009,ChiBE: interactive visualization and manipulation of BioPAX pathway models,Bioinformatics,10.1093/bioinformatics/btp665,56
+METU-SNP,Software / pipeline,2011,METU-SNP: An Integrated Software System for SNPComplex Disease Association Analysis,Berichte aus der medizinischen Informatik und Bioinformatik/Journal of integrative bioinformatics,10.1515/jib-2011-187,8
+SCALCE,Software / pipeline,2012,SCALCE: boosting sequence compression algorithms using locally consistent encoding,Bioinformatics,10.1093/bioinformatics/bts593,149
+mrsFAST-Ultra,Software / pipeline,2014,"mrsFAST-Ultra: a compact, SNP-aware mapper for high performance sequencing applications",Nucleic Acids Research,10.1093/nar/gku370,67
+MD-TASK,Software / pipeline,2017,MD-TASK: a software suite for analyzing molecular dynamics trajectories,Bioinformatics,10.1093/bioinformatics/btx349,219
+PlanTEnrichment,Software / pipeline,2017,PlanTEnrichment: A tool for enrichment analysis of transposable elements in plants,Genomics,10.1016/j.ygeno.2017.05.008,23
+GLANET,Software / pipeline,2017,GLANET: genomic loci annotation and enrichment tool,Bioinformatics,10.1093/bioinformatics/btx326,16
+geneXpharma,Software / pipeline,2017,Transcriptomic-Guided Drug Repositioning Supported by a New Bioinformatics Search Tool: geneXpharma,OMICS A Journal of Integrative Biology,10.1089/omi.2017.0127,27
+ECPred,Software / pipeline,2018,ECPred: a tool for the prediction of the enzymatic functions of protein sequences based on the EC nomenclature,BMC Bioinformatics,10.1186/s12859-018-2368-y,164
+gRINN,Software / pipeline,2018,gRINN: a tool for calculation of residue interaction energies and protein energy network analysis of molecular dynamics simulations,Nucleic Acids Research,10.1093/nar/gky381,122
+MODE-TASK,Software / pipeline,2018,MODE-TASK: large-scale protein motion tools,Bioinformatics,10.1093/bioinformatics/bty427,58
+JOA,Software / pipeline,2019,JOA: Joint Overlap Analysis of multiple genomic interval sets,BMC Bioinformatics,10.1186/s12859-019-2698-4,4
+cd2sbgnml,Software / pipeline,2020,cd2sbgnml: bidirectional conversion between CellDesigner and SBGN formats,Bioinformatics,10.1093/bioinformatics/btz969,10
+driveR,Software / pipeline,2021,driveR: a novel method for prioritizing cancer driver genes using somatic genomics data,BMC Bioinformatics,10.1186/s12859-021-04203-7,10
+NoRCE,Software / pipeline,2021,NoRCE: non-coding RNA sets cis enrichment tool,BMC Bioinformatics,10.1186/s12859-021-04112-9,7
+SLPred,Software / pipeline,2022,SLPred: a multi-view subcellular localization prediction tool for multi-location human proteins,Bioinformatics,10.1093/bioinformatics/btac458,8
+FastRemap,Software / pipeline,2022,FastRemap: a tool for quickly remapping reads between genome assemblies,Bioinformatics,10.1093/bioinformatics/btac554,5
+pydebiaseddta,Software / pipeline,2023,A Computational Software for Training Robust Drug–Target Affinity Prediction Models: pydebiaseddta,Journal of Computational Biology,10.1089/cmb.2023.0194,1
+READv2,Software / pipeline,2024,READv2: advanced and user-friendly detection of biological relatedness in archaeogenomics,Genome biology,10.1186/s13059-024-03350-3,74
+CAP-RNAseq,Software / pipeline,2024,CAP-RNAseq: an integrated pipeline for functional annotation and prioritization of co-expression clusters,Briefings in Bioinformatics,10.1093/bib/bbad536,2
+COSAP,Software / pipeline,2024,COSAP: Comparative Sequencing Analysis Platform,BMC Bioinformatics,10.1186/s12859-024-05756-z,2
+VCF observer,Software / pipeline,2024,VCF observer: a user-friendly software tool for preliminary VCF file analysis and comparison,BMC Bioinformatics,10.1186/s12859-024-05860-0,2
+SCITUNA,Software / pipeline,2025,SCITUNA: single-cell data integration tool using network alignment,BMC Bioinformatics,10.1186/s12859-025-06087-3,2
+BioLake,Software / pipeline,2025,BioLake: an RNA expression analysis framework for prostate cancer biomarker powered by data lakehouse,BMC Bioinformatics,10.1186/s12859-025-06050-2,2
+miRCuit,Software / pipeline,2025,"A Regulatory Circuits Analysis Tool, “miRCuit,” Helps Reveal Breast Cancer Pathways: Toward Systems Medicine in Oncology",OMICS A Journal of Integrative Biology,10.1089/omi.2024.0201,0
+gaftools,Software / pipeline,2026,gaftools: a toolkit for analyzing and manipulating pangenome alignments,Bioinformatics,10.1093/bioinformatics/btag406,4
+BioMark,Software / pipeline,2026,BioMark: biomarker analysis tool,BMC Bioinformatics,10.1186/s12859-025-06346-3,1
+CovMutEx,Software / pipeline,2026,CovMutEx: An Extensible Software Framework for Exploring SARS-CoV-2 Genome-Wide Mutation Probabilities,Current Bioinformatics,10.2174/0115748936460268260724054756,0
+GenRiskPro,Software / pipeline,2026,GenRiskPro: A Comprehensive Whole-Genome Sequencing Analysis Platform for Clinical and Wellness Applications,Computational and Structural Biotechnology Journal,10.34133/csbj.0011,0
+HotPoint,Web server / service,2010,HotPoint: hot spot prediction server for protein interfaces,Nucleic Acids Research,10.1093/nar/gkq323,207
+MuD,Web server / service,2010,MuD: an interactive web server for the prediction of non-neutral substitutions using protein structural data,Nucleic Acids Research,10.1093/nar/gkq528,38
+VISIBIOweb,Web server / service,2010,VISIBIOweb: visualization and layout services for BioPAX pathway models,Nucleic Acids Research,10.1093/nar/gkq352,17
+MCPep,Web server / service,2012,Monte Carlo simulations of peptide-membrane interactions with the MCPep web server,Nucleic Acids Research,10.1093/nar/gks577,29
+PHISTO,Web server / service,2013,PHISTO: pathogen–host interaction search tool,Bioinformatics,10.1093/bioinformatics/btt137,173
+PRISM,Web server / service,2014,PRISM: a web server and repository for prediction of protein–protein interactions and modeling their 3D complexes,Nucleic Acids Research,10.1093/nar/gku397,205
+PANOGA,Web server / service,2014,PANOGA: a web server for identification of SNP-targeted pathways from genome-wide association study data,Bioinformatics,10.1093/bioinformatics/btt743,32
+PathwayMapper,Web server / service,2017,PathwayMapper: a collaborative visual web editor for cancer pathways and genomic data,Bioinformatics,10.1093/bioinformatics/btx149,66
+PROSES,Web server / service,2018,PROSES: A Web Server for Sequence-Based Protein Encoding,Journal of Computational Biology,10.1089/cmb.2018.0049,5
+ProSNEx,Web server / service,2019,ProSNEx: a web-based application for exploration and analysis of protein structures using network formalism,Nucleic Acids Research,10.1093/nar/gkz390,24
+Newt,Web server / service,2020,"Newt: a comprehensive web-based tool for viewing, constructing and analyzing biological maps",Bioinformatics,10.1093/bioinformatics/btaa850,43
+RPINBASE,Web server / service,2020,RPINBASE: An online toolbox to extract features for predicting RNA-protein interactions,Genomics,10.1016/j.ygeno.2020.02.013,14
+ConVarT,Web server / service,2021,ConVarT: a search engine for matching human genetic variants with variants from non-human species,Nucleic Acids Research,10.1093/nar/gkab939,27
+MSABrowser,Web server / service,2021,"MSABrowser: dynamic and fast visualization of sequence alignments, variations and annotations",Bioinformatics Advances,10.1093/bioadv/vbab009,3
+SyBLaRS,Web server / service,2022,"SyBLaRS: A web service for laying out, rendering and mining biological maps in SBGN, SBML and more",PLoS Computational Biology,10.1371/journal.pcbi.1010635,1
+HMI-PRED 2.0,Web server / service,2022,HMI-PRED 2.0: a biologist-oriented web application for prediction of host–microbe protein–protein interaction by interface mimicry,Bioinformatics,10.1093/bioinformatics/btac633,6
+SyBValS,Web server / service,2025,SyBValS: a validation and error resolution service for biological pathway maps,BMC Genomics,10.1186/s12864-025-12454-4,0
+i-gRINN,Web server / service,2026,i-gRINN: a next-generation web server for protein energy network analysis of heterogeneous biomolecular systems with natural language-based data exploration,Nucleic Acids Research,10.1093/nar/gkag516,0
+SV-EViz,Web server / service,2026,SV-EViz: a user-friendly web platform for structural variant evaluation and visualization,BMC Bioinformatics,10.1186/s12859-026-06658-y,0
+PG2,Web server / service,2026,PG2: algorithms and a web-based tool for effective layout and visual analysis of pangenome graphs,BMC Bioinformatics,10.1186/s12859-026-06555-4,0

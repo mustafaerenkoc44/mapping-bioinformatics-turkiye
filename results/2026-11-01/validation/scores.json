@@ -1,0 +1,45 @@
+{
+  "community": {
+    "samples": 200,
+    "decided": 197,
+    "tp": 81,
+    "fp": 19,
+    "fn": 28,
+    "tn": 69,
+    "precision": 0.81,
+    "recall_in_sample": 0.743,
+    "pairwise_kappa": {
+      "claude~codex": 0.318,
+      "claude~grok": 0.873,
+      "codex~grok": 0.32
+    },
+    "label_counts": {
+      "claude": {
+        "yes": 100,
+        "no": 95,
+        "unsure": 5
+      },
+      "codex": {
+        "yes": 169,
+        "no": 27,
+        "unsure": 4
+      },
+      "grok": {
+        "yes": 109,
+        "no": 91
+      }
+    }
+  },
+  "subfields": {
+    "samples": 100,
+    "precision": 0.556,
+    "recall": 0.422,
+    "f1": 0.48
+  },
+  "labellers": {
+    "claude": "Claude (sub-agent of the analysis session)",
+    "codex": "Codex gpt-6.1-sol",
+    "grok": "Grok grok-4.7"
+  },
+  "design": "community: 100 catalogue + 100 outside (50 highest-scoring near misses + 50 random); majority of yes/no votes; subfields: labels chosen by >=2 of 3"
+}

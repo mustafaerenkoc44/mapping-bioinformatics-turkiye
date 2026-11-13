@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or its data releases, please cite the papers below and trbio.info."
+title: "Mapping bioinformatics in Türkiye: analysis code for the trbio.info papers"
+authors:
+  - family-names: "Koç"
+    given-names: "Mustafa Eren"
+    orcid: "https://orcid.org/0009-0006-1599-8266"
+    affiliation: "Istanbul Technical University"
+  - family-names: "Çakmak"
+    given-names: "Ali"
+    orcid: "https://orcid.org/0000-0002-1382-6130"
+    affiliation: "Istanbul Technical University"
+license: MIT
+repository-code: "https://github.com/mustafaerenkoc44/mapping-bioinformatics-turkiye"
+url: "https://trbio.info"
+keywords:
+  - bioinformatics community
+  - co-authorship network
+  - scientometrics
+  - Türkiye
+  - OpenAlex

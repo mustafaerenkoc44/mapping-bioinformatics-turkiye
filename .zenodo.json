@@ -1,0 +1,12 @@
+{
+  "title": "Mapping bioinformatics in Türkiye: analysis code and de-identified network release",
+  "upload_type": "software",
+  "description": "Analysis pipeline for the trbio.info papers (landscape review and resource paper). Data releases contain only aggregates and a de-identified co-authorship edge list (CC BY 4.0); code is MIT.",
+  "creators": [
+    {"name": "Koç, Mustafa Eren", "affiliation": "Istanbul Technical University", "orcid": "0009-0006-1599-8266"},
+    {"name": "Çakmak, Ali", "affiliation": "Istanbul Technical University", "orcid": "0000-0002-1382-6130"}
+  ],
+  "license": "MIT",
+  "keywords": ["bioinformatics community", "co-authorship network", "scientometrics", "Türkiye", "OpenAlex"],
+  "related_identifiers": [{"identifier": "https://trbio.info", "relation": "isSupplementTo", "scheme": "url"}]
+}

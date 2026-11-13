@@ -1,0 +1,11 @@
+model,roc_auc,average_precision,precision_at_50,precision_at_100
+common_neighbours,0.661,0.0328,0.06,0.09
+adamic_adar,0.661,0.0305,0.08,0.04
+jaccard,0.662,0.0381,0.16,0.12
+resource_allocation,0.661,0.0299,0.04,0.03
+pref_attachment,0.683,0.0119,0.02,0.04
+neg_path_length,0.74,0.0395,0.04,0.07
+topic_cosine,0.527,0.0042,0.0,0.0
+logistic_regression,0.77,0.0563,0.24,0.13
+gradient_boosting,0.711,0.0478,0.12,0.12
+base_rate,0.5,0.0039,0.0039,0.0039

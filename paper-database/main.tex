@@ -1,0 +1,532 @@
+%% Generated numbers: python -m mbt.numbers. Do not type numbers by hand.
+%% References: python tools/journal_bibs.py writes refs.bib (web pages are cited in the text).
+\PassOptionsToPackage{numbers,round,sort&compress}{natbib}
+\RequirePackage{silence}% the journal class loads subfloat, subfig and appendix, whose warnings concern the class
+\WarningsOff[subfloat,subfig,appendix]
+\documentclass[webpdf,contemporary,large]{oup-authoring-template}
+\usepackage{iftex}
+\ifPDFTeX% pdfLaTeX (Overleaf): Turkish letters as single glyphs, so the PDF text can be searched and copied
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}% Latin Modern, the font of the XeLaTeX build
+\fi
+\usepackage{microtype}% fewer overfull and loose lines
+\usepackage{bookmark}% PDF outline without level warnings
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }% the class's script font at every size it uses
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6>rsfs5<6-8>rsfs7<8->rsfs10}{}
+\makeatletter\let\@author\@empty\makeatother% the class appends authors to LaTeX's "no author" default
+\usepackage{booktabs,xcolor}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\input{numbers.tex}
+\newcommand{\figdir}{../results/\SnapshotLabel/figures}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\DataVersion}{1.0}% the TRBio version this paper describes (portal About page)
+
+\journaltitle{Database}
+\DOI{DOI HERE}
+\copyrightyear{2026}
+\pubyear{2026}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Original article}
+\firstpage{1}
+
+\title[TRBio]{TRBio: A Curated Knowledge Base and Network Resource for the Bioinformatics Research Community in T\"urkiye}
+\author[1]{Mustafa Eren Ko\c{c}}
+\author[1,$\ast$]{Ali \c{C}akmak}
+\authormark{Ko\c{c} and \c{C}akmak}
+\address[1]{\orgdiv{Department of Computer Engineering}, \orgname{Istanbul Technical University},
+\orgaddress{\state{Istanbul}, \country{T\"urkiye}}}
+\corresp[$\ast$]{Corresponding author. \href{mailto:ali.cakmak@itu.edu.tr}{ali.cakmak@itu.edu.tr}.
+ORCID: M.~E.~Ko\c{c} 0009-0006-1599-8266; A.~\c{C}akmak 0000-0002-1382-6130.}
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+\abstract{National academic records describe who works where, who trained whom and which
+projects were funded, but in T\"urkiye they are published only as human-readable pages
+(Y\"OK Akademik), while global bibliographic indexes lack these local records. TRBio is a
+curated knowledge base of the bioinformatics research community in T\"urkiye that links Y\"OK
+Akademik profiles to OpenAlex through strict, ORCID-based identity resolution, defines the
+community with a transparent and frozen scoring method, annotates researchers with curated
+sub-fields, and exposes profiles, a co-authorship network, university views and a
+collaborator recommender. TRBio version \DataVersion{} (snapshot of \SnapshotLabel) lists \NMembers{} researchers at
+\NUniversities{} universities, drawn from \NRecords{} scored records, with \UniqueBioWorks{}
+distinct bioinformatics works. Against an independent three-labeller panel, \ValPrecision\%
+of sampled catalogue members are bioinformatics researchers, a source-verified check of \IdCheckSampled{}
+random identity matches found \IdCheckCorrect{} correct, and the collaborator recommender,
+validated retrospectively on collaborations formed after 2020, reaches an area under the ROC
+curve (ROC-AUC) of \RecAuc{} and
+\RecPrecFifty\% precision among its top 50 suggestions. Researchers can request corrections
+through a moderated workflow with an audit log, or the removal of their profile. All data
+are browsable without login, in Turkish or English, and through a documented read-only API.
+\textbf{Database URL:} \url{https://trbio.info/}}
+\keywords{bioinformatics community; knowledge base; researcher network; collaborator recommendation; T\"urkiye; open data}
+
+\begin{document}
+\maketitle
+% ---------------------------------------------------------------------------------------
+\section{Introduction}
+Finding experts and potential collaborators in a small but growing field depends on local
+knowledge that global indexes rarely hold: a researcher's department, the theses they
+supervised, the projects they ran. In T\"urkiye this information is public in Y\"OK
+Akademik, the national registry maintained by the Council of Higher Education, but only as
+web pages for people to read. TRBio turns these records, linked to OpenAlex
+\citep{priem2022openalex}, into a curated resource for one community: bioinformatics.
+
+TRBio differs from national systems and from global scholarly knowledge graphs in its
+focus on curation for a single field: a transparent community definition, field-specific
+sub-field annotation, network views and a collaborator recommender validated on later
+collaborations. Within T\"urkiye, Y\"OK Akademik lists academics with their publications, projects, theses
+and patents for every university but offers no documented API or network features
+(\url{https://akademik.yok.gov.tr/AkademikArama/}); AVES\.IS is a commercial
+research-information system deployed by individual universities
+(\url{https://www.abisteknoloji.com.tr/}); and TR Dizin indexes Turkish journals
+(\url{https://trdizin.gov.tr/}). Global resources are richer in links but do not hold the
+Y\"OK-derived records -- department of appointment, supervised theses and nationally funded
+projects: OpenAlex is an open, CC0 index with a public API \citep{priem2022openalex}
+(\url{https://help.openalex.org/access/pricing.md}); ORCID provides identifiers
+\citep{haak2012orcid} (\url{https://info.orcid.org/what-is-orcid/}); Scholia builds co-author
+and topic networks from Wikidata \citep{nielsen2017scholia}
+(\url{https://scholia.toolforge.org/about}); AMiner offers collaboration recommendation
+\citep{wan2019aminer}; Dimensions links publications with grants, patents and trials
+\citep{herzog2020dimensions} (\url{https://www.dimensions.ai/scientometric-research/}); and
+institutional systems such as Pure (\url{https://www.elsevier.com/products/pure}) and VIVO
+\citep{conlon2019vivo} present one institution's researchers. Two further national services hold
+local records: T\"UB\.ITAK's researcher information system ARB\.IS, run since 2004, stores the CVs and
+publication lists that researchers enter themselves, mainly to apply for T\"UB\.ITAK funding and to
+serve as reviewers (\url{https://arbis.tubitak.gov.tr/}); and the National Thesis Centre of the
+Council of Higher Education indexes theses by author, advisor, subject and keyword, with the full
+text where the author permits it (\url{https://tez.yok.gov.tr/UlusalTezMerkezi/}). Web pages were
+accessed on 1 November 2026 (ARB\.IS and the National Thesis Centre on 11 November 2026).
+Table~\ref{tab:related} summarises the features that could be verified from official pages
+or publications.
+
+TRBio builds on four lines of work. Linking records to the right person is the problem of author
+name disambiguation \citep{smalheiser2009and,ferreira2012survey}: models such as Author-ity for
+MEDLINE \citep{torvik2009medline} and later methods for PubMed \citep{sanyal2021pubmed} estimate
+from names, co-authors and venues whether two records share an author, whereas TRBio links records
+only through ORCID identifiers \citep{haak2012orcid} and leaves unconfirmed records unmatched.
+Finding people with given knowledge is studied as expertise retrieval
+\citep{balog2012expertise,husain2019expert}; academic search systems such as ArnetMiner build
+researcher profiles and networks from web sources \citep{tang2008arnetminer}. Suggesting future
+collaborators is a link-prediction task \citep{libennowell2007linkprediction,lu2011linkprediction}:
+neighbourhood scores such as common neighbours and the Adamic--Adar index \citep{adamic2003friends},
+preferential attachment \citep{newman2001clustering} and models that combine network and content
+features \citep{kong2016collaborator} are the usual baselines, and TRBio is evaluated against
+them. Finally, TRBio applies biocuration, the work of turning records into structured, checked
+knowledge \citep{howe2008biocuration,isb2018biocuration}, to a research community instead of
+molecules: as in the community curation of PomBase \citep{lock2020pombase}, the people described
+correct their own records, and, as in recent work on language-model-assisted curation and
+annotation \citep{caufield2024spires,gilardi2023chatgpt}, a language model proposes sub-field labels
+that curators and researchers can change.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{TRBio and related resources (features verified from official pages or publications,
+1 and 11 November 2026; ``not stated'' = not documented on the pages consulted).}
+\label{tab:related}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Resource & Scope & Open access & Public API & Local records (theses, projects, departments) & Network or collaborator features \\
+\midrule
+TRBio & T\"urkiye, bioinformatics & free, no login; CC BY 4.0 & yes (\texttt{/api/v1}) & yes & co-authorship network; validated recommender \\
+Y\"OK Akademik & T\"urkiye, all fields & free to search & not stated & yes & not stated \\
+AVES\.IS & one university & commercial product & not stated & per institution & not stated \\
+TR Dizin & Turkish journals & free to search & not stated & project records & no \\
+T\"UB\.ITAK ARB\.IS & T\"urkiye, researchers of all fields & login; entered by researchers & not stated & CVs, publications & not stated \\
+Y\"OK National Thesis Centre & T\"urkiye, theses & free to search; full text if the author permits & not stated & theses and advisors & advisor search only \\
+OpenAlex & global, all fields & CC0 & yes & institutions only & not stated \\
+ORCID & global identifiers & free for researchers & yes & no & no \\
+Scholia & global (Wikidata) & open, CC0 data & via Wikidata SPARQL & no & co-author and topic networks \\
+AMiner & global & not stated & not stated & no & collaboration recommendation \\
+Dimensions & global & free for non-commercial research & yes, on application & grants, patents & not stated \\
+Pure / VIVO & one institution & commercial / open source & not stated & per institution & collaborations (Pure) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ---------------------------------------------------------------------------------------
+\section{Materials and Methods}
+\subsection{Architecture}
+Figure~\ref{fig:arch} shows the architecture of TRBio. Collection jobs read the public sources and
+write to a MongoDB knowledge base; batch jobs score researchers, assign sub-field labels,
+de-duplicate works and pre-compute the network and the recommender features; and a FastAPI
+application with Jinja templates serves the public pages, the read-only API and the researcher and
+administrator panels behind a Cloudflare tunnel. Corrections, removals and exclusions made in the
+panels are stored as curation decisions and re-applied after every refresh. A strict
+content-security policy, cross-site request forgery (CSRF) protection and role-based access protect
+the panels; public pages need no login. An automated suite of more than 3,500 tests runs before
+every push, deployments are refused while a data job runs, and no job can start during a
+deployment. English pages are produced from the Turkish templates by a reviewed phrase table. The
+API (\texttt{/api/v1}) serves the catalogue, records, sub-field and university counts and
+collaborator suggestions, without e-mail addresses or photos, at 60 requests per minute per client.
+
+\paragraph{Versions.} Every data refresh or notable change of the portal is released as a new
+numbered version, listed with its date and changes on the About page
+(\url{https://trbio.info/about}); every page shows the version in use in its footer, and the API
+returns it (\texttt{data\_version}). This paper describes TRBio version \DataVersion{}, the snapshot of
+\SnapshotLabel; on 11 November 2026 the portal served version 1.2.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, x=1cm, y=1cm,
+  box/.style={draw, rounded corners=2pt, align=center, text width=27mm, minimum height=10mm, fill=white, inner sep=2pt},
+  src/.style={box, fill=black!4}, store/.style={box, fill=black!8, minimum height=46mm, text width=29mm},
+  arr/.style={-{Stealth[length=2mm]}, thick}, both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick},
+  head/.style={font=\footnotesize\bfseries, text=black!70}]
+\node[head] at (0,3.3) {Sources};
+\node[head] at (3.45,3.3) {Collection};
+\node[head] at (6.9,3.3) {Storage};
+\node[head] at (10.35,3.3) {Batch processing};
+\node[head] at (13.8,3.3) {Serving};
+\node[src] (yok) at (0,1.25) {Y\"OK Akademik\\profiles, theses,\\projects, patents};
+\node[src] (oa) at (0,-1.25) {OpenAlex, ORCID\\works, authorships,\\topics};
+\node[box] (crawl) at (3.45,1.25) {Y\"OK collector\\robots.txt check,\\paced workers,\\task queue};
+\node[box] (ident) at (3.45,-1.25) {OpenAlex fetcher +\\strict identity\\(ORCID match)};
+\node[store] (kb) at (6.9,0) {Knowledge base\\(MongoDB)\\[3pt] researchers, works\\(source-marked)\\[2pt] collaborations,\\network\\[2pt] curation decisions,\\audit log\\[2pt] job state};
+\node[box] (score) at (10.35,2.1) {Frozen scoring\\(versioned code)};
+\node[box] (llm) at (10.35,0.7) {Sub-field labels\\(local LLM, Ollama)};
+\node[box] (dedup) at (10.35,-0.7) {De-duplication\\of works};
+\node[box] (net) at (10.35,-2.1) {Network metrics,\\recommender features};
+\node[box] (web) at (13.8,1.6) {Public pages, TR/EN\\(FastAPI, Jinja)};
+\node[box] (api) at (13.8,0) {Read-only API\\\texttt{/api/v1}};
+\node[box] (panel) at (13.8,-1.6) {Researcher and\\admin panels};
+\node[draw, dashed, rounded corners=3pt, inner sep=4pt, fit=(web)(api)(panel), label={[font=\scriptsize, text=black!70]below:behind a Cloudflare tunnel}] (srv) {};
+\draw[arr] (yok) -- (crawl); \draw[arr] (oa) -- (ident);
+\draw[arr] (crawl) -- (crawl -| kb.west); \draw[arr] (ident) -- (ident -| kb.west);
+\foreach \n in {score,llm,dedup,net} \draw[both] (\n.west -| kb.east) -- (\n.west);
+\draw[arr] (kb.north) -- ++(0,0.45) -| (srv.north);
+\draw[arr] (panel.west) -- (12.05,-1.6) -- (12.05,-3.05) -| node[pos=0.25, below, font=\scriptsize] {corrections, removals, exclusions} (kb.south);
+\end{tikzpicture}
+\caption{TRBio architecture. Collection jobs read the public sources (Y\"OK Akademik after checking
+its robots.txt; OpenAlex and ORCID through their APIs) and link the records by ORCID into one
+MongoDB document per researcher. Batch jobs score researchers with the frozen scoring code, assign
+sub-field labels with a local language model, de-duplicate works and pre-compute the network and
+the recommender features. The FastAPI application serves the public pages, the read-only API and
+the panels, whose curation decisions are written back and re-applied after every refresh.}
+\label{fig:arch}
+\par\smallskip{\footnotesize Alt text: Architecture diagram in five columns: sources (Y\"OK
+Akademik; OpenAlex and ORCID), collection (the Y\"OK collector with a robots.txt check, paced
+workers and a task queue; the OpenAlex fetcher with strict ORCID identity), storage (the MongoDB
+knowledge base with researchers, works, collaborations, the network, curation decisions, the audit
+log and job state), batch processing (frozen scoring, sub-field labels from a local language model,
+de-duplication of works, network metrics and recommender features, each reading from and writing
+to the knowledge base) and serving (public pages, the read-only API and the researcher and admin
+panels, inside a dashed box marked as behind a Cloudflare tunnel). An arrow from the panels back to
+the knowledge base is labelled corrections, removals and exclusions.}
+\end{figure*}
+
+\subsection{Data Sources and Ingestion}
+Y\"OK Akademik profiles are read by a purpose-built crawler that parses the profile tabs:
+appointment and academic history, education with thesis titles, articles, conference papers,
+books, projects, patents and supervised theses. The crawler complies with the site's robots
+exclusion file: every worker reads \texttt{robots.txt} before its first request and stops unless
+the pages it needs are allowed (on 11 November 2026 the file allowed all paths, and the site linked
+no separate terms of use). It requests only public pages, each worker sends at most one request
+every five seconds (with random jitter), and the refreshes ran with at most ten workers, so the
+crawl as a whole stays below two requests per second; failed requests are retried in widening
+rounds from five minutes to four hours.
+OpenAlex \citep{priem2022openalex} supplies authorships, affiliations, topics, open-access status
+and citation indicators. ORCID
+identifiers recorded in Y\"OK profiles and in OpenAlex author records provide the link between the two.
+
+\subsection{Strict Identity Resolution}
+Y\"OK researchers are matched to OpenAlex authors when the ORCID in their Y\"OK profile equals the
+ORCID of an OpenAlex author; a second, strict pass looks up the remaining Y\"OK ORCIDs through the
+OpenAlex API. Records whose identity cannot be confirmed this way are left unmatched rather than
+matched by name similarity. In version \DataVersion{}, \IdMatched{} of \NMembers{} members are
+matched (\IdOrcidBase{} directly, \IdOrcidApi{} by the strict API pass) and \IdUnmatched{} remain unmatched.
+
+\subsection{Data Model}
+Each researcher is one document holding identifiers (Y\"OK, ORCID, OpenAlex), personal and
+appointment data, affiliations from both sources, the merged publication list (each work
+marked as found in Y\"OK, in OpenAlex or in both), projects, patents, supervised theses,
+education and appointment history, research areas and the computed scores. Separate
+collections hold collaboration lists, the pre-computed network, correction requests, the audit
+log, removal requests and the curation decisions, so that curated changes survive every data
+refresh (Figure~\ref{fig:datamodel}).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3mm,
+  doc/.style={draw, rounded corners=2pt, align=left, text width=52mm, fill=black!4, inner sep=4pt},
+  col/.style={draw, rounded corners=2pt, align=center, text width=32mm, minimum height=7mm, fill=white},
+  link/.style={draw=black!55}]
+\node[doc] (r) {\textbf{researchers} (one document per researcher)\\[2pt]
+identifiers: Y\"OK, ORCID, OpenAlex\\ personal and appointment data\\ affiliations (Y\"OK, OpenAlex)\\
+works, each marked Y\"OK / OpenAlex / both\\ projects, patents, supervised theses\\
+education and appointment history\\ research areas (sub-fields)\\ computed scores and flags};
+\node[col, above left=5mm and -10mm of r] (c1) {collaborations};
+\node[col, above right=5mm and -10mm of r] (c2) {pre-computed network};
+\node[col, left=8mm of r, yshift=6mm] (c3) {correction requests};
+\node[col, left=8mm of r, yshift=-8mm] (c4) {audit log};
+\node[col, right=8mm of r, yshift=6mm] (c5) {removal requests};
+\node[col, right=8mm of r, yshift=-8mm] (c6) {curation decisions};
+\foreach \c in {c1,c2,c3,c4,c5,c6} \draw[link] (\c) -- (r);
+\end{tikzpicture}
+\caption{Data model. Each researcher is one document; separate collections, linked by the Y\"OK
+identifier, hold collaborations, the network, moderation records and curation decisions, which
+are re-applied after every data refresh.}
+\label{fig:datamodel}
+\par\smallskip{\footnotesize Alt text: Diagram with one large box in the centre, the researcher
+document, listing identifiers, personal and appointment data, affiliations, works with their source,
+projects, patents, supervised theses, education and appointment history, research areas and scores.
+Six smaller boxes around it, each joined to it by a line, name the separate collections:
+collaborations, pre-computed network, correction requests, audit log, removal requests and curation
+decisions.}
+\end{figure*}
+
+\subsection{Defining the Bioinformatics Community}
+Each researcher is scored by bioinformatics keywords in their fields of study and by
+bioinformatics articles and conference papers weighted by journal quartile (Scopus CiteScore of the publication year; SCImago Journal Rank, SJR,
+and CWTS journal indicators where CiteScore has no entry),
+patents and supervised theses; a minimum share of bioinformatics publications applies
+when the fields of study do not name bioinformatics, and a minimum score defines the catalogue. In version \DataVersion{} each field match scores \WField{} points; each bioinformatics article
+scores \WArticle{} points multiplied by its journal-quartile weight (Q1 \QOne, Q2 \QTwo, Q3 \QThree,
+Q4 \QFour); each bioinformatics conference paper scores \WProc{} and each matching patent or
+supervised thesis \WPatent; the catalogue requires at least \MinScore{} points. Rising-star and senior-researcher (``duayen'') flags summarise recent and
+long-term activity. The scoring code is frozen and every change is logged, so a snapshot can
+be reproduced exactly: for version \DataVersion{}, re-scoring every record with the
+portal's code reproduced all bioinformatics publication counts. The main results are robust to the
+threshold: at a minimum score of 250 or 400 the catalogue keeps \SensMembersTwoFifty{} or
+\SensMembersFourHundred{} members, and the share of members in the largest co-authorship component
+rises from \NetLccShare\% to \SensLccTwoFifty\% and \SensLccFourHundred\%, because researchers with
+lower scores are also the least connected.
+
+\subsection{Sub-Field Annotation}
+A local large language model (Gemma, gemma4:e4b, served by Ollama) assigns each researcher curated sub-field labels (\NAreas{}
+sub-fields after curation) from the titles of their bioinformatics works; administrators can
+exclude or re-include labels. Figure~\ref{fig:subfields} shows how many catalogue members carry
+each label.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/figDB_subfields.pdf}
+\caption{Catalogue members carrying each curated sub-field label (snapshot \SnapshotLabel; a member
+can carry several labels).}
+\label{fig:subfields}
+\par\smallskip{\footnotesize Alt text: Horizontal bar chart of the curated sub-fields sorted by the
+number of catalogue members carrying each label, from multi-omics integration, systems and network
+biology, structural bioinformatics and pharmacogenomics at the top to metabolomics, genome assembly
+and phylogenetics at the bottom.}
+\end{figure}
+
+\subsection{Collaboration Network}
+Co-authorship ties between catalogue members are built from Y\"OK author lists and
+OpenAlex authorships; network metrics are pre-computed for the network view.
+
+\subsection{Community Curation}
+Researchers can register and request corrections to their profiles; every request is
+moderated and every decision is written to an audit log. A researcher who does not wish to
+be listed is removed on request; the removal survives later data refreshes and also hides
+the person from search, lists, the network and statistics. Two further curation steps protect
+the publication lists: a de-duplication engine merges records of the same work that reach the
+portal from both sources, and administrators can exclude works that OpenAlex attributes to a
+researcher but that belong to a same-name person; the exclusion is stored and re-applied on
+every refresh.
+
+\subsection{Collaborator Recommender}
+For each member, TRBio ranks catalogue members they have not published with by a logistic
+model on four features available in the portal: co-author network distance, overlap of
+co-author neighbourhoods, overlap of sub-field labels and same university. The model was
+trained on collaborations up to 2020 (rolling origins 2011, 2014 and 2017, three-year
+horizons) and tested on collaborations formed afterwards (see Validation under Results). For this
+evaluation, the sub-field labels were assigned again, with the portal's model and prompt, from each
+member's titles published up to the cutoff year of each training and test split, so that no feature
+sees the years it predicts. To place it among
+standard link-prediction methods \citep{libennowell2007linkprediction,lu2011linkprediction}, the same split was used to
+score single heuristics (common neighbours, preferential attachment, shortest-path length and the
+topic similarity of the members' works) and two models that combine a compact feature set, an
+L2-regularised logistic regression and shallow gradient boosting; every feature uses only works up to
+the cutoff year.
+
+% ---------------------------------------------------------------------------------------
+\section{Results}
+\subsection{Database Content}
+Figure~\ref{fig:validation}A summarises the path from scored records to the catalogue; the
+validation results below are summarised in Figure~\ref{fig:validation}B.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/figDB_pipeline_validation.pdf}
+\caption{(A) From scored records to the curated catalogue (TRBio version \DataVersion, snapshot
+\SnapshotLabel). (B) Validation: precision, recall and F1 of catalogue membership and of the
+sub-field labels against a three-model labelling panel (catalogue recall is a sample-level figure),
+and the precision of the identity matches in a source-checked random sample of \IdCheckSampled{}
+members, with its 95\% Wilson interval.}
+\label{fig:validation}
+\par\smallskip{\footnotesize Alt text: Two panels. Left: horizontal bars showing the number of researchers at each stage, from all scored records down to the public catalogue, members matched to OpenAlex, members with sub-field labels, and members with a co-author in the catalogue. Right: grouped horizontal bars on a scale from 0 to 1: precision, recall and F1 for catalogue membership and for the sub-field labels, and a single precision bar with a 95\% interval for the checked identity matches; the values are given in the text.}
+\end{figure*}
+
+TRBio version \DataVersion{} (snapshot \SnapshotLabel) holds \NRecords{} scored researcher records, \NMembers{} of
+them in the public catalogue, at \NUniversities{} universities in \NCities{} cities. Members
+list \UniqueBioWorks{} distinct bioinformatics works; OpenAlex topics are available for
+\WorksWithTopic{} of them. The catalogue also records \HoldTheses{} theses supervised by \HoldThesesMembers{} members
+(\HoldDoctoral{} of them doctoral, from which \AdvisorLinks{} advisor--student links between records
+are confirmed), \HoldProjects{} funded-project entries of \HoldProjectsMembers{} members and
+\HoldPatents{} patents of \HoldPatentsMembers{} members, none of which the global indexes hold,
+and \NTools{} named tools and resources published by members.
+
+\subsection{Validation}\label{sec:val}
+\paragraph{Community Definition.} Three independent labellers (the large language models Claude, Codex and Grok, each given
+anonymous dossiers: rank, department, fields of study and up to 25 publication titles) judged
+whether the researchers behind 200 sampled records work in bioinformatics: 100 catalogue members and 100
+records outside the catalogue, half of them the highest-scoring near misses. Against the
+panel majority (\ValDecided{} decided cases), \ValPrecision\% of the sampled catalogue
+members are bioinformatics researchers; within the sample, the catalogue contains
+\ValRecall\% of those the panel accepts (a sample-level figure: the outside half is enriched for near misses, so it does not estimate
+recall in the population). Agreement between labellers ranged from
+$\kappa=\ValKappaCC$ to $\kappa=\ValKappaCG$; one labeller accepted most dossiers. No human expert labelled the sample;
+The panel estimates should be read with that limitation in mind.
+
+\paragraph{Sub-Field Annotation.} Against labels chosen by at least two of the three
+labellers for 100 members, the portal's sub-field labels have a precision of
+\ValSubPrecision{} and a recall of \ValSubRecall{} (micro F1 \ValSubFOne). Sub-field labels
+are therefore presented as indicative; correction requests can amend them.
+
+\paragraph{Identity Resolution.} All \IdMatched{} matches rest on ORCID (\IdOrcidBase{} through the
+ORCID on the Y\"OK profile and \IdOrcidApi{} through a strict ORCID search), so a random sample of
+\IdCheckSampled{} catalogue members with a matched OpenAlex author (fixed seed in the analysis code)
+measures that procedure. For each member, the Y\"OK profile (name, university, department, ORCID)
+was compared with the OpenAlex author record, its institutions and the works found on each side.
+The verdicts were prepared with the help of a large language model, checked against primary
+sources (ORCID records, university pages and publisher records) and confirmed by the first author.
+\IdCheckCorrect{} of \IdCheckSampled{} matches were correct, a precision of \IdCheckPrecision{}
+(95\% Wilson interval \IdCheckLow--\IdCheckHigh). A correct match does not guarantee a clean
+record: in \IdCheckMixed{} of the \IdCheckSampled{} (\IdCheckMixedPct\%), the OpenAlex author record
+also held works of a different researcher with the same name. Such works were excluded through the
+portal's curation page, and the exclusion persists across refreshes. As a supporting signal over
+all members, but not as an accuracy measure, the share of Y\"OK-listed works that OpenAlex also
+attributes to the matched author was computed. Works are paired by title, so a spelling variant or
+a changed title counts as a miss and the share is a lower bound. Among the \IdEligible{} matched
+members with at least five Y\"OK-listed articles or conference papers, its median is
+\IdMedianOverlap\% (national publications missing from OpenAlex keep it below 100\%). The \IdLow{}
+members below 20\% were also checked against sources: all identities were correct; in four, the low share reflects national publications that OpenAlex does
+not index, and in three the OpenAlex author record also held works of a same-name researcher, which
+were then excluded through the curation page.
+
+\paragraph{Collaborator Recommender.} The test set holds \LpTestPairs{} unlinked candidate pairs, of
+which \LpTestPositives{} first co-authored after 2020. Single network scores rank these future ties
+above chance (ROC-AUC \LpAucCommon{} for common neighbours, \LpAucPrefAttach{} for preferential
+attachment and \LpAucPath{} for shortest-path length), the topic similarity of the members' works
+alone barely does (\LpAucTopic), and the logistic regression that combines them reaches
+\LpAucLogit{} (gradient boosting \LpAucBoost), with \LpPrecFiftyLogit\% of its 50 highest-ranked pairs
+becoming real collaborations. Topic similarity is therefore a poor predictor of who will collaborate.
+The recommender's logistic model, which uses only the four features available on the live site,
+reaches a ROC-AUC of
+\RecAuc{} (Figure~\ref{fig:recommender}); \RecPrecFifty\% of its 50 highest-ranked pairs became
+real collaborations, against a base rate of \RecBaseRate\%. With sub-field labels restricted to the
+titles published up to each cutoff, the model gives sub-field overlap almost no weight: its ranking
+rests on shared co-authors and a shared university, and the sub-field labels serve to explain a
+suggestion rather than to rank it.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{\figdir/figDB_recommender.pdf}
+\caption{Retrospective evaluation of the collaborator recommender: ROC-AUC on the \LpTestPairs{}
+candidate pairs of the test period (\LpTestPositives{} of them first co-authored after 2020) for
+single network scores, the topic similarity of the members' works, two models on a compact feature
+set and the portal's recommender. The dashed line marks chance.}
+\label{fig:recommender}
+\par\smallskip{\footnotesize Alt text: Dot plot with one row per method, each dot joined to a dashed
+chance line at 0.5. From bottom to top, the methods are ordered by ROC-AUC; the topic similarity of
+works is close to chance, common neighbours, preferential attachment, gradient boosting and
+shortest-path length lie in between, and the logistic regression and the TRBio recommender, drawn
+in a different colour, are highest, at about the same value; the values are given in the text.}
+\end{figure}
+
+\subsection{Use Cases}
+Figure~\ref{fig:usecases} shows four public views in English. The university view (A) ranks
+universities by catalogue members and bioinformatics share; selecting one lists its researchers.
+The network view (B) draws the co-authorship network with adjustable thresholds and reports its
+size, components and density. A researcher profile (C) combines appointment, education,
+publications, projects, theses and patents with an ego network and the collaborator suggestions
+(D), which list researchers the person has not yet published with and the reasons for each
+suggestion (shared sub-fields, shared co-authors); the same data are available through the API (\texttt{/api/v1/researchers/\{id\}} and
+\texttt{/suggestions}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/usecase_universities.jpg}\hfill
+\includegraphics[width=0.49\linewidth]{figures/usecase_network.jpg}\\[4pt]
+\includegraphics[width=0.49\linewidth]{figures/usecase_profile.jpg}\hfill
+\includegraphics[width=0.49\linewidth]{figures/usecase_suggestions.jpg}
+\caption{English public views of trbio.info: (A) universities; (B) co-authorship network; (C)
+header of a researcher profile, here the corresponding author's own; (D) collaborator suggestions
+on the same profile; for this figure the suggested researchers' names and universities were
+replaced by placeholders (the same university keeps the same number).}
+\label{fig:usecases}
+\par\smallskip{\footnotesize Alt text: Four screenshots of the English site. A: a table of
+universities with their numbers of catalogue members and bioinformatics shares. B: the
+co-authorship network drawn as dots joined by lines, with summary counts above it. C: the header
+of a researcher profile with a photograph, the name, university, faculty, contact e-mail, links to
+ORCID and OpenAlex, and the work count. D: a box titled Potential Collaborations with five
+suggestions, each shown as a placeholder name such as Researcher A and a placeholder university
+such as University 1, above a line giving the shared sub-fields and, for one, the number of shared
+co-authors.}
+\end{figure*}
+
+\subsection{Performance}
+Measured on the server without network latency, the median response time is \LatApiRecord~ms
+for an API record, \LatApiList~ms for a page of 50 records, \LatSuggest~ms for collaborator
+suggestions, \LatCatalogue~ms for the catalogue page (\LatCatalogueEn~ms in English) and
+\LatProfile~ms for a researcher profile.
+
+% ---------------------------------------------------------------------------------------
+\section{Discussion}
+\textbf{What TRBio adds.} Compared with national registries, TRBio adds a field definition,
+identity links to a global index, curated sub-fields, network views, a recommender and an open
+API; compared with global knowledge graphs, it adds the local records they lack -- department
+of appointment, supervised theses and nationally funded projects -- and a curation workflow
+run by and for the community. The same pipeline can serve other fields: only the keyword
+definition and the sub-field list are field-specific.
+
+\textbf{Limitations.} Researchers whose identity cannot be confirmed through ORCID stay in the catalogue but lack
+OpenAlex enrichment;
+keyword-based inclusion admits some researchers outside the field (about one in five in the
+validation sample) and LLM sub-field labels agree only moderately with independent labels;
+updates run in batches; the English interface is translated from Turkish templates.
+
+\textbf{Ethics.} Profiles are public in Y\"OK Akademik, but they are personal data. TRBio shows
+only fields public in the source, never returns e-mail addresses or photos through its API,
+reports research results in aggregate, and offers correction and removal on request
+(T\"urkiye's personal data protection law, KVKK, and the EU General Data Protection Regulation, GDPR).
+
+\textbf{Sustainability.} TRBio is hosted on a server of the Department of Computer Engineering,
+Istanbul Technical University. Y\"OK and OpenAlex data are refreshed quarterly, and the resource will
+remain online for at least two years after publication; versioned, de-identified data releases are archived on Zenodo, so analyses remain reproducible beyond the life of the server. The
+pipeline is field-agnostic and can be extended to other research communities.
+
+\section{Conclusion}
+TRBio shows that a national academic registry, linked carefully to an open global index and
+curated for one field, can serve as a living, operationally defined census and network resource for a research
+community, with a recommender that, in a retrospective evaluation, ranks later collaborations well above
+chance.
+
+\section*{Data Availability}
+The portal and its API are free to use without login at \url{https://trbio.info}. Analysis
+code: \url{https://github.com/mustafaerenkoc44/mapping-bioinformatics-turkiye} (MIT); versioned,
+de-identified network release with the code of version 1.0 (CC BY 4.0 and MIT): \url{https://doi.org/10.5281/zenodo.24208634}; data served by the
+portal and its API are likewise available under CC BY 4.0;
+API documentation: \url{https://trbio.info/api/v1}.
+
+\section*{Funding}
+This work received no specific grant from any funding agency. The costs of the trbio.info
+domain and related services were paid by the authors; the portal runs on a server of the Bioinformatics Lab,
+Department of Computer Engineering, Istanbul Technical University.
+
+\section*{Conflict of Interest}
+None declared. The authors develop and maintain TRBio, which is free and non-commercial.
+
+\section*{Acknowledgements}
+Use of artificial-intelligence tools: a local large language model (Gemma, served by Ollama)
+assigns the sub-field labels described above, and three large language models (Claude, Codex
+and Grok) served as independent labellers in the validation. AI coding and writing assistants
+were used to help develop software and analysis code and to draft and edit the text. The
+authors checked all code, numbers and text and take full responsibility for the content.
+
+\section*{Author Contributions}
+M.E.K.: software, data curation, formal analysis, visualisation, writing (original draft).
+A.\c{C}.: conceptualisation, supervision, writing (review and editing).
+
+\bibliographystyle{unsrtnat-db}
+\bibliography{refs}
+\end{document}

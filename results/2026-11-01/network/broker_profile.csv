@@ -1,0 +1,49 @@
+attribute,group,value,n,pct
+culture,brokers,Computational,4,40.0
+culture,brokers,Life sciences & medicine,4,40.0
+culture,brokers,Hybrid,2,20.0
+culture,others,Hybrid,40,20.6
+culture,others,Life sciences & medicine,58,29.9
+culture,others,Computational,91,46.9
+culture,others,Other,5,2.6
+dept,brokers,Computer science & informatics,3,30.0
+dept,brokers,Other engineering,1,10.0
+dept,brokers,Medicine & pharmacy,3,30.0
+dept,brokers,Bioengineering & biotechnology,2,20.0
+dept,brokers,"Molecular biology, genetics & biology",1,10.0
+dept,others,Bioengineering & biotechnology,40,20.6
+dept,others,"Molecular biology, genetics & biology",27,13.9
+dept,others,Medicine & pharmacy,28,14.4
+dept,others,Computer science & informatics,64,33.0
+dept,others,Other engineering,19,9.8
+dept,others,Other,5,2.6
+dept,others,"Mathematics, statistics & physical sciences",8,4.1
+dept,others,Agriculture & forestry,3,1.5
+rank,brokers,Professor,8,80.0
+rank,brokers,Associate professor,2,20.0
+rank,others,Associate professor,48,24.7
+rank,others,Professor,64,33.0
+rank,others,Assistant professor,51,26.3
+rank,others,Lecturer,9,4.6
+rank,others,Research assistant,22,11.3
+uni_type,brokers,state,8,80.0
+uni_type,brokers,foundation,2,20.0
+uni_type,others,state,143,73.7
+uni_type,others,foundation,51,26.3
+region,brokers,TR5 West Anatolia,1,10.0
+region,brokers,TR1 Istanbul,6,60.0
+region,brokers,TR4 East Marmara,1,10.0
+region,brokers,TRA Northeast Anatolia,1,10.0
+region,brokers,TR7 Central Anatolia,1,10.0
+region,others,TR3 Aegean,32,16.5
+region,others,TR5 West Anatolia,26,13.4
+region,others,TR1 Istanbul,75,38.7
+region,others,TR7 Central Anatolia,11,5.7
+region,others,TRB Central East Anatolia,5,2.6
+region,others,TR9 East Black Sea,2,1.0
+region,others,TR6 Mediterranean,9,4.6
+region,others,TR4 East Marmara,19,9.8
+region,others,TRC Southeast Anatolia,2,1.0
+region,others,TRA Northeast Anatolia,3,1.5
+region,others,TR8 West Black Sea,6,3.1
+region,others,TR2 West Marmara,4,2.1

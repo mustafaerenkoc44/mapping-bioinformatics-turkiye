@@ -1,0 +1,46 @@
+{
+  "classified_pct": 86.4,
+  "female_pct": 43.0,
+  "female_pct_by_rank": {
+    "Professor": 37.9,
+    "Associate professor": 40.0,
+    "Assistant professor": 48.5,
+    "Lecturer": 36.4,
+    "Research assistant": 52.2
+  },
+  "female_pct_by_culture": {
+    "Computational": 33.0,
+    "Hybrid": 65.2,
+    "Life sciences & medicine": 45.7,
+    "Other": 16.7
+  },
+  "same_gender_ties_observed_pct": 50.4,
+  "same_gender_ties_expected_pct": 50.1,
+  "indicators": {
+    "degree": [
+      2.9796,
+      2.5692,
+      0.412
+    ],
+    "in_lcc": [
+      0.6837,
+      0.5923,
+      0.1581
+    ],
+    "betweenness": [
+      0.006,
+      0.0062,
+      0.9161
+    ],
+    "international_share": [
+      0.342,
+      0.447,
+      0.0669
+    ],
+    "log_mean_fwci": [
+      0.7771,
+      0.9386,
+      0.0365
+    ]
+  }
+}

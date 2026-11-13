@@ -1,0 +1,14 @@
+{
+  "sampled": 50,
+  "correct": 50,
+  "wrong": 0,
+  "unsure": 0,
+  "mixed_records": 3,
+  "mixed_records_pct": 6.0,
+  "precision": 1.0,
+  "ci95_low": 0.929,
+  "ci95_high": 1.0,
+  "interval": "Wilson score, 95%",
+  "seed": 20261111,
+  "population": "catalogue members with a matched OpenAlex author"
+}

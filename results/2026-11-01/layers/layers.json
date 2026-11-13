@@ -1,0 +1,28 @@
+{
+  "project_ties": 133,
+  "coauthor_ties": 365,
+  "both": 104,
+  "project_ties_also_coauthors_pct": 78.2,
+  "coauthor_ties_also_projects_pct": 28.5,
+  "jaccard": 0.264,
+  "projects_by_funder": {
+    "University (BAP)": 899,
+    "TUBITAK": 732,
+    "Other": 202,
+    "International / EU": 165,
+    "Other public": 84,
+    "TUSEB": 53
+  },
+  "topic_similarity": {
+    "members_with_topics": 181,
+    "pairs": 16290,
+    "auc_similarity_predicts_coauthorship": 0.569,
+    "top5pct_threshold": 0.264,
+    "missed_pairs": 797,
+    "missed_cross_university_pct": 97.5,
+    "missed_cross_city_pct": 80.8,
+    "missed_across_components": 449,
+    "components_before": 70,
+    "components_if_missed_realised": 19
+  }
+}

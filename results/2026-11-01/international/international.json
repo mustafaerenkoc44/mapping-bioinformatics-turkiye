@@ -1,0 +1,31 @@
+{
+  "works": 1106,
+  "works_with_countries": 1031,
+  "international_pct": 53.9,
+  "international_pct_last5": 41.3,
+  "partner_countries": 66,
+  "top_partners": {
+    "US": 300,
+    "CA": 96,
+    "GB": 85,
+    "DE": 71,
+    "FR": 41,
+    "IL": 40,
+    "IT": 39,
+    "CH": 37
+  },
+  "open_access_pct": 66.9,
+  "impact": {
+    "international_works": 536,
+    "domestic_works": 474,
+    "median_fwci_international": 1.743,
+    "median_fwci_domestic": 0.653,
+    "mean_log1p_fwci_international": 1.102,
+    "mean_log1p_fwci_domestic": 0.662,
+    "mannwhitney_p": 0.0,
+    "top10_share_international_pct": 37.7,
+    "top10_share_domestic_pct": 15.4
+  },
+  "members_foreign_share_of_outside_coauthors_median": 0.298,
+  "members_mostly_foreign_outside_pct": 27.9
+}

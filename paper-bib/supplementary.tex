@@ -1,0 +1,153 @@
+% Supplementary material for "Mapping bioinformatics in Turkiye" (Briefings in Bioinformatics).
+% Tables come from mbt.supplement, numbers from mbt.numbers; nothing is typed by hand.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,longtable,pdflscape,amsmath,array,graphicx,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{Supplementary Material\\[2pt]\large Mapping Bioinformatics in T\"urkiye: A Network-Based Review
+of Researchers, Institutions and Research Themes}
+\author{Mustafa Eren Ko\c{c} and Ali \c{C}akmak}
+\date{Data snapshot \SnapshotLabel; analysis code \texttt{\CodeCommit}}
+
+\begin{document}
+\maketitle
+
+\section{Supplementary Methods}
+
+\subsection{Snapshot and Provenance}
+All analyses read one dated, read-only export of the trbio.info database
+(\SnapshotLabel). The export contains every scored researcher record (\NRecords) and flags
+the \NMembers{} members of the public catalogue, defined by the portal's own catalogue filter
+(published, above the minimum score, not removed on request). Contact details, photographs,
+free-text biographies and internal bookkeeping are dropped at export. Each file carries a
+SHA-256 checksum that is verified when it is read, and every results directory records the
+snapshot checksum, the checksum of the work flags (below) and the commit of the analysis
+code. Personal data stay on the analysis server; only aggregates are released.
+
+\subsection{Publications and Bioinformatics Works}
+Publications are the portal's curated list for each researcher: Y\"OK Akademik records merged
+with the works of the researcher's OpenAlex author after de-duplication and the removal of
+works of same-name researchers. For every work, the portal's frozen scoring code decides
+whether it counts as an article or a conference paper (articles in conference-like venues
+count as conference papers), whether Turkish-venue rules exclude it, whether it is a
+bioinformatics work (keyword match on title, venue or Y\"OK tags, or a curated journal list)
+and its journal quartile. We re-scored all records with the portal's code and required the
+bioinformatics article and conference-paper counts derived from these flags to match it
+exactly; they did for every scored record. The OpenAlex records of the \IntlWorks{} works
+with known affiliations were fetched by OpenAlex identifier (authorships with institutions
+and countries, topics, open-access status, citations and field-weighted citation impact).
+
+\subsection{Reference Data}
+Universities were matched to a table of 205 Turkish universities (city, state or foundation,
+official founding year) built from the Turkish Wikipedia list, with aliases for former names,
+and cities to the twelve NUTS-1 statistical regions. Departments were mapped to seven
+categories with an ordered rule list, and grouped into computational, hybrid
+(bioengineering) and life-science cultures. Countries of foreign doctorates come from a
+curated table of the institutions that occur in the snapshot.
+
+\subsection{Networks}
+Two catalogue members are linked when both list a work (same OpenAlex identifier, or the same
+normalised title and year for Y\"OK-only works) or when one is an OpenAlex author of the
+other's work; the weight is the number of such articles and conference papers. Extended
+layers add outside co-authors with a Turkish affiliation on the work, and all outside
+co-authors. Small-world statistics compare the largest component with 20 degree-preserving
+rewirings and 20 Erd\H{o}s--R\'enyi graphs. The rich-club coefficient is normalised by 20
+edge-swap randomisations. Brokers are the 5\% of connected members with the highest
+betweenness. Same-attribute tie shares are compared with the degree-weighted expectation
+$\sum_c (s_c/S)^2$, where $s_c$ is the total degree of members with attribute value $c$.
+Communities are Louvain partitions with a fixed seed. The core--periphery fit follows the
+discrete model of Borgatti and Everett with core--periphery pairs left out: for each core size $k$
+(the $k$ highest-degree members of the largest component) the Pearson correlation between the
+observed ties and the ideal pattern (all core pairs linked, no periphery pairs linked) is
+computed, the best $k$ is kept, and the same procedure is applied to 20 degree-preserving
+edge-swap randomisations.
+
+\subsection{University Network and Gravity Model}
+Researcher ties were aggregated by the members' universities. For all pairs of located
+universities we fitted Poisson pseudo-maximum likelihood with heteroskedasticity-robust
+errors for the number of ties, and a logit for the presence of any tie, on the log product
+of member counts, log distance, same city, same region (different city), and state/foundation
+composition. Universities are located at their most frequent OpenAlex affiliation that lies
+in the reference city, otherwise at the city centroid of OpenAlex institutions. Backbones use
+the disparity filter at $\alpha=0.05$. OpenAlex gives most universities of a city the same
+coordinates, so in Figure~3 of the review the universities are packed around their city without
+overlap (largest first); Istanbul's universities, which would cover the whole Marmara region, are
+drawn as a cluster above the city. Only universities with at least five catalogue members are
+named. The map shows T\"urkiye's boundary from Natural Earth (1:50m admin-0 countries, public
+domain).
+
+\subsection{Training and Genealogy}
+The doctorate is the latest doctoral entry of the Y\"OK education history. Returnees
+(doctorate abroad) were compared with domestically trained members by Mann--Whitney tests
+and by OLS with rank, career length and department culture as controls (HC1 errors). A
+doctoral supervision listed by an advisor links to another record only when the student's
+name matches the record and the record's own doctorate confirms the thesis (title similarity
+$\geq 0.6$, or the same university with the year within one year).
+
+\subsection{Topics and Specialisation}
+Revealed comparative advantage of a topic $t$ is
+$\mathrm{RCA}_t = (n_{c,t}/N_c)/(n_{b,t}/N_b)$, where $n_{c,t}$ counts the community's distinct
+bioinformatics works with primary topic $t$, $n_{b,t}$ the baseline works (all works worldwide,
+or all works with a Turkish affiliation, 2000--2025), and both totals run over the core
+bioinformatics topics the community publishes in: the \RcaCoreTopics{} topics whose OpenAlex field
+is Biochemistry, Genetics and Molecular Biology, or Computer Science, which hold \RcaCoreShare\% of
+the community's works with a topic. Clinical, agricultural and other applied topics are thereby left
+out of the comparison. Topics with at least five community works are reported (Tables~S7 and S8).
+Baseline counts were obtained from OpenAlex one subfield at a time.
+Topic similarity between members uses TF-IDF vectors of the primary topics of their
+bioinformatics works, leaving out works shared with another member.
+
+\subsection{Impact and Change over Time}
+Member-level OLS models relate the log of mean FWCI and the share of top-10\% works to degree,
+standardised betweenness and largest-component membership, with career, rank, university
+type, culture and international-share controls. Rising-star status is compared with
+largest-component membership by Fisher's exact test (in a logit, that term separates completely
+and its coefficient does not converge) and modelled by a logit
+on degree, betweenness and career length. FWCI by degree group is shown only for groups of at
+least three members. Five-year windows track active members, ties
+and the largest component; preferential attachment is assessed by the degree percentile of
+incumbents that new entrants connect to.
+
+\subsection{Gender}
+First names were labelled female, male or unisex/uncertain by three independent labellers;
+only unanimous labels were used (\GenderClassified\% of members). Results are reported in
+aggregate only.
+
+\subsection{Validation}
+Three independent labellers judged 200 anonymous dossiers (100 catalogue members, 100
+records outside the catalogue, half of them the highest-scoring near misses) and labelled
+sub-fields for 100 members. Catalogue precision against the panel majority was
+\ValPrecision\%; agreement with the portal's sub-field labels had a micro F1 of \ValSubFOne.
+No human expert labelled these samples.
+
+\section{Supplementary Figures}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.5\linewidth]{../results/\SnapshotLabel/figures/figS1_lorenz.pdf}
+\caption{Concentration of catalogue members across universities and cities (Lorenz curves; the
+diagonal marks equal distribution).}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{../results/\SnapshotLabel/figures/figS2_institution_cities.pdf}
+\caption{Cities of the \MapInstitutions{} Turkish institutions on the community's bioinformatics
+works. Dot area: works; lines: disparity backbone ($\alpha=0.05$) of the ties between cities, from
+institutions listed together on a work. Map: Natural Earth.}
+\label{fig:s2}
+\end{figure}
+
+\clearpage
+\section{Supplementary Tables}
+\input{supp_tables.tex}
+
+\end{document}

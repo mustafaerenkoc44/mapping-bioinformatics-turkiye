@@ -1,0 +1,103 @@
+{
+  "windows": [
+    {
+      "window": "2001-2005",
+      "active_members": 92,
+      "ties": 13,
+      "density": 0.0031,
+      "mean_degree": 0.28,
+      "lcc_share_pct": 4.3,
+      "clustering": 0.043,
+      "cumulative_members": 98,
+      "cumulative_lcc_share_pct": 4.1,
+      "entrants": 52,
+      "entrants_new_university_pct": 36.5
+    },
+    {
+      "window": "2006-2010",
+      "active_members": 157,
+      "ties": 33,
+      "density": 0.0027,
+      "mean_degree": 0.42,
+      "lcc_share_pct": 10.2,
+      "clustering": 0.056,
+      "cumulative_members": 162,
+      "cumulative_lcc_share_pct": 14.8,
+      "entrants": 64,
+      "entrants_new_university_pct": 35.9
+    },
+    {
+      "window": "2011-2015",
+      "active_members": 219,
+      "ties": 87,
+      "density": 0.0036,
+      "mean_degree": 0.79,
+      "lcc_share_pct": 9.6,
+      "clustering": 0.11,
+      "cumulative_members": 224,
+      "cumulative_lcc_share_pct": 22.8,
+      "entrants": 62,
+      "entrants_new_university_pct": 45.2
+    },
+    {
+      "window": "2016-2020",
+      "active_members": 254,
+      "ties": 173,
+      "density": 0.0054,
+      "mean_degree": 1.36,
+      "lcc_share_pct": 15.4,
+      "clustering": 0.209,
+      "cumulative_members": 258,
+      "cumulative_lcc_share_pct": 50.0,
+      "entrants": 34,
+      "entrants_new_university_pct": 58.8
+    },
+    {
+      "window": "2021-2025",
+      "active_members": 261,
+      "ties": 255,
+      "density": 0.0075,
+      "mean_degree": 1.95,
+      "lcc_share_pct": 46.0,
+      "clustering": 0.214,
+      "cumulative_members": 263,
+      "cumulative_lcc_share_pct": 64.6,
+      "entrants": 5,
+      "entrants_new_university_pct": 20.0
+    }
+  ],
+  "attachment": [
+    {
+      "from": "2001-2005",
+      "to": "2006-2010",
+      "incumbents": 98,
+      "spearman_degree_vs_new_ties": 0.282,
+      "entrant_ties_to_incumbents": 11,
+      "mean_incumbent_degree_percentile": 0.724
+    },
+    {
+      "from": "2006-2010",
+      "to": "2011-2015",
+      "incumbents": 162,
+      "spearman_degree_vs_new_ties": 0.09,
+      "entrant_ties_to_incumbents": 21,
+      "mean_incumbent_degree_percentile": 0.682
+    },
+    {
+      "from": "2011-2015",
+      "to": "2016-2020",
+      "incumbents": 224,
+      "spearman_degree_vs_new_ties": 0.049,
+      "entrant_ties_to_incumbents": 24,
+      "mean_incumbent_degree_percentile": 0.533
+    },
+    {
+      "from": "2016-2020",
+      "to": "2021-2025",
+      "incumbents": 258,
+      "spearman_degree_vs_new_ties": 0.258,
+      "entrant_ties_to_incumbents": 4,
+      "mean_incumbent_degree_percentile": 0.591
+    }
+  ]
+}

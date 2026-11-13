@@ -1,0 +1,8 @@
+{
+  "measured_at": "2026-11-01",
+  "setup": "server-local HTTP (no network), 7 requests per endpoint, portal commit 88a5fc7",
+  "median_ms": {"api_list_50": 9, "api_record": 3, "api_suggestions": 7, "profile_page": 46,
+                "catalogue_page": 19, "catalogue_page_english": 22, "network_page": 9},
+  "max_ms": {"api_list_50": 10, "api_record": 3, "api_suggestions": 8, "profile_page": 54,
+             "catalogue_page": 24, "catalogue_page_english": 30, "network_page": 11}
+}

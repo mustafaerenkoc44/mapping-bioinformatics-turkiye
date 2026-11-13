@@ -1,0 +1,152 @@
+{
+  "labelled_members": 264,
+  "areas": 21,
+  "top_areas": {
+    "Multi-omics integration": 75,
+    "Structural bioinformatics": 69,
+    "Systems biology & Network biology": 69,
+    "Pharmacogenomics & Drug discovery": 65,
+    "Cancer genomics / bioinformatics": 45
+  },
+  "works_with_topic": 1104,
+  "distinct_topics": 225,
+  "distinct_subfields": 78,
+  "core_fields": {
+    "fields": [
+      "Biochemistry, Genetics and Molecular Biology",
+      "Computer Science"
+    ],
+    "topics": 97,
+    "works": 863,
+    "share_pct": 78.2
+  },
+  "rca_community_vs_world": {
+    "topics_compared": 97,
+    "stable_topics": 30,
+    "top": [
+      [
+        "Bioinformatics and Genomic Networks",
+        132,
+        19.62
+      ],
+      [
+        "Machine Learning in Bioinformatics",
+        31,
+        12.22
+      ],
+      [
+        "Gene expression and cancer classification",
+        35,
+        5.87
+      ],
+      [
+        "Gene Regulatory Network Analysis",
+        33,
+        5.55
+      ],
+      [
+        "Protein Structure and Dynamics",
+        104,
+        5.28
+      ]
+    ],
+    "bottom": [
+      [
+        "DNA Repair Mechanisms",
+        5,
+        0.43
+      ],
+      [
+        "Gut microbiota and health",
+        7,
+        0.4
+      ],
+      [
+        "Breast Cancer Treatment Studies",
+        6,
+        0.29
+      ],
+      [
+        "Genetic and phenotypic traits in livestock",
+        5,
+        0.22
+      ],
+      [
+        "Genomics and Chromatin Dynamics",
+        14,
+        0.15
+      ]
+    ]
+  },
+  "rca_community_vs_turkiye": {
+    "topics_compared": 97,
+    "stable_topics": 30,
+    "top": [
+      [
+        "Bioinformatics and Genomic Networks",
+        132,
+        14.81
+      ],
+      [
+        "Machine Learning in Bioinformatics",
+        31,
+        8.23
+      ],
+      [
+        "Gene Regulatory Network Analysis",
+        33,
+        7.68
+      ],
+      [
+        "Genomics and Phylogenetic Studies",
+        67,
+        7.29
+      ],
+      [
+        "Biomedical Text Mining and Ontologies",
+        19,
+        7.15
+      ]
+    ],
+    "bottom": [
+      [
+        "Genomics and Rare Diseases",
+        9,
+        0.56
+      ],
+      [
+        "Privacy-Preserving Technologies in Data",
+        5,
+        0.43
+      ],
+      [
+        "Gut microbiota and health",
+        7,
+        0.42
+      ],
+      [
+        "Breast Cancer Treatment Studies",
+        6,
+        0.16
+      ],
+      [
+        "Genetic and phenotypic traits in livestock",
+        5,
+        0.13
+      ]
+    ]
+  },
+  "emerging_last5_share_pct": {
+    "Single-cell": 3.8,
+    "Deep learning": 8.0,
+    "Protein structure prediction": 0.4,
+    "COVID-19": 5.1,
+    "Structural biology": 11.1
+  },
+  "coauthor_area_overlap": {
+    "edges": 365,
+    "mean_jaccard": 0.272,
+    "null_mean": 0.127,
+    "p_value": 0.001
+  }
+}

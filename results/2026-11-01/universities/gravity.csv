@@ -1,0 +1,15 @@
+term,model,coef,ratio,ratio_low,ratio_high,p
+const,ppml,-3.2136,0.0402,0.0027,0.5967,0.0195
+log_mass,ppml,1.1023,3.0111,2.4274,3.735,0.0
+log_distance,ppml,-0.0901,0.9138,0.5841,1.4297,0.6932
+same_city,ppml,0.0322,1.0327,0.0634,16.8176,0.9819
+same_region_other_city,ppml,0.8488,2.3368,0.9677,5.6428,0.0592
+both_foundation,ppml,0.7973,2.2194,0.6003,8.2054,0.2321
+mixed_type,ppml,0.0349,1.0355,0.6159,1.741,0.8954
+const,logit,-5.5149,0.004,0.0008,0.021,0.0
+log_mass,logit,1.215,3.3702,2.8413,3.9977,0.0
+log_distance,logit,-0.0889,0.9149,0.7142,1.1721,0.4816
+same_city,logit,0.7062,2.0263,0.4577,8.9716,0.3522
+same_region_other_city,logit,1.1843,3.2684,1.5498,6.893,0.0019
+both_foundation,logit,0.5364,1.7098,0.938,3.1165,0.0799
+mixed_type,logit,0.079,1.0822,0.7492,1.5633,0.6737

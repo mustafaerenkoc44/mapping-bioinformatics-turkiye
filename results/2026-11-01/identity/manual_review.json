@@ -1,0 +1,13 @@
+{
+  "reviewed": 7,
+  "criterion": "members with >= 5 YOK-listed scholarly works and overlap < 0.2",
+  "identity_correct": 7,
+  "low_overlap_explained_by_national_venues": 4,
+  "openalex_author_record_overmerged_with_namesake": 3,
+  "method": "read-only comparison of YOK-only and OpenAlex-only titles, venues and OpenAlex authorship institutions (2026-11-01); names are not recorded",
+  "curated_after_snapshot": {
+    "profiles": 3,
+    "openalex_only_works_excluded": 46,
+    "note": "excluded on the live portal on 2026-11-01 through the admin curation store; the 2026-11-01 snapshot used by the analyses predates this"
+  }
+}

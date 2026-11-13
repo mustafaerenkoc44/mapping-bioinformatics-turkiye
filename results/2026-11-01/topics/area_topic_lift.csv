@@ -1,0 +1,84 @@
+area,openalex_topic,works,lift
+Pharmacogenomics & Drug discovery,Pituitary Gland Disorders and Treatments,6,3.66
+Pharmacogenomics & Drug discovery,DNA and Nucleic Acid Chemistry,3,2.75
+Pharmacogenomics & Drug discovery,Glioma Diagnosis and Treatment,8,2.66
+Pharmacogenomics & Drug discovery,Computational Drug Discovery Methods,95,2.47
+Pharmacogenomics & Drug discovery,Receptor Mechanisms and Signaling,4,2.44
+Cancer genomics / bioinformatics,Heavy Metal Exposure and Toxicity,3,5.51
+Cancer genomics / bioinformatics,Gastric Cancer Management and Outcomes,3,5.51
+Cancer genomics / bioinformatics,Ovarian cancer diagnosis and treatment,8,4.01
+Cancer genomics / bioinformatics,RNA Research and Splicing,5,3.44
+Cancer genomics / bioinformatics,Advanced Proteomics Techniques and Applications,3,3.3
+Structural bioinformatics,Ion channel regulation and function,4,3.47
+Structural bioinformatics,Advanced NMR Techniques and Applications,3,3.47
+Structural bioinformatics,Protein Structure and Dynamics,122,3.25
+Structural bioinformatics,Complex Network Analysis Techniques,3,2.6
+Structural bioinformatics,DNA and Nucleic Acid Chemistry,3,2.6
+Sequence analysis,Wheat and Barley Genetics and Pathology,6,4.17
+Sequence analysis,Advanced NMR Techniques and Applications,3,4.17
+Sequence analysis,Plant Molecular Biology Research,9,4.17
+Sequence analysis,Algorithms and Data Compression,5,3.48
+Sequence analysis,Chromosomal and Genetic Variations,10,3.21
+Multi-omics integration,Heavy Metal Exposure and Toxicity,3,2.46
+Multi-omics integration,Cardiomyopathy and Myosin Studies,3,2.46
+Multi-omics integration,"Death, Funerary Practices, and Mourning",3,2.46
+Multi-omics integration,Acute Myeloid Leukemia Research,5,2.46
+Multi-omics integration,Hair Growth and Disorders,3,2.46
+Functional genomics,Cancer-related molecular mechanisms research,9,4.63
+Functional genomics,RNA Research and Splicing,5,4.18
+Functional genomics,Forensic and Genetic Research,3,4.01
+Functional genomics,Plant biochemistry and biosynthesis,3,4.01
+Functional genomics,Cancer Genomics and Diagnostics,5,2.23
+Precision / translational medicine,Inflammasome and immune disorders,4,10.1
+Precision / translational medicine,Artificial Intelligence in Healthcare,4,6.43
+Precision / translational medicine,vaccines and immunoinformatics approaches,3,4.42
+Precision / translational medicine,Protein Structure and Dynamics,8,1.09
+Precision / translational medicine,Computational Drug Discovery Methods,4,0.5
+Biological databases & Data standards,Scientific Computing and Data Management,3,5.55
+Biological databases & Data standards,Biomedical Text Mining and Ontologies,19,5.02
+Biological databases & Data standards,Genetic and Kidney Cyst Diseases,7,4.86
+Biological databases & Data standards,Medicinal Plant Research,3,4.16
+Biological databases & Data standards,RNA Research and Splicing,5,3.47
+Transcriptomics,SARS-CoV-2 and COVID-19 Research,3,12.79
+Transcriptomics,Gene expression and cancer classification,8,5.42
+Transcriptomics,MicroRNA in disease regulation,3,2.71
+Systems biology & Network biology,Nutrition and Health in Aging,3,2.32
+Systems biology & Network biology,Effects of Radiation Exposure,3,2.32
+Systems biology & Network biology,Advanced MRI Techniques and Applications,3,2.32
+Systems biology & Network biology,Thyroid Cancer Diagnosis and Treatment,4,2.32
+Systems biology & Network biology,Ovarian cancer diagnosis and treatment,11,2.32
+Metabolomics,Privacy-Preserving Technologies in Data,3,11.31
+Metabolomics,Metabolomics and Mass Spectrometry Studies,9,11.31
+Metabolomics,Microbial Metabolic Engineering and Bioproduction,18,8.27
+Metabolomics,Epigenetics and DNA Methylation,3,8.08
+Metabolomics,Genetic Associations and Epidemiology,5,4.28
+Bioimage informatics,Artificial Intelligence in Healthcare,3,10.28
+Bioimage informatics,Machine Learning in Bioinformatics,5,4.49
+Bioimage informatics,Gene expression and cancer classification,3,2.57
+Population genetics,Ocular Diseases and Behçet’s Syndrome,3,7.66
+Population genetics,Bacterial Genetics and Biotechnology,3,7.66
+Population genetics,Privacy-Preserving Technologies in Data,5,7.66
+Population genetics,Wheat and Barley Genetics and Pathology,5,6.38
+Population genetics,Genetic Associations and Epidemiology,18,6.27
+Proteomics,Epigenetics and DNA Methylation,3,32.3
+Comparative genomics,Plant biochemistry and biosynthesis,5,7.54
+Comparative genomics,Plant nutrient uptake and metabolism,3,7.54
+Comparative genomics,Wheat and Barley Genetics and Pathology,6,7.54
+Comparative genomics,Genetic and Clinical Aspects of Sex Determination and Chromosomal Abnormalities,3,7.54
+Comparative genomics,Medicinal Plant Research,4,7.54
+Genome assembly,Chromosomal and Genetic Variations,9,9.27
+Genome assembly,Genomic variations and chromosomal abnormalities,13,8.7
+Genome assembly,Algorithms and Data Compression,3,6.69
+Genome assembly,Genomics and Phylogenetic Studies,30,5.65
+Genome assembly,RNA and protein synthesis mechanisms,3,2.51
+Immunoinformatics,vaccines and immunoinformatics approaches,3,15.57
+Immunoinformatics,Protein Structure and Dynamics,4,1.92
+Metagenomics & Microbiome analysis,Genomics and Phylogenetic Studies,5,5.6
+Metagenomics & Microbiome analysis,Protein Structure and Dynamics,4,2.45
+Single-cell genomics,Single-cell and spatial transcriptomics,6,17.05
+Single-cell genomics,Fungal and yeast genetics research,3,17.05
+Single-cell genomics,Microbial Metabolic Engineering and Bioproduction,4,3.88
+Single-cell genomics,Genomics and Phylogenetic Studies,3,1.68
+Single-cell genomics,Bioinformatics and Genomic Networks,5,1.2
+Epigenomics,Epigenetics and DNA Methylation,5,44.47
+Epigenomics,Genomics and Phylogenetic Studies,4,3.51

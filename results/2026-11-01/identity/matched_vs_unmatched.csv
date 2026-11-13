@@ -1,0 +1,40 @@
+attribute,group,value,n,pct
+rank,matched,Professor,78,30.8
+rank,matched,Assistant professor,71,28.1
+rank,matched,Associate professor,66,26.1
+rank,matched,Research assistant,26,10.3
+rank,matched,Lecturer,12,4.7
+rank,unmatched,Assistant professor,5,45.5
+rank,unmatched,Research assistant,3,27.3
+rank,unmatched,Professor,2,18.2
+rank,unmatched,Lecturer,1,9.1
+culture,matched,Computational,117,46.2
+culture,matched,Life sciences & medicine,82,32.4
+culture,matched,Hybrid,47,18.6
+culture,matched,Other,7,2.8
+culture,unmatched,Hybrid,5,45.5
+culture,unmatched,Computational,4,36.4
+culture,unmatched,Life sciences & medicine,1,9.1
+culture,unmatched,Other,1,9.1
+uni_type,matched,state,193,76.3
+uni_type,matched,foundation,60,23.7
+uni_type,unmatched,state,8,72.7
+uni_type,unmatched,foundation,3,27.3
+region,matched,TR1 Istanbul,91,36.0
+region,matched,TR3 Aegean,38,15.0
+region,matched,TR5 West Anatolia,33,13.0
+region,matched,TR4 East Marmara,27,10.7
+region,matched,TR7 Central Anatolia,14,5.5
+region,matched,TR6 Mediterranean,12,4.7
+region,matched,TRB Central East Anatolia,8,3.2
+region,matched,TR2 West Marmara,8,3.2
+region,matched,TRA Northeast Anatolia,7,2.8
+region,matched,TR8 West Black Sea,7,2.8
+region,matched,TRC Southeast Anatolia,5,2.0
+region,matched,TR9 East Black Sea,3,1.2
+region,unmatched,TR1 Istanbul,5,45.5
+region,unmatched,TR4 East Marmara,2,18.2
+region,unmatched,TR7 Central Anatolia,1,9.1
+region,unmatched,TR3 Aegean,1,9.1
+region,unmatched,TR2 West Marmara,1,9.1
+region,unmatched,TR6 Mediterranean,1,9.1

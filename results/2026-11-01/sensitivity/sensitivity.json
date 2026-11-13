@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "members": 264,
+    "universities": 99,
+    "gini_universities": 0.417,
+    "big_three_share_pct": 58.0,
+    "computational_pct": 45.8,
+    "life_science_pct": 31.4,
+    "isolates_pct": 22.7,
+    "components": 70,
+    "lcc_share_pct": 65.2,
+    "international_works_pct": 53.9
+  },
+  "min_score_250": {
+    "members": 179,
+    "universities": 72,
+    "gini_universities": 0.382,
+    "big_three_share_pct": 62.0,
+    "computational_pct": 49.2,
+    "life_science_pct": 28.5,
+    "isolates_pct": 19.0,
+    "components": 42,
+    "lcc_share_pct": 68.7,
+    "international_works_pct": 54.5
+  },
+  "min_score_300": {
+    "members": 155,
+    "universities": 68,
+    "gini_universities": 0.379,
+    "big_three_share_pct": 63.2,
+    "computational_pct": 47.1,
+    "life_science_pct": 30.3,
+    "isolates_pct": 16.8,
+    "components": 32,
+    "lcc_share_pct": 72.9,
+    "international_works_pct": 55.3
+  },
+  "min_score_400": {
+    "members": 108,
+    "universities": 50,
+    "gini_universities": 0.388,
+    "big_three_share_pct": 63.0,
+    "computational_pct": 45.4,
+    "life_science_pct": 29.6,
+    "isolates_pct": 11.1,
+    "components": 19,
+    "lcc_share_pct": 75.0,
+    "international_works_pct": 57.2
+  },
+  "article_10pct_rule": {
+    "members": 189,
+    "universities": 82,
+    "gini_universities": 0.384,
+    "big_three_share_pct": 58.2,
+    "computational_pct": 48.1,
+    "life_science_pct": 27.0,
+    "isolates_pct": 27.0,
+    "components": 60,
+    "lcc_share_pct": 58.2,
+    "international_works_pct": 55.1
+  }
+}

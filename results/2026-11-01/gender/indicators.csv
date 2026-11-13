@@ -1,0 +1,6 @@
+indicator,female_mean,male_mean,female_median,male_median,mannwhitney_p
+degree,2.9796,2.5692,2.0,2.0,0.412
+in_lcc,0.6837,0.5923,1.0,1.0,0.1581
+betweenness,0.006,0.0062,0.0,0.0,0.9161
+international_share,0.342,0.447,0.2,0.4,0.0669
+log_mean_fwci,0.7771,0.9386,0.5979,0.891,0.0365

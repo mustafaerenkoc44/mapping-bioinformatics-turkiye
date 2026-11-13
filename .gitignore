@@ -1,0 +1,19 @@
+# Personal data and caches never leave the analysis server.
+data/
+results/private/
+*.jsonl.gz
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+paper-*/build/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+.tmp_pytest/
+.tmp_pytest_out.txt
+validation/
+submission/overleaf/
+submission/package/

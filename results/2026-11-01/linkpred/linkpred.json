@@ -1,0 +1,75 @@
+{
+  "subfield_labels": "titles_up_to_each_cutoff",
+  "train_pairs": 67188,
+  "train_positives": 147,
+  "test_pairs": 32920,
+  "test_positives": 128,
+  "evaluation": {
+    "common_neighbours": {
+      "roc_auc": 0.661,
+      "average_precision": 0.0328,
+      "precision_at_50": 0.06,
+      "precision_at_100": 0.09
+    },
+    "adamic_adar": {
+      "roc_auc": 0.661,
+      "average_precision": 0.0305,
+      "precision_at_50": 0.08,
+      "precision_at_100": 0.04
+    },
+    "jaccard": {
+      "roc_auc": 0.662,
+      "average_precision": 0.0381,
+      "precision_at_50": 0.16,
+      "precision_at_100": 0.12
+    },
+    "resource_allocation": {
+      "roc_auc": 0.661,
+      "average_precision": 0.0299,
+      "precision_at_50": 0.04,
+      "precision_at_100": 0.03
+    },
+    "pref_attachment": {
+      "roc_auc": 0.683,
+      "average_precision": 0.0119,
+      "precision_at_50": 0.02,
+      "precision_at_100": 0.04
+    },
+    "neg_path_length": {
+      "roc_auc": 0.74,
+      "average_precision": 0.0395,
+      "precision_at_50": 0.04,
+      "precision_at_100": 0.07
+    },
+    "topic_cosine": {
+      "roc_auc": 0.527,
+      "average_precision": 0.0042,
+      "precision_at_50": 0.0,
+      "precision_at_100": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.77,
+      "average_precision": 0.0563,
+      "precision_at_50": 0.24,
+      "precision_at_100": 0.13
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.711,
+      "average_precision": 0.0478,
+      "precision_at_50": 0.12,
+      "precision_at_100": 0.12
+    },
+    "base_rate": {
+      "roc_auc": 0.5,
+      "average_precision": 0.0039,
+      "precision_at_50": 0.0039,
+      "precision_at_100": 0.0039
+    }
+  },
+  "portal_model": {
+    "test_roc_auc": 0.774,
+    "test_average_precision": 0.0756,
+    "test_precision_at_50": 0.28,
+    "test_base_rate": 0.0039
+  }
+}
