@@ -10,6 +10,33 @@ the portal of bioinformatics researchers in Türkiye:
 
 Authors: Mustafa Eren Koç, Ali Çakmak (Istanbul Technical University).
 
+## Quick start: verify the published network offline
+
+From the repository root, run this with Python 3.12 (standard library only):
+
+```sh
+python3 tools/verify_release.py
+```
+
+No network access, database or private snapshot is needed. The checker reads
+the public [nodes](release/2026-11-01/coauthorship_nodes.csv)
+and [edges](release/2026-11-01/coauthorship_edges.csv) and compares eight network
+metrics with the [published core results](results/2026-11-01/network/network.json).
+It prints both values and PASS or FAIL for each metric. Invalid inputs or a
+mismatch give a nonzero exit code. This checks the network summary only.
+
+**Why load the nodes first?** Rebuilding the graph from the edges alone would
+omit 60 researchers with no co-authors in the network. The largest connected
+component would then appear to cover 172/204 (84.3%). With all researchers
+included, the published share is 172/264 (65.2%).
+
+The default snapshot is fixed at 1 November 2026
+([Zenodo v1.0](https://doi.org/10.5281/zenodo.24208634)).
+The [live catalogue](https://trbio.info) can change. Use `--root PATH` for a
+directory containing `release/` and `results/`, and `--snapshot LABEL` to select
+another snapshot. When reporting a problem, include the release or snapshot
+label, Python version and metric name. Please leave out private records.
+
 ## Reproducibility
 
 Every number, table and figure is produced by code from one dated **snapshot** of the
