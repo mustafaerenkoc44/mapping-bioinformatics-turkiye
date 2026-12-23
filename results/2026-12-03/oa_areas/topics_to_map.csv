@@ -1,0 +1,224 @@
+topic,name,subfield,field,works
+T10887,Bioinformatics and Genomic Networks,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",131
+T10044,Protein Structure and Dynamics,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",98
+T10211,Computational Drug Discovery Methods,Drug Discovery,"Pharmacology, Toxicology and Pharmaceutics",97
+T10015,Genomics and Phylogenetic Studies,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",66
+T10885,Gene expression and cancer classification,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",36
+T10621,Gene Regulatory Network Analysis,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",32
+T12254,Machine Learning in Bioinformatics,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",31
+T10932,Microbial Metabolic Engineering and Bioproduction,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",29
+T10062,MicroRNA in disease regulation,Cancer Research,"Biochemistry, Genetics and Molecular Biology",25
+T11710,Biomedical Text Mining and Ontologies,Health Informatics,Medicine,19
+T10521,RNA and protein synthesis mechanisms,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",16
+T10222,Genomics and Chromatin Dynamics,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",14
+T10261,Genetic Associations and Epidemiology,Genetics,"Biochemistry, Genetics and Molecular Biology",14
+T11213,Genomic variations and chromosomal abnormalities,Genetics,"Biochemistry, Genetics and Molecular Biology",14
+T10434,Chromosomal and Genetic Variations,Genetics,"Biochemistry, Genetics and Molecular Biology",12
+T11287,Cancer Genomics and Diagnostics,Cancer Research,"Biochemistry, Genetics and Molecular Biology",12
+T11289,Single-cell and spatial transcriptomics,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",10
+T10836,Metabolomics and Mass Spectrometry Studies,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",9
+T11642,Genomics and Rare Diseases,Genetics,"Biochemistry, Genetics and Molecular Biology",9
+T12576,vaccines and immunoinformatics approaches,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",9
+T10086,Alzheimer's disease research and treatments,Cellular and Molecular Neuroscience,Neuroscience,8
+T10184,Plant Molecular Biology Research,Plant Science,Agricultural and Biological Sciences,8
+T10014,Plant Stress Responses and Tolerance,Plant Science,Agricultural and Biological Sciences,7
+T10066,Gut microbiota and health,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",7
+T10129,Glioma Diagnosis and Treatment,Oncology,Medicine,7
+T10269,Epigenetics and DNA Methylation,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",7
+T10515,Cancer-related molecular mechanisms research,Cancer Research,"Biochemistry, Genetics and Molecular Biology",7
+T10604,RNA Research and Splicing,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",7
+T10118,SARS-CoV-2 and COVID-19 Research,Infectious Diseases,Medicine,6
+T10183,Breast Cancer Treatment Studies,Cancer Research,"Biochemistry, Genetics and Molecular Biology",6
+T10733,Wheat and Barley Genetics and Pathology,Plant Science,Agricultural and Biological Sciences,6
+T11396,Artificial Intelligence in Healthcare,Health Information Management,Health Professions,6
+T10123,DNA Repair Mechanisms,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",5
+T10497,Fungal and yeast genetics research,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",5
+T10519,Advanced Proteomics Techniques and Applications,Spectroscopy,Chemistry,5
+T10550,Ovarian cancer diagnosis and treatment,Oncology,Medicine,5
+T10764,Privacy-Preserving Technologies in Data,Artificial Intelligence,Computer Science,5
+T11103,Antimicrobial Peptides and Activities,Microbiology,Immunology and Microbiology,5
+T12334,Lung Cancer Research Studies,Oncology,Medicine,5
+T12946,Fractal and DNA sequence analysis,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",5
+T10493,Ion channel regulation and function,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",4
+T10594,Genetic and phenotypic traits in livestock,Genetics,"Biochemistry, Genetics and Molecular Biology",4
+T10602,Glycosylation and Glycoproteins Research,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",4
+T10751,Forensic and Genetic Research,Genetics,"Biochemistry, Genetics and Molecular Biology",4
+T11178,Receptor Mechanisms and Signaling,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",4
+T11269,Algorithms and Data Compression,Theoretical Computer Science,Mathematics,4
+T11412,Genetic and Kidney Cyst Diseases,Genetics,"Biochemistry, Genetics and Molecular Biology",4
+T11765,Circular RNAs in diseases,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",4
+T11882,Plant biochemistry and biosynthesis,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",4
+T10064,Complex Network Analysis Techniques,Statistical and Nonlinear Physics,Physics and Astronomy,3
+T10073,Hepatocellular Carcinoma Treatment and Prognosis,Hepatology,Medicine,3
+T10106,Autism Spectrum Disorder Research,Cognitive Neuroscience,Neuroscience,3
+T10120,Bacterial Genetics and Biotechnology,Genetics,"Biochemistry, Genetics and Molecular Biology",3
+T10307,Head and Neck Cancer Studies,Otorhinolaryngology,Medicine,3
+T10329,Thyroid Cancer Diagnosis and Treatment,"Endocrinology, Diabetes and Metabolism",Medicine,3
+T10342,Circadian rhythm and melatonin,Endocrine and Autonomic Systems,Neuroscience,3
+T10432,DNA and Nucleic Acid Chemistry,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",3
+T10637,Advanced Clustering Algorithms Research,Artificial Intelligence,Computer Science,3
+T10790,Heavy Metal Exposure and Toxicity,"Health, Toxicology and Mutagenesis",Environmental Science,3
+T11077,Genetic and Clinical Aspects of Sex Determination and Chromosomal Abnormalities,Genetics,"Biochemistry, Genetics and Molecular Biology",3
+T11273,Advanced Graph Neural Networks,Artificial Intelligence,Computer Science,3
+T11418,Plant Micronutrient Interactions and Effects,Plant Science,Agricultural and Biological Sciences,3
+T11482,RNA modifications and cancer,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",3
+T11986,Scientific Computing and Data Management,Information Systems and Management,Decision Sciences,3
+T13937,"Genetics, Bioinformatics, and Biomedical Research",Molecular Biology,"Biochemistry, Genetics and Molecular Biology",3
+T10012,Genetic diversity and population structure,Genetics,"Biochemistry, Genetics and Molecular Biology",2
+T10023,Schizophrenia research and treatment,Psychiatry and Mental health,Medicine,2
+T10059,Bone Tissue Engineering Materials,Biomedical Engineering,Engineering,2
+T10112,HIV Research and Treatment,Virology,Immunology and Microbiology,2
+T10147,Antibiotic Resistance in Bacteria,Microbiology (medical),Medicine,2
+T10231,Pancreatic and Hepatic Oncology Research,Oncology,Medicine,2
+T10274,Heterocyclic Compound Synthesis and Bioactivity,Organic Chemistry,Chemistry,2
+T10378,Advanced MRI Techniques and Applications,"Radiology, Nuclear Medicine and Imaging",Medicine,2
+T10397,Nutrition and Health in Aging,Physiology (medical),Medicine,2
+T10429,EEG and Brain-Computer Interfaces,Cognitive Neuroscience,Neuroscience,2
+T10506,Aquaculture disease management and microbiota,Immunology,Immunology and Microbiology,2
+T10538,Data Mining Algorithms and Applications,Information Systems,Computer Science,2
+T10543,Prostate Cancer Treatment and Research,Cancer Research,"Biochemistry, Genetics and Molecular Biology",2
+T10583,Cancer-related Molecular Pathways,Oncology,Medicine,2
+T10631,"Cancer, Hypoxia, and Metabolism",Cancer Research,"Biochemistry, Genetics and Molecular Biology",2
+T10667,Emotion and Mood Recognition,Artificial Intelligence,Computer Science,2
+T10676,"Genetics, Aging, and Longevity in Model Organisms",Aging,"Biochemistry, Genetics and Molecular Biology",2
+T10696,Gastric Cancer Management and Outcomes,Oncology,Medicine,2
+T10773,Extracellular vesicles in disease,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",2
+T10832,Pituitary Gland Disorders and Treatments,"Endocrinology, Diabetes and Metabolism",Medicine,2
+T10862,AI in cancer detection,Artificial Intelligence,Computer Science,2
+T10882,Cardiomyopathy and Myosin Studies,Cardiology and Cardiovascular Medicine,Medicine,2
+T10950,Acute Lymphoblastic Leukemia research,Hematology,Medicine,2
+T10952,PI3K/AKT/mTOR signaling in cancer,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",2
+T11016,Monoclonal and Polyclonal Antibodies Research,Immunology,Immunology and Microbiology,2
+T11171,Diabetes and associated disorders,Genetics,"Biochemistry, Genetics and Molecular Biology",2
+T11214,Human-Animal Interaction Studies,Animal Science and Zoology,Agricultural and Biological Sciences,2
+T11247,Plant nutrient uptake and metabolism,Plant Science,Agricultural and Biological Sciences,2
+T11308,Sphingolipid Metabolism and Signaling,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",2
+T11359,Effects of Radiation Exposure,"Radiology, Nuclear Medicine and Imaging",Medicine,2
+T11550,Text and Document Classification Technologies,Artificial Intelligence,Computer Science,2
+T11636,Artificial Intelligence in Healthcare and Education,Health Informatics,Medicine,2
+T12085,Collagen: Extraction and Characterization,Biomaterials,Materials Science,2
+T12566,Nitrogen and Sulfur Effects on Brassica,Agronomy and Crop Science,Agricultural and Biological Sciences,2
+T12610,RNA regulation and disease,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",2
+T12859,Cell Image Analysis Techniques,Biophysics,"Biochemistry, Genetics and Molecular Biology",2
+T14208,"Death, Funerary Practices, and Mourning",Anthropology,Social Sciences,2
+T14521,Medicinal Plant Research,Plant Science,Agricultural and Biological Sciences,2
+T10052,Medical Image Segmentation Techniques,Computer Vision and Pattern Recognition,Computer Science,1
+T10085,Parkinson's Disease Mechanisms and Treatments,Clinical Neurology,Medicine,1
+T10100,Metaheuristic Optimization Algorithms Research,Artificial Intelligence,Computer Science,1
+T10102,scientometrics and bibliometrics research,Library and Information Sciences,Social Sciences,1
+T10116,Sperm and Testicular Function,Reproductive Medicine,Medicine,1
+T10137,Multiple Sclerosis Research Studies,Clinical Neurology,Medicine,1
+T10146,Cervical Cancer and HPV Research,Epidemiology,Medicine,1
+T10158,Cancer Immunotherapy and Biomarkers,Oncology,Medicine,1
+T10166,Mosquito-borne diseases and control,"Public Health, Environmental and Occupational Health",Medicine,1
+T10170,Retinal Diseases and Treatments,Ophthalmology,Medicine,1
+T10171,Biofuel production and bioconversion,Applied Microbiology and Biotechnology,Immunology and Microbiology,1
+T10212,Electrochemical sensors and biosensors,Analytical Chemistry,Chemistry,1
+T10215,Semantic Web and Ontologies,Artificial Intelligence,Computer Science,1
+T10217,Cardiac electrophysiology and arrhythmias,Cardiology and Cardiovascular Medicine,Medicine,1
+T10253,Sarcoma Diagnosis and Treatment,Oncology,Medicine,1
+T10257,Oral microbiology and periodontitis research,Periodontics,Dentistry,1
+T10268,Developmental Biology and Gene Regulation,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10270,Blockchain Technology Applications and Security,Information Systems,Computer Science,1
+T10290,Pregnancy and preeclampsia studies,Obstetrics and Gynecology,Medicine,1
+T10303,Photosynthetic Processes and Mechanisms,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10309,Acute Myeloid Leukemia Research,Hematology,Medicine,1
+T10317,Advanced Database Systems and Queries,Information Systems,Computer Science,1
+T10336,Cancer Cells and Metastasis,Oncology,Medicine,1
+T10345,Hematopoietic Stem Cell Transplantation,Hematology,Medicine,1
+T10351,Liver Disease Diagnosis and Treatment,Hepatology,Medicine,1
+T10376,Suicide and Self-Harm Studies,Clinical Psychology,Psychology,1
+T10404,Enzyme Catalysis and Immobilization,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10407,Lipid Membrane Structure and Behavior,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10449,Renal cell carcinoma treatment,Oncology,Medicine,1
+T10469,Psoriasis: Treatment and Pathogenesis,Immunology,Immunology and Microbiology,1
+T10492,Microtubule and mitosis dynamics,Cell Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10513,Natural Fiber Reinforced Composites,Polymers and Plastics,Materials Science,1
+T10516,Parathyroid Disorders and Treatments,Nephrology,Medicine,1
+T10536,Endodontics and Root Canal Treatments,Oral Surgery,Dentistry,1
+T10608,Neurogenesis and neuroplasticity mechanisms,Developmental Neuroscience,Neuroscience,1
+T10613,Virus-based gene therapy research,Genetics,"Biochemistry, Genetics and Molecular Biology",1
+T10616,Smart Agriculture and AI,Plant Science,Agricultural and Biological Sciences,1
+T10620,Protease and Inhibitor Mechanisms,Cancer Research,"Biochemistry, Genetics and Molecular Biology",1
+T10673,Gestational Diabetes Research and Management,Obstetrics and Gynecology,Medicine,1
+T10728,Pulmonary Hypertension Research and Treatments,Pulmonary and Respiratory Medicine,Medicine,1
+T10729,Electrospun Nanofibers in Biomedical Applications,Biomaterials,Materials Science,1
+T10754,Neuroendocrine Tumor Research Advances,Oncology,Medicine,1
+T10769,BRCA gene mutations in cancer,Genetics,"Biochemistry, Genetics and Molecular Biology",1
+T10771,Wound Healing and Treatments,Surgery,Medicine,1
+T10774,Weed Control and Herbicide Applications,Plant Science,Agricultural and Biological Sciences,1
+T10799,Data Visualization and Analytics,Computer Graphics and Computer-Aided Design,Computer Science,1
+T10816,Cerebrovascular and Carotid Artery Diseases,Cardiology and Cardiovascular Medicine,Medicine,1
+T10824,Image Retrieval and Classification Techniques,Computer Vision and Pattern Recognition,Computer Science,1
+T10839,Pancreatic function and diabetes,"Endocrinology, Diabetes and Metabolism",Medicine,1
+T10863,Voice and Speech Disorders,Speech and Hearing,Health Professions,1
+T10870,Interstitial Lung Diseases and Idiopathic Pulmonary Fibrosis,Pulmonary and Respiratory Medicine,Medicine,1
+T10878,CRISPR and Genetic Engineering,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T10897,Antibiotic Use and Resistance,Infectious Diseases,Medicine,1
+T10925,Spinal Cord Injury Research,Clinical Neurology,Medicine,1
+T10935,Endometriosis Research and Treatment,Reproductive Medicine,Medicine,1
+T10976,Viral gastroenteritis research and epidemiology,Infectious Diseases,Medicine,1
+T10978,Prenatal Screening and Diagnostics,"Pediatrics, Perinatology and Child Health",Medicine,1
+T10983,Aortic aneurysm repair treatments,Surgery,Medicine,1
+T10993,Complement system in diseases,Immunology,Immunology and Microbiology,1
+T11001,Renin-Angiotensin System Studies,Cardiology and Cardiovascular Medicine,Medicine,1
+T11015,Down syndrome and intellectual disability research,"Public Health, Environmental and Occupational Health",Medicine,1
+T11034,Digital Filter Design and Implementation,Signal Processing,Computer Science,1
+T11041,Ubiquitin and proteasome pathways,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11067,Colorectal Cancer Treatments and Studies,Oncology,Medicine,1
+T11078,Inflammasome and immune disorders,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11092,Spondyloarthritis Studies and Treatments,Rheumatology,Medicine,1
+T11107,Selenium in Biological Systems,Nutrition and Dietetics,Nursing,1
+T11131,Proteoglycans and glycosaminoglycans research,Cell Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11150,Endoplasmic Reticulum Stress and Disease,Cell Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11155,Toxoplasma gondii Research Studies,Parasitology,Immunology and Microbiology,1
+T11162,Enzyme Structure and Function,Structural Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11167,Hair Growth and Disorders,Dermatology,Medicine,1
+T11190,3D Printing in Biomedical Research,Biomedical Engineering,Engineering,1
+T11194,Ocular Diseases and Behçet’s Syndrome,Ophthalmology,Medicine,1
+T11266,Neuroinflammation and Neurodegeneration Mechanisms,Neurology,Neuroscience,1
+T11268,Light effects on plants,Plant Science,Agricultural and Biological Sciences,1
+T11288,Clostridium difficile and Clostridium perfringens research,Infectious Diseases,Medicine,1
+T11297,Ferroptosis and cancer prognosis,Cancer Research,"Biochemistry, Genetics and Molecular Biology",1
+T11310,Connective tissue disorders research,Genetics,"Biochemistry, Genetics and Molecular Biology",1
+T11335,Prion Diseases and Protein Misfolding,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11353,Venomous Animal Envenomation and Studies,Toxicology,"Pharmacology, Toxicology and Pharmaceutics",1
+T11361,Digital Radiography and Breast Imaging,"Radiology, Nuclear Medicine and Imaging",Medicine,1
+T11364,Cholangiocarcinoma and Gallbladder Cancer Studies,Surgery,Medicine,1
+T11390,Seaweed-derived Bioactive Compounds,Aquatic Science,Agricultural and Biological Sciences,1
+T11407,Innovative Microfluidic and Catalytic Techniques Innovation,Fluid Flow and Transfer Processes,Chemical Engineering,1
+T11442,Titanium Alloys Microstructure and Properties,Materials Chemistry,Materials Science,1
+T11457,Adipose Tissue and Metabolism,Physiology (medical),Medicine,1
+T11468,Genetic Mapping and Diversity in Plants and Animals,Genetics,"Biochemistry, Genetics and Molecular Biology",1
+T11503,Cytokine Signaling Pathways and Interactions,Immunology,Immunology and Microbiology,1
+T11535,Chemotherapy-induced cardiotoxicity and mitigation,Cardiology and Cardiovascular Medicine,Medicine,1
+T11650,Skin and Cellular Biology Research,Cell Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11660,Blood groups and transfusion,Hematology,Medicine,1
+T11772,Genetics and Neurodevelopmental Disorders,Genetics,"Biochemistry, Genetics and Molecular Biology",1
+T11775,COVID-19 diagnosis using AI,"Radiology, Nuclear Medicine and Imaging",Medicine,1
+T11791,Microbial Community Ecology and Physiology,Ecology,Environmental Science,1
+T11841,Nuclear Structure and Function,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11844,Lipid metabolism and biosynthesis,Biochemistry,"Biochemistry, Genetics and Molecular Biology",1
+T11845,Cancer therapeutics and mechanisms,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11879,Protist diversity and phylogeny,"Ecology, Evolution, Behavior and Systematics",Agricultural and Biological Sciences,1
+T11884,Redox biology and oxidative stress,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T11977,Technology Use by Older Adults,Geriatrics and Gerontology,Medicine,1
+T12026,Explainable Artificial Intelligence (XAI),Artificial Intelligence,Computer Science,1
+T12187,Glutathione Transferases and Polymorphisms,Molecular Biology,"Biochemistry, Genetics and Molecular Biology",1
+T12192,Polysaccharides Composition and Applications,Food Science,Agricultural and Biological Sciences,1
+T12205,Time Series Analysis and Forecasting,Signal Processing,Computer Science,1
+T12226,Neuroblastoma Research and Treatments,Oncology,Medicine,1
+T12268,Deception detection and forensic psychology,Social Psychology,Psychology,1
+T12340,Anodic Oxide Films and Nanostructures,Materials Chemistry,Materials Science,1
+T12400,Neurogenetic and Muscular Disorders Research,Genetics (clinical),Medicine,1
+T12552,Fetal and Pediatric Neurological Disorders,"Pediatrics, Perinatology and Child Health",Medicine,1
+T12568,Plant Taxonomy and Phylogenetics,"Ecology, Evolution, Behavior and Systematics",Agricultural and Biological Sciences,1
+T12627,Graphene and Nanomaterials Applications,Biomedical Engineering,Engineering,1
+T12702,Brain Tumor Detection and Classification,Computer Vision and Pattern Recognition,Computer Science,1
+T12817,Pharmacological Effects of Natural Compounds,Pharmacology,"Pharmacology, Toxicology and Pharmaceutics",1
+T12910,Eicosanoids and Hypertension Pharmacology,Biochemistry,"Biochemistry, Genetics and Molecular Biology",1
+T12932,Powder Metallurgy Techniques and Materials,Mechanical Engineering,Engineering,1
+T13044,Biofield Effects and Biophysics,Complementary and alternative medicine,Medicine,1
+T13083,Advanced Text Analysis Techniques,Artificial Intelligence,Computer Science,1
+T13365,Medical and Biological Ozone Research,Pharmacology (medical),Medicine,1
+T13702,Machine Learning in Healthcare,Artificial Intelligence,Computer Science,1

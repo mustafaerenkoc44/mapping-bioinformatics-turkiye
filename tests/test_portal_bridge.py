@@ -1,3 +1,4 @@
+import hashlib
 import types
 
 from mbt import portal_bridge as pb
@@ -53,3 +54,14 @@ def test_counts_from_flags():
     flags = [{"bio": True, "kind": "article"}, {"bio": True, "kind": "proceedings"},
              {"bio": False, "kind": "article"}, {"bio": True, "kind": "book"}]
     assert pb.counts_from_flags(flags) == {"bio_articles": 1, "bio_proceedings": 1}
+
+
+def test_input_digests_hash_present_inputs_and_mark_absent_ones(tmp_path):
+    (tmp_path / "data" / "scopus").mkdir(parents=True)
+    (tmp_path / "data" / "scoring_config.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "data" / "scopus" / "sjr_yearly.json").write_bytes(b"[]")
+    digests = pb.input_digests(tmp_path)
+    assert set(digests) == set(pb.INPUT_FILES)
+    assert digests["scoring_config.json"] == hashlib.sha256(b"{}").hexdigest()
+    assert digests["scopus/sjr_yearly.json"] == hashlib.sha256(b"[]").hexdigest()
+    assert digests["journal_overrides.json"] is None

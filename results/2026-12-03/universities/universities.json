@@ -1,0 +1,109 @@
+{
+  "within_university_tie_share_pct": 35.8,
+  "between_tie_same_city_pct": 28.3,
+  "university_pairs_linked": 179,
+  "universities_with_external_ties": 81,
+  "university_backbone_edges": 39,
+  "located": {
+    "institution": 89,
+    "city_centroid": 8
+  },
+  "gravity": {
+    "pairs": 4656,
+    "linked_pairs": 179,
+    "ppml_converged": true,
+    "logit_pseudo_r2": 0.196,
+    "logit_converged": true
+  },
+  "gravity_ratios": {
+    "ppml:const": [
+      0.0346,
+      0.0022,
+      0.5357,
+      0.0161
+    ],
+    "ppml:log_mass": [
+      3.1157,
+      2.4829,
+      3.9098,
+      0.0
+    ],
+    "ppml:log_distance": [
+      0.9274,
+      0.5904,
+      1.4567,
+      0.7434
+    ],
+    "ppml:same_city": [
+      1.1264,
+      0.07,
+      18.1331,
+      0.9331
+    ],
+    "ppml:same_region_other_city": [
+      2.1898,
+      0.8624,
+      5.56,
+      0.0992
+    ],
+    "ppml:both_foundation": [
+      2.4613,
+      0.7032,
+      8.6149,
+      0.1588
+    ],
+    "ppml:mixed_type": [
+      1.1625,
+      0.6705,
+      2.0155,
+      0.5918
+    ],
+    "logit:const": [
+      0.0036,
+      0.0007,
+      0.0173,
+      0.0
+    ],
+    "logit:log_mass": [
+      3.4023,
+      2.8411,
+      4.0744,
+      0.0
+    ],
+    "logit:log_distance": [
+      0.9283,
+      0.7357,
+      1.1714,
+      0.5309
+    ],
+    "logit:same_city": [
+      2.1635,
+      0.5447,
+      8.5927,
+      0.2728
+    ],
+    "logit:same_region_other_city": [
+      2.8349,
+      1.2841,
+      6.2586,
+      0.0099
+    ],
+    "logit:both_foundation": [
+      1.9142,
+      1.0516,
+      3.4845,
+      0.0336
+    ],
+    "logit:mixed_type": [
+      1.1815,
+      0.8156,
+      1.7116,
+      0.3778
+    ]
+  },
+  "institution_map": {
+    "institutions": 150,
+    "edges": 1279,
+    "backbone_edges": 40
+  }
+}

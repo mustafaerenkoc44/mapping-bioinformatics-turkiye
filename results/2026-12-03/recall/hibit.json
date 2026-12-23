@@ -1,0 +1,69 @@
+{
+  "macros": {
+    "HbCandidates": 79,
+    "HbOA": 81,
+    "HbInside": 209,
+    "HbInsideProfiles": 91,
+    "HbInsideMembers": 59,
+    "HbAbstract": 224,
+    "HbPairs": 239,
+    "HbProfiles": 172,
+    "HbTwo": 67,
+    "HbCatalog": 38,
+    "HbOther": 8,
+    "HbAbsent": 21,
+    "HbRate": 56.7
+  },
+  "coverage": {
+    "full": {
+      "title_years": 203,
+      "person_title_years": 287,
+      "at_least_1": {
+        "n": 160,
+        "catalog": 55,
+        "other": 32,
+        "absent": 73
+      },
+      "at_least_2": {
+        "n": 54,
+        "catalog": 34,
+        "other": 7,
+        "absent": 13
+      }
+    },
+    "standard": {
+      "title_years": 237,
+      "person_title_years": 331,
+      "at_least_1": {
+        "n": 171,
+        "catalog": 59,
+        "other": 34,
+        "absent": 78
+      },
+      "at_least_2": {
+        "n": 66,
+        "catalog": 38,
+        "other": 8,
+        "absent": 20
+      }
+    },
+    "corrected": {
+      "title_years": 239,
+      "person_title_years": 333,
+      "at_least_1": {
+        "n": 172,
+        "catalog": 59,
+        "other": 34,
+        "absent": 79
+      },
+      "at_least_2": {
+        "n": 67,
+        "catalog": 38,
+        "other": 8,
+        "absent": 21
+      }
+    }
+  },
+  "national_export": "2026-12-16",
+  "snapshot": "2026-12-03"
+}

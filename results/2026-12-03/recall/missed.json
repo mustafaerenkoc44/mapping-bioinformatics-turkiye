@@ -1,0 +1,128 @@
+{
+  "snapshot": "2026-12-03",
+  "national_export": "2026-12-16",
+  "note": "Counts of YOK profiles behind Table S18: people on the RSG-Turkey guide or with two or more HIBIT contributions who have no snapshot record, and the catalogue members. \"combined\" counts profiles on both lists once.",
+  "groups": {
+    "rsg": {
+      "profiles": 43,
+      "department": {
+        "life_sciences_medicine": 24,
+        "computational": 13,
+        "bioengineering_related": 6,
+        "other": 0
+      },
+      "portal_records": {
+        "pending_candidate": 4,
+        "screened_no_match": 4,
+        "no_record": 35
+      },
+      "score_on_yok_records": {
+        "profiles_with_publication_list": 37,
+        "keyword_in_fields": 0,
+        "below_200": 32,
+        "below_200_at_most_one_article": 28,
+        "share_below_10_pct_only": 4,
+        "both_criteria_met": 1
+      },
+      "title_topics": {
+        "profiles_with_a_work": 19,
+        "sequencing_omics": 8,
+        "structure_drug_design": 4,
+        "machine_learning": 1,
+        "imaging_signals": 0,
+        "none_of_these": 7
+      }
+    },
+    "hibit": {
+      "profiles": 21,
+      "department": {
+        "life_sciences_medicine": 12,
+        "computational": 1,
+        "bioengineering_related": 1,
+        "other": 7
+      },
+      "portal_records": {
+        "pending_candidate": 6,
+        "screened_no_match": 0,
+        "no_record": 15
+      },
+      "score_on_yok_records": {
+        "profiles_with_publication_list": 21,
+        "keyword_in_fields": 0,
+        "below_200": 16,
+        "below_200_at_most_one_article": 15,
+        "share_below_10_pct_only": 3,
+        "both_criteria_met": 2
+      },
+      "title_topics": {
+        "profiles_with_a_work": 21,
+        "sequencing_omics": 12,
+        "structure_drug_design": 1,
+        "machine_learning": 1,
+        "imaging_signals": 0,
+        "none_of_these": 8
+      }
+    },
+    "combined": {
+      "profiles": 61,
+      "department": {
+        "life_sciences_medicine": 34,
+        "computational": 14,
+        "bioengineering_related": 6,
+        "other": 7
+      },
+      "portal_records": {
+        "pending_candidate": 9,
+        "screened_no_match": 4,
+        "no_record": 48
+      },
+      "score_on_yok_records": {
+        "profiles_with_publication_list": 55,
+        "keyword_in_fields": 0,
+        "below_200": 46,
+        "below_200_at_most_one_article": 41,
+        "share_below_10_pct_only": 6,
+        "both_criteria_met": 3
+      },
+      "title_topics": {
+        "profiles_with_a_work": 37,
+        "sequencing_omics": 18,
+        "structure_drug_design": 5,
+        "machine_learning": 1,
+        "imaging_signals": 0,
+        "none_of_these": 14
+      }
+    },
+    "catalogue": {
+      "profiles": 256,
+      "department": {
+        "life_sciences_medicine": 83,
+        "computational": 111,
+        "bioengineering_related": 52,
+        "other": 10
+      },
+      "score_on_yok_records": {
+        "profiles_with_publication_list": 256,
+        "keyword_in_fields": 122,
+        "below_200": 85,
+        "below_200_at_most_one_article": 64,
+        "share_below_10_pct_only": 26,
+        "both_criteria_met": 145
+      },
+      "title_topics": {
+        "profiles_with_a_work": 238,
+        "sequencing_omics": 116,
+        "structure_drug_design": 38,
+        "machine_learning": 55,
+        "imaging_signals": 6,
+        "none_of_these": 84
+      }
+    }
+  },
+  "in_snapshot_not_catalogue": {
+    "rsg": 13,
+    "hibit": 8,
+    "distinct": 20,
+    "distinct_below_200": 19
+  }
+}

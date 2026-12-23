@@ -7,13 +7,16 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \input{numbers.tex}
+% Alternative text under each figure legend, as in the main text (decision letter of 1 Dec 2026)
+\newcommand{\alttext}[1]{\par\smallskip{\scriptsize\sloppy\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil
+  \noindent\textit{Alt text:} #1\par}}
 \setlength{\LTcapwidth}{\textwidth}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thesection}{S\arabic{section}}
 
 \title{Supplementary Material\\[2pt]\large Mapping Bioinformatics in T\"urkiye: A Network-Based Review
-of Researchers, Institutions and Research Themes}
+of Researchers, Institutions, and Research Themes}
 \author{Mustafa Eren Ko\c{c} and Ali \c{C}akmak}
 \date{Data snapshot \SnapshotLabel; analysis code \texttt{\CodeCommit}}
 
@@ -23,14 +26,27 @@ of Researchers, Institutions and Research Themes}
 \section{Supplementary Methods}
 
 \subsection{Snapshot and Provenance}
-All analyses read one dated, read-only export of the trbio.info database
-(\SnapshotLabel). The export contains every scored researcher record (\NRecords) and flags
+The catalogue analyses use one dated, read-only export of the trbio.info database
+(\SnapshotLabel). The export contains \NRecords{} researcher records and flags
 the \NMembers{} members of the public catalogue, defined by the portal's own catalogue filter
-(published, above the minimum score, not removed on request). Contact details, photographs,
+(published, at or above the minimum score, not removed on request). Contact details, photographs,
 free-text biographies and internal bookkeeping are dropped at export. Each file carries a
 SHA-256 checksum that is verified when it is read, and every results directory records the
 snapshot checksum, the checksum of the work flags (below) and the commit of the analysis
-code. Personal data stay on the analysis server; only aggregates are released.
+code. We processed the profile data locally and report only aggregate results.
+The \SelUnmatched{} members without a confirmed OpenAlex author resemble the \SelMatched{} matched
+ones: their median score is \SelScoreUnmatched{} against \SelScoreMatched{} ($p=\SelScoreP$,
+Mann--Whitney test), and \SelProfUnmatched\% of them are full professors (matched \SelProfMatched\%),
+\SelCompUnmatched\% work in computational departments (\SelCompMatched\%) and \SelStateUnmatched\% at
+state universities (\SelStateMatched\%).
+
+\subsection{Catalogue Score}
+Each match of a bioinformatics keyword in the researcher's fields scores \WField{} points; each
+bioinformatics article scores \WArticle{} points multiplied by its journal-quartile weight (Q1 \QOne,
+Q2 \QTwo, Q3 \QThree, Q4 \QFour); each bioinformatics conference paper scores \WProc{} and each
+matching patent or supervised thesis \WPatent. The catalogue requires at least \MinScore{} points and,
+for researchers whose fields do not name bioinformatics, a 10\% minimum share of bioinformatics
+publications.
 
 \subsection{Publications and Bioinformatics Works}
 Publications are the portal's curated list for each researcher: Y\"OK Akademik records merged
@@ -39,9 +55,8 @@ works of same-name researchers. For every work, the portal's frozen scoring code
 whether it counts as an article or a conference paper (articles in conference-like venues
 count as conference papers), whether Turkish-venue rules exclude it, whether it is a
 bioinformatics work (keyword match on title, venue or Y\"OK tags, or a curated journal list)
-and its journal quartile. We re-scored all records with the portal's code and required the
-bioinformatics article and conference-paper counts derived from these flags to match it
-exactly; they did for every scored record. The OpenAlex records of the \IntlWorks{} works
+and its journal quartile. For every scored record, we verified that the article and conference-paper
+counts derived from these flags matched the portal's bioinformatics counts exactly. The OpenAlex records of the \IntlWorks{} works
 with known affiliations were fetched by OpenAlex identifier (authorships with institutions
 and countries, topics, open-access status, citations and field-weighted citation impact).
 
@@ -49,7 +64,7 @@ and countries, topics, open-access status, citations and field-weighted citation
 Universities were matched to a table of 205 Turkish universities (city, state or foundation,
 official founding year) built from the Turkish Wikipedia list, with aliases for former names,
 and cities to the twelve NUTS-1 statistical regions. Departments were mapped to seven
-categories with an ordered rule list, and grouped into computational, hybrid
+categories and a residual Other with an ordered rule list, and grouped into computational, hybrid
 (bioengineering) and life-science cultures. Countries of foreign doctorates come from a
 curated table of the institutions that occur in the snapshot.
 
@@ -59,9 +74,13 @@ normalised title and year for Y\"OK-only works) or when one is an OpenAlex autho
 other's work; the weight is the number of such articles and conference papers. Extended
 layers add outside co-authors with a Turkish affiliation on the work, and all outside
 co-authors. Small-world statistics compare the largest component with 20 degree-preserving
-rewirings and 20 Erd\H{o}s--R\'enyi graphs. The rich-club coefficient is normalised by 20
+rewirings and 20 Erd\H{o}s--R\'enyi graphs (five of each per configuration in Tables~S12 and S13, whose $\sigma$
+of the published network therefore differs slightly from the main text's). The rich-club coefficient is normalised by 20
 edge-swap randomisations. Brokers are the 5\% of connected members with the highest
-betweenness. Same-attribute tie shares are compared with the degree-weighted expectation
+betweenness. A shared OpenAlex funding award ties two members in the extended network only when it
+names a specific project: held by at most \XnAwardMaxMembers{} members, with at most
+\XnAwardMaxOutputs{} funded works in OpenAlex as a whole and an identifier that is not a programme,
+scholarship or call code. Same-attribute tie shares are compared with the degree-weighted expectation
 $\sum_c (s_c/S)^2$, where $s_c$ is the total degree of members with attribute value $c$.
 Communities are Louvain partitions with a fixed seed. The core--periphery fit follows the
 discrete model of Borgatti and Everett with core--periphery pairs left out: for each core size $k$
@@ -106,12 +125,14 @@ Topic similarity between members uses TF-IDF vectors of the primary topics of th
 bioinformatics works, leaving out works shared with another member.
 
 \subsection{Impact and Change over Time}
-Member-level OLS models relate the log of mean FWCI and the share of top-10\% works to degree,
+Member-level OLS models relate log(1\,+\,mean FWCI) and the share of top-10\% works to log(1\,+\,degree),
 standardised betweenness and largest-component membership, with career, rank, university
-type, culture and international-share controls. Rising-star status is compared with
-largest-component membership by Fisher's exact test (in a logit, that term separates completely
-and its coefficient does not converge) and modelled by a logit
-on degree, betweenness and career length. FWCI by degree group is shown only for groups of at
+type, culture and international-share controls. The portal gives rising-star status to researchers whose
+bioinformatics works make up at least 30\% of their articles and conference papers and at least half
+of whose bioinformatics works appeared in the last five years (2022--2026). It is compared with
+largest-component membership by Fisher's exact test (in a logit, the coefficient of that term does
+not converge) and modelled by a logit on degree, betweenness and career
+length. FWCI by degree group is shown only for groups of at
 least three members. Five-year windows track active members, ties
 and the largest component; preferential attachment is assessed by the degree percentile of
 incumbents that new entrants connect to.
@@ -122,12 +143,97 @@ only unanimous labels were used (\GenderClassified\% of members). Results are re
 aggregate only.
 
 \subsection{Validation}
-Three independent labellers judged 200 anonymous dossiers (100 catalogue members, 100
-records outside the catalogue, half of them the highest-scoring near misses) and labelled
-sub-fields for 100 members. Catalogue precision against the panel majority was
-\ValPrecision\%; agreement with the portal's sub-field labels had a micro F1 of \ValSubFOne.
-No human expert labelled these samples.
+Three large language models (Claude, Codex and Grok) judged \ValSamples{} anonymous dossiers (all
+\ValStrataCatalogue{} catalogue members, the \ValStrataNear{} highest-scoring near misses and
+\ValStrataRandom{} randomly drawn scored records outside the catalogue) against the guideline written
+for the human annotators, and chose sub-fields for \ValSubSamples{} members. Catalogue precision against
+their majority was \ValPrecision\% of the \ValDecidedCatalogue{} decided members (each labeller's shares: Table~S17); agreement with the portal's sub-field labels had a
+micro F1 of \ValSubFOne. The models agreed pairwise with Cohen's $\kappa$ \ValKappaCG{} (Claude and
+Grok), \ValKappaXG{} (Codex and Grok) and \ValKappaCC{} (Claude and Codex) and were not unanimous on
+\ValSplit\% of the dossiers. Two graduate students working in bioinformatics independently assessed all \PanelBioItems{} catalogue members and selected sub-fields for \PanelAreaItems{} of them. The portal hid scores, model labels and each other's decisions during both tasks (``Validation and Reproducibility'').
 
+We manually checked \AuditIdentityItems{} randomly sampled OpenAlex author matches and all \NmWorks{} unmatched works from \NmMembers{} publication lists. The first author (M.E.K.) completed both tasks, classifying each match as correct, mixed or incorrect and assigning a reason to each unmatched work. Table~S15 compares the automated rule with the three models. It does not report the first author's labels. We assessed agreement between human annotators only for the separate catalogue membership and sub-field tasks.
+
+\subsection{External Comparisons}
+The initial Y\"OK Akademik search covered all departments. For the RSG-Turkey guide,
+we first used a unique OpenAlex author link, then a unique normalised name or, for
+a shared name, a unique match on name and university. We excluded \RsgUnresolved{}
+unresolved entries from the recall denominator. We matched the linked Y\"OK profile
+IDs against the snapshot and distinguished records outside the public catalogue from
+those without a snapshot match. A missing match does not identify a department
+omitted from the search.
+
+\paragraph{HIBIT coverage check.}
+The designated OpenAlex source (S7407089319) returned no works in
+\RcFirstYear--\RcLastYear. We checked alternative indexing on 22 December 2026.
+We found \HbOA{} records that named the symposium in the venue field under
+OpenMETU (S4306402495), including
+\href{https://openalex.org/W7110705771}{W7110705771}. Excluding the
+\href{https://open.metu.edu.tr/handle/11511/101947}{2022 proceedings volume}
+and one record titled only ``Background'' left \HbCandidates{} individually titled
+candidates. None of the \HbOA{} records had an indexed affiliation country, so
+we could not apply the Turkish affiliation criterion to them.
+
+We searched both the legacy profile lists and the item records in the national
+Y\"OK Akademik backup of 16 December 2026, including profiles outside TRBio.
+We selected conference contributions by recorded year (\RcFirstYear--\RcLastYear),
+using the start date when the year was missing. We matched venue names after
+normalising case, diacritics, punctuation, and spacing. The full-name rule
+accepted the English or Turkish name of the symposium. The second rule
+also accepted HIBIT or HI-BIT with limited year, location, or abstract qualifiers,
+and the 2018 ``Conference'' variant specifying the edition, month, and Antalya.
+The expanded rule added two edition-specific variants. We accepted HIBIT~22
+for \href{https://hibit2022.ims.metu.edu.tr/}{2022} and the English wording
+``16th International \ldots{} on Health Informatics and Bioinformatics'' for
+\href{https://hibit2023.hacettepe.edu.tr/}{2023}, allowing a single variant
+word in place of ``Symposium''. We excluded explicitly identified student and satellite events, workshops, and
+records lacking a usable year or title. We did not infer the venue from the title.
+
+We counted each normalised title and year once across the two sources and
+once per profile for the eligibility threshold. The expanded search identified
+\HbPairs{} distinct title--year pairs on \HbProfiles{} profiles. At least one
+listing marked \HbAbstract{} pairs as abstracts. We linked profiles with at least
+two pairs to the \SnapshotLabel{} snapshot by Y\"OK profile ID. Of the \HbTwo{}
+eligible profiles, \HbCatalog{} were in the catalogue, \HbOther{} were elsewhere
+in the snapshot, and \HbAbsent{} had no snapshot match. The sources differ in
+date and coverage. Title variants can split one contribution, and identical titles
+can merge different contributions. These counts describe recorded contributions
+and cannot establish the total number presented at HIBIT.
+
+As a separate internal check, we applied the second venue rule to the study
+snapshot itself and found \HbInside{} title--year pairs on \HbInsideProfiles{}
+profiles, including \HbInsideMembers{} catalogue members with at least one pair.
+The snapshot alone cannot measure coverage of researchers outside the portal.
+
+\subsection{Researchers Missing from the Snapshot}
+We linked the RSG-Turkey and HIBIT lists (the latter with the expanded venue rule) by
+Y\"OK profile ID and took every profile without a record in the \SnapshotLabel{} snapshot,
+counting the three profiles on both lists once (Table~S18). For each we looked for a
+candidate entry in the portal and for a completed screening run, both dated by 3 December.
+The portal does not keep a complete screening history, so a missing record does not show
+that a researcher was never screened.
+
+\paragraph{Score.} Publication lists in the national Y\"OK Akademik backup of 16 December
+2026 were available for 37 of the 43 RSG-Turkey profiles, all 21 HIBIT profiles and all
+\NMembers{} catalogue members. We scored them with the portal's own code, keyword and journal
+rules and quartile weights, after merging duplicate records, and kept the points of profiles
+that failed the 10\% share. OpenAlex works and manual corrections, which the catalogue also
+uses, were left out for all groups. The scores are therefore comparable with each other
+but lower than the catalogue's own, and they do not reconstruct past selection decisions.
+
+\paragraph{Department and topic.} Departments come from the primary appointment in the same
+backup and were classified with the rules used for the catalogue, so the shares of members can
+differ slightly from those in the main text. For topics, we searched the titles of each
+profile's bioinformatics articles and conference papers for English and Turkish terms for
+sequencing and omics (genomics, transcriptomics, proteomics, metabolomics, epigenomics,
+metagenomics, multi-omics, sequencing, gene expression, microRNA), structure and drug design
+(docking, molecular dynamics, virtual screening, drug design, cheminformatics, QSAR, protein
+structure), machine learning (including deep learning, neural networks and artificial
+intelligence) and imaging or biomedical signals (including radiology, magnetic resonance,
+tomography, histopathology, ultrasound, EEG and ECG). A profile counts once per topic and
+can have several.
+
+\clearpage
 \section{Supplementary Figures}
 \begin{figure}[!ht]
 \centering
@@ -135,6 +241,10 @@ No human expert labelled these samples.
 \caption{Concentration of catalogue members across universities and cities (Lorenz curves; the
 diagonal marks equal distribution).}
 \label{fig:s1}
+\alttext{Two Lorenz curves of the cumulative share of members against the cumulative share of
+universities and of cities, with a dashed line of equal distribution. Both curves lie below the line;
+the city curve lies far below the university curve and rises steeply only at the end, so members are
+much more concentrated across cities than across universities.}
 \end{figure}
 
 \begin{figure}[!ht]
@@ -144,6 +254,10 @@ diagonal marks equal distribution).}
 works. Dot area: works; lines: disparity backbone ($\alpha=0.05$) of the ties between cities, from
 institutions listed together on a work. Map: Natural Earth.}
 \label{fig:s2}
+\alttext{Map of T\"urkiye with a circle for each city whose institutions appear on the community's
+works, sized by the number of works, and lines for the strongest links between cities. Istanbul has by
+far the largest circle and the thickest line runs from Istanbul to Ankara; most other lines start from
+one of these two cities, with labelled hubs at Izmir, Kocaeli, D\"uzce, Kayseri, Adana, Antalya, and Erzurum.}
 \end{figure}
 
 \clearpage

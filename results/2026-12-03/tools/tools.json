@@ -1,0 +1,12 @@
+{
+  "candidates": 227,
+  "curated": 181,
+  "tools_and_databases": 153,
+  "by_type": {
+    "Method / model": 85,
+    "Software / pipeline": 29,
+    "Web server / service": 20,
+    "Database": 17,
+    "Dataset / benchmark": 2
+  }
+}

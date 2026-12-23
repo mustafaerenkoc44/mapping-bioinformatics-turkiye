@@ -1,0 +1,7 @@
+indicator,returnees_n,returnees_median,returnees_mean,domestic_n,domestic_median,domestic_mean,mannwhitney_p
+international_share,80,0.6667,0.5923,150,0.0,0.292,0.0
+log_mean_fwci,80,0.831,0.8831,154,0.6461,0.7352,0.0238
+top10_share,80,0.0617,0.1848,154,0.0,0.1386,0.0325
+degree,88,2.0,2.9205,163,2.0,2.6196,0.5413
+betweenness,88,0.0006,0.0092,163,0.0,0.0043,0.0013
+in_lcc,88,1.0,0.7045,163,1.0,0.6258,0.2121

@@ -1,0 +1,10 @@
+model,term,coef,ci_low,ci_high,p,n
+log_mean_fwci,log_degree,-0.0221,-0.1793,0.1351,0.7832,233
+log_mean_fwci,betweenness_z,0.0361,-0.0387,0.1109,0.3445,233
+log_mean_fwci,in_lcc,0.1269,-0.0609,0.3148,0.1855,233
+top10_share,log_degree,-0.0443,-0.1016,0.013,0.1296,233
+top10_share,betweenness_z,-0.0017,-0.0273,0.0239,0.8962,233
+top10_share,in_lcc,0.1153,0.0413,0.1893,0.0023,233
+rising_star,log_degree,1.1373,-0.8611,3.1357,0.2647,233
+rising_star,betweenness_z,-1.6437,-2.9316,-0.3558,0.0124,233
+rising_star,in_lcc,25.5969,24.2479,26.9459,0.0,233

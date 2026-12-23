@@ -1,0 +1,11 @@
+layer_a,layer_b,shared_edges,jaccard
+copub,project,109,0.287
+copub,funding,169,0.41
+copub,advisor,46,0.13
+copub,coadvisor,52,0.144
+project,funding,73,0.249
+project,advisor,22,0.136
+project,coadvisor,25,0.144
+funding,advisor,30,0.122
+funding,coadvisor,32,0.124
+advisor,coadvisor,4,0.038

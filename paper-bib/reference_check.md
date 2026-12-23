@@ -191,3 +191,28 @@ New web sources (opened on 2026-11-11):
 | arbis.tubitak.gov.tr | ARBİS, TÜBİTAK's researcher information system since 2004; researchers register and enter their CV and publications; needed for TÜBİTAK applications and for serving as a reviewer; login to enter records; no public search, API or network feature stated |
 | tez.yok.gov.tr/UlusalTezMerkezi | search by title, author, advisor, subject, keyword, abstract and thesis number; full text open when the author permits; no API or network feature stated |
 | akademik.yok.gov.tr (home page and robots.txt) | robots.txt: `User-Agent: *`, `Allow: /`; the home page links no terms-of-use page |
+
+## Added on 2026-12-08 (Step 159): agreement statistics of the human panel
+
+Two references for the BIB paper's "Validation and Reproducibility". Each DOI was resolved through the
+Crossref API on 2026-12-07 and again on 2026-12-08 (title, authors, journal, volume, issue, pages and year
+compared). The abstracts were read from PubMed (Feinstein and Cicchetti; Crossref and OpenAlex have none)
+and from Crossref (Gwet). The journal abbreviations are the NLM Catalog's, looked up by ISSN on 2026-12-08.
+
+| Key — reference | Paper | Claim it supports | Crossref |
+|---|---|---|---|
+| feinstein1990paradox — Feinstein AR, Cicchetti DV. High agreement but low kappa: I. The problems of two paradoxes. J Clin Epidemiol 43(6):543–549, 1990 | BIB | kappa can be low despite high observed agreement when the marginal totals are strongly imbalanced (one label prevails) | match |
+| gwet2008ac1 — Gwet KL. Computing inter-rater reliability and its variance in the presence of high agreement. Br J Math Stat Psychol 61(1):29–48, 2008 | BIB | AC1 as an agreement coefficient that stays stable where kappa shows these paradoxes | match |
+
+## Added on 2026-12-12 (Step 172): three Discussion references re-checked
+
+Codex (gpt-6.3-astra) asked for a source check of three references cited in the BIB paper's Discussion. Each DOI
+was resolved through the Crossref API on 2026-12-12 (title, authors, journal, volume, issue, pages and year match
+`refs.bib`). The claims were read in the sources below.
+
+| Key — reference | Claim in the text | Source read | Result |
+|---|---|---|---|
+| cavusoglu2013turkey — Çavuşoğlu A, Türker İ. Scientific collaboration network of Turkey. Chaos Solitons Fractals 57:9–18, 2013 | Web of Science, 1980–2010; small world; mean separation about four; clustering about 0.75; growth shaped by higher-education policy | Journal abstract as reproduced by OSTI ETDEWEB record 22231677 (the publisher page is paywalled) | match: "node separation ... converges about 4", clustering "about 0.75", growth "governed by the national policies aiming to develop a competitive higher education system" |
+| gossart2009turkey — Gossart C, Özman M. Co-authorship networks in social sciences: the case of Turkey. Scientometrics 78(2):323–345, 2009 | largely isolated groups and little collaboration between universities in the Turkish social sciences | Abstract of the authors' 2007 working paper (METU open repository, handle 11511/93134); the journal abstract is paywalled | match: networks "composed largely of isolated groups"; "very little collaboration" among universities |
+| armentamedina2022mexico — Armenta-Medina D, et al. A bibliometric analysis of Mexican bioinformatics. Biology 11(1):131, 2022 | two institutions based mainly in the capital lead production; the United States is the main foreign collaborator | Full text (open access, mdpi.com) | match after rewording: UNAM and IPN have the highest output and are "mainly centralized in Mexico City"; the United States is the principal collaborating country. The earlier wording ("production concentrated in two institutions and in the capital") was stronger than the paper, which gives no city-level shares, so the sentence was reworded |
+

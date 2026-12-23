@@ -1,0 +1,366 @@
+{
+  "configurations": 36,
+  "team_max_authors": 20,
+  "last_years": 10,
+  "grid_ranges": {
+    "edges": {
+      "default": 352.0,
+      "min": 138.0,
+      "max": 352.0
+    },
+    "isolates_pct": {
+      "default": 21.9,
+      "min": 21.9,
+      "max": 48.4
+    },
+    "components_size2plus": {
+      "default": 11.0,
+      "min": 11.0,
+      "max": 36.0
+    },
+    "lcc_share_pct": {
+      "default": 65.2,
+      "min": 11.3,
+      "max": 65.2
+    },
+    "mean_degree": {
+      "default": 2.75,
+      "min": 1.08,
+      "max": 2.75
+    },
+    "clustering": {
+      "default": 0.288,
+      "min": 0.158,
+      "max": 0.288
+    },
+    "max_kcore": {
+      "default": 6.0,
+      "min": 4.0,
+      "max": 6.0
+    },
+    "modularity": {
+      "default": 0.874,
+      "min": 0.837,
+      "max": 0.901
+    },
+    "communities": {
+      "default": 26.0,
+      "min": 26.0,
+      "max": 40.0
+    },
+    "same_university_obs_pct": {
+      "default": 27.3,
+      "min": 25.8,
+      "max": 32.6
+    },
+    "same_university_exp_pct": {
+      "default": 3.5,
+      "min": 3.4,
+      "max": 5.1
+    },
+    "same_region_obs_pct": {
+      "default": 57.1,
+      "min": 56.5,
+      "max": 66.7
+    },
+    "same_region_exp_pct": {
+      "default": 25.7,
+      "min": 22.8,
+      "max": 30.3
+    },
+    "same_culture_obs_pct": {
+      "default": 59.9,
+      "min": 59.6,
+      "max": 67.4
+    },
+    "same_culture_exp_pct": {
+      "default": 33.0,
+      "min": 32.5,
+      "max": 33.9
+    },
+    "broker_betweenness_share_pct": {
+      "default": 35.8,
+      "min": 35.6,
+      "max": 83.5
+    },
+    "lcc_after_brokers_pct": {
+      "default": 74.9,
+      "min": 15.6,
+      "max": 74.9
+    },
+    "small_world_sigma": {
+      "default": 6.02,
+      "min": 1.23,
+      "max": 12.08
+    }
+  },
+  "grid_homophily": {
+    "same_university_above_expected": "36/36",
+    "same_region_above_expected": "36/36",
+    "same_culture_above_expected": "36/36"
+  },
+  "bootstrap_draws": 500,
+  "bootstrap": {
+    "edges_minus_10pct": {
+      "edges": [
+        317.0,
+        317.0,
+        317.0
+      ],
+      "isolates_pct": [
+        23.8,
+        22.3,
+        25.8
+      ],
+      "components_size2plus": [
+        12.0,
+        10.0,
+        15.525
+      ],
+      "lcc_share_pct": [
+        61.7,
+        58.6,
+        64.5
+      ],
+      "mean_degree": [
+        2.48,
+        2.48,
+        2.48
+      ],
+      "clustering": [
+        0.237,
+        0.207,
+        0.263
+      ],
+      "max_kcore": [
+        5.0,
+        4.0,
+        6.0
+      ],
+      "modularity": [
+        0.876,
+        0.866,
+        0.885
+      ],
+      "communities": [
+        26.0,
+        23.0,
+        30.0
+      ],
+      "same_university_obs_pct": [
+        27.4,
+        25.742,
+        28.7
+      ],
+      "same_university_exp_pct": [
+        3.6,
+        3.4,
+        3.7
+      ],
+      "same_region_obs_pct": [
+        57.1,
+        55.5,
+        58.7
+      ],
+      "same_region_exp_pct": [
+        25.7,
+        24.648,
+        26.8
+      ],
+      "same_culture_obs_pct": [
+        59.9,
+        58.0,
+        61.657
+      ],
+      "same_culture_exp_pct": [
+        33.0,
+        32.7,
+        33.4
+      ],
+      "broker_betweenness_share_pct": [
+        37.0,
+        32.5,
+        40.852
+      ],
+      "lcc_after_brokers_pct": [
+        74.5,
+        48.208,
+        80.6
+      ]
+    },
+    "edges_minus_20pct": {
+      "edges": [
+        282.0,
+        282.0,
+        282.0
+      ],
+      "isolates_pct": [
+        26.6,
+        24.2,
+        28.9
+      ],
+      "components_size2plus": [
+        14.0,
+        10.0,
+        18.0
+      ],
+      "lcc_share_pct": [
+        58.2,
+        53.9,
+        61.3
+      ],
+      "mean_degree": [
+        2.2,
+        2.2,
+        2.2
+      ],
+      "clustering": [
+        0.189,
+        0.156,
+        0.224
+      ],
+      "max_kcore": [
+        4.0,
+        3.0,
+        5.0
+      ],
+      "modularity": [
+        0.879,
+        0.864,
+        0.891
+      ],
+      "communities": [
+        27.0,
+        24.0,
+        31.0
+      ],
+      "same_university_obs_pct": [
+        27.3,
+        24.8,
+        29.4
+      ],
+      "same_university_exp_pct": [
+        3.6,
+        3.3,
+        3.8
+      ],
+      "same_region_obs_pct": [
+        57.1,
+        54.6,
+        59.757
+      ],
+      "same_region_exp_pct": [
+        25.7,
+        24.2,
+        27.2
+      ],
+      "same_culture_obs_pct": [
+        59.9,
+        57.4,
+        62.4
+      ],
+      "same_culture_exp_pct": [
+        33.1,
+        32.6,
+        33.6
+      ],
+      "broker_betweenness_share_pct": [
+        36.7,
+        30.547,
+        42.453
+      ],
+      "lcc_after_brokers_pct": [
+        74.2,
+        43.547,
+        83.4
+      ]
+    },
+    "members_minus_10pct": {
+      "edges": [
+        284.0,
+        254.0,
+        309.0
+      ],
+      "isolates_pct": [
+        23.9,
+        21.3,
+        26.5
+      ],
+      "components_size2plus": [
+        12.0,
+        9.0,
+        16.0
+      ],
+      "lcc_share_pct": [
+        61.3,
+        56.1,
+        65.2
+      ],
+      "mean_degree": [
+        2.47,
+        2.21,
+        2.69
+      ],
+      "clustering": [
+        0.261,
+        0.226,
+        0.296
+      ],
+      "max_kcore": [
+        5.0,
+        4.0,
+        6.0
+      ],
+      "modularity": [
+        0.873,
+        0.852,
+        0.889
+      ],
+      "communities": [
+        26.0,
+        22.0,
+        29.0
+      ],
+      "same_university_obs_pct": [
+        27.3,
+        24.447,
+        30.105
+      ],
+      "same_university_exp_pct": [
+        3.7,
+        3.2,
+        4.1
+      ],
+      "same_region_obs_pct": [
+        57.2,
+        54.0,
+        61.0
+      ],
+      "same_region_exp_pct": [
+        25.9,
+        22.648,
+        29.252
+      ],
+      "same_culture_obs_pct": [
+        60.0,
+        57.3,
+        63.4
+      ],
+      "same_culture_exp_pct": [
+        33.1,
+        32.3,
+        34.7
+      ],
+      "broker_betweenness_share_pct": [
+        37.3,
+        30.99,
+        43.7
+      ],
+      "lcc_after_brokers_pct": [
+        72.65,
+        39.142,
+        81.457
+      ]
+    }
+  }
+}

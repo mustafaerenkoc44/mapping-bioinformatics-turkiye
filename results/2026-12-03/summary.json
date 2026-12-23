@@ -1,0 +1,1848 @@
+{
+  "census": {
+    "big_three_cities_share_pct": 59.4,
+    "computational_share_pct": 43.4,
+    "entrants_since_2016_pct": 54.7,
+    "foundation_share_pct": 23.8,
+    "gini_cities": 0.69,
+    "gini_universities": 0.403,
+    "holdings": {
+      "doctoral_theses": 658,
+      "members_with_patents": 43,
+      "members_with_projects": 228,
+      "members_with_theses": 191,
+      "patents": 124,
+      "projects": 2291,
+      "supervised_theses": 2833
+    },
+    "hybrid_share_pct": 19.5,
+    "istanbul_share_pct": 37.5,
+    "life_science_share_pct": 33.6,
+    "median_entry_year": 2016,
+    "n_catalogue": 256,
+    "n_cities": 40,
+    "n_records": 1079,
+    "n_universities": 97,
+    "phd_abroad_pct": 34.4,
+    "phd_listed_pct": 98.0,
+    "post2006_universities_share_pct": 37.1,
+    "top10_universities_share_pct": 30.9,
+    "unique_bio_works": 1586,
+    "unmatched_universities": 0
+  },
+  "gender": {
+    "adjusted_models": {
+      "international_share": {
+        "ci": [
+          -0.1986,
+          0.0174
+        ],
+        "coef": -0.0906,
+        "n": 198,
+        "p": 0.1001
+      },
+      "log_mean_fwci": {
+        "ci": [
+          -0.2965,
+          0.0369
+        ],
+        "coef": -0.1298,
+        "n": 201,
+        "p": 0.1269
+      }
+    },
+    "classified_pct": 85.2,
+    "female_pct": 42.7,
+    "female_pct_by_culture": {
+      "Computational": 33.0,
+      "Hybrid": 62.2,
+      "Life sciences & medicine": 46.7,
+      "Other": 0.0
+    },
+    "female_pct_by_rank": {
+      "Assistant professor": 52.3,
+      "Associate professor": 33.9,
+      "Lecturer": 28.6,
+      "Professor": 40.5,
+      "Research assistant": 50.0
+    },
+    "indicators": {
+      "betweenness": [
+        0.0058,
+        0.0067,
+        0.9689
+      ],
+      "degree": [
+        3.0,
+        2.544,
+        0.3156
+      ],
+      "in_lcc": [
+        0.6774,
+        0.592,
+        0.1982
+      ],
+      "international_share": [
+        0.3422,
+        0.4403,
+        0.0844
+      ],
+      "log_mean_fwci": [
+        0.6811,
+        0.8056,
+        0.0337
+      ]
+    },
+    "same_gender_ties_expected_pct": 50.2,
+    "same_gender_ties_observed_pct": 47.1
+  },
+  "identity": {
+    "low_overlap_members": 6,
+    "match_methods": {
+      "none": 10,
+      "orcid": 234,
+      "orcid_api_strict": 12
+    },
+    "matched_vs_unmatched": {
+      "computational_matched_pct": 43.9,
+      "computational_unmatched_pct": 30.0,
+      "matched": 246,
+      "median_score_matched": 330.0,
+      "median_score_unmatched": 270.0,
+      "professor_matched_pct": 35.0,
+      "professor_unmatched_pct": 20.0,
+      "score_mannwhitney_p": 0.1124,
+      "state_matched_pct": 76.4,
+      "state_unmatched_pct": 70.0,
+      "unmatched": 10
+    },
+    "median_overlap": 0.609,
+    "members": 256,
+    "members_with_min_yok_works": 240,
+    "overlap_at_least_half_pct": 68.8,
+    "thresholds": {
+      "low_overlap": 0.2,
+      "min_yok_works": 5
+    },
+    "with_openalex_author": 246,
+    "with_orcid": 255
+  },
+  "impact": {
+    "log_mean_fwci": {
+      "betweenness_z": [
+        0.0361,
+        -0.0387,
+        0.1109,
+        0.3445
+      ],
+      "in_lcc": [
+        0.1269,
+        -0.0609,
+        0.3148,
+        0.1855
+      ],
+      "log_degree": [
+        -0.0221,
+        -0.1793,
+        0.1351,
+        0.7832
+      ],
+      "n": 233
+    },
+    "rising_star": {
+      "betweenness_z": [
+        -1.6437,
+        -2.9316,
+        -0.3558,
+        0.0124
+      ],
+      "in_lcc": [
+        25.5969,
+        24.2479,
+        26.9459,
+        0.0
+      ],
+      "log_degree": [
+        1.1373,
+        -0.8611,
+        3.1357,
+        0.2647
+      ],
+      "n": 233
+    },
+    "rising_star_detail": {
+      "betweenness_z": [
+        -0.82,
+        0.2075
+      ],
+      "fisher_p": 1.0,
+      "log_degree": [
+        0.294,
+        0.6367
+      ],
+      "n": 256,
+      "others": 245,
+      "others_in_lcc": 160,
+      "rising_in_lcc": 7,
+      "rising_stars": 11
+    },
+    "top10_share": {
+      "betweenness_z": [
+        -0.0017,
+        -0.0273,
+        0.0239,
+        0.8962
+      ],
+      "in_lcc": [
+        0.1153,
+        0.0413,
+        0.1893,
+        0.0023
+      ],
+      "log_degree": [
+        -0.0443,
+        -0.1016,
+        0.013,
+        0.1296
+      ],
+      "n": 233
+    }
+  },
+  "international": {
+    "impact": {
+      "domestic_works": 468,
+      "international_works": 541,
+      "mannwhitney_p": 0.0,
+      "mean_log1p_fwci_domestic": 0.615,
+      "mean_log1p_fwci_international": 1.001,
+      "median_fwci_domestic": 0.593,
+      "median_fwci_international": 1.464,
+      "top10_share_domestic_pct": 11.75,
+      "top10_share_international_pct": 32.53
+    },
+    "international_pct": 53.6,
+    "international_pct_last5": 41.6,
+    "members_foreign_share_of_outside_coauthors_median": 0.303,
+    "members_mostly_foreign_outside_pct": 28.2,
+    "open_access_pct": 69.2,
+    "partner_countries": 65,
+    "top_partners": {
+      "CA": 96,
+      "CH": 36,
+      "DE": 72,
+      "FR": 41,
+      "GB": 85,
+      "IL": 39,
+      "IT": 38,
+      "US": 293
+    },
+    "within_member": {
+      "bootstrap": 2000,
+      "fixed_effects_ci95": [
+        0.218,
+        0.439
+      ],
+      "fixed_effects_diff_log1p_fwci": 0.327,
+      "mean_diff_log1p_fwci": 0.399,
+      "median_diff_log1p_fwci": 0.366,
+      "members": 45,
+      "members_international_higher_pct": 80.0,
+      "members_with_any_both": 101,
+      "min_works_each": 2,
+      "top10_share_pct_within": {
+        "domestic": 14.2,
+        "international": 36.2
+      },
+      "wilcoxon_p": 2e-06,
+      "works": 712
+    },
+    "works": 1087,
+    "works_with_countries": 1020
+  },
+  "layers": {
+    "both": 109,
+    "coauthor_ties": 352,
+    "coauthor_ties_also_projects_pct": 31.0,
+    "jaccard": 0.287,
+    "project_ties": 137,
+    "project_ties_also_coauthors_pct": 79.6,
+    "projects_by_funder": {
+      "International / EU": 188,
+      "Other": 200,
+      "Other public": 87,
+      "TUBITAK": 791,
+      "TUSEB": 63,
+      "University (BAP)": 962
+    },
+    "temporal_lift": {
+      "auc_unconnected_pairs": 0.5,
+      "base_rate_pct": 0.46,
+      "cutoff": 2020,
+      "members_with_topics": 125,
+      "pairs_coauthoring_after": 35,
+      "test_years": [
+        2021,
+        2026
+      ],
+      "tops": [
+        {
+          "binomial_p": 1.0,
+          "lift": 0.0,
+          "new_coauthor_pairs": 0,
+          "pairs": 77,
+          "rate_pct": 0.0,
+          "top_pct": 1.0
+        },
+        {
+          "binomial_p": 0.826763,
+          "lift": 0.57,
+          "new_coauthor_pairs": 1,
+          "pairs": 383,
+          "rate_pct": 0.26,
+          "top_pct": 5.0
+        },
+        {
+          "binomial_p": 0.463219,
+          "lift": 1.14,
+          "new_coauthor_pairs": 4,
+          "pairs": 766,
+          "rate_pct": 0.52,
+          "top_pct": 10.0
+        }
+      ],
+      "unconnected_pairs": 7664
+    },
+    "topic_similarity": {
+      "auc_similarity_predicts_coauthorship": 0.562,
+      "components_before": 67,
+      "components_if_missed_realised": 20,
+      "members_with_topics": 181,
+      "missed_across_components": 449,
+      "missed_cross_city_pct": 79.2,
+      "missed_cross_university_pct": 97.2,
+      "missed_pairs": 797,
+      "pairs": 16290,
+      "top5pct_threshold": 0.26
+    }
+  },
+  "linkpred": {
+    "evaluation": {
+      "adamic_adar": {
+        "average_precision": 0.031,
+        "precision_at_100": 0.05,
+        "precision_at_50": 0.08,
+        "roc_auc": 0.658
+      },
+      "base_rate": {
+        "average_precision": 0.004,
+        "precision_at_100": 0.004,
+        "precision_at_50": 0.004,
+        "roc_auc": 0.5
+      },
+      "common_neighbours": {
+        "average_precision": 0.0329,
+        "precision_at_100": 0.1,
+        "precision_at_50": 0.06,
+        "roc_auc": 0.659
+      },
+      "gradient_boosting": {
+        "average_precision": 0.0539,
+        "precision_at_100": 0.15,
+        "precision_at_50": 0.1,
+        "roc_auc": 0.716
+      },
+      "jaccard": {
+        "average_precision": 0.0382,
+        "precision_at_100": 0.13,
+        "precision_at_50": 0.16,
+        "roc_auc": 0.659
+      },
+      "logistic_regression": {
+        "average_precision": 0.0768,
+        "precision_at_100": 0.16,
+        "precision_at_50": 0.3,
+        "roc_auc": 0.777
+      },
+      "neg_path_length": {
+        "average_precision": 0.0402,
+        "precision_at_100": 0.07,
+        "precision_at_50": 0.06,
+        "roc_auc": 0.742
+      },
+      "pref_attachment": {
+        "average_precision": 0.0125,
+        "precision_at_100": 0.05,
+        "precision_at_50": 0.04,
+        "roc_auc": 0.68
+      },
+      "resource_allocation": {
+        "average_precision": 0.0304,
+        "precision_at_100": 0.05,
+        "precision_at_50": 0.04,
+        "roc_auc": 0.658
+      },
+      "topic_cosine": {
+        "average_precision": 0.0043,
+        "precision_at_100": 0.0,
+        "precision_at_50": 0.0,
+        "roc_auc": 0.525
+      }
+    },
+    "portal_model": {
+      "test_average_precision": 0.0794,
+      "test_base_rate": 0.004,
+      "test_precision_at_50": 0.26,
+      "test_roc_auc": 0.806
+    },
+    "subfield_labels": "snapshot",
+    "test_pairs": 30901,
+    "test_positives": 124,
+    "train_pairs": 64366,
+    "train_positives": 145
+  },
+  "multiplex": {
+    "copub_isolates": 56,
+    "copub_isolates_tied_in_extended": 8,
+    "funding": {
+      "available": true,
+      "awards": 6665,
+      "awards_left_out_generic": 12,
+      "awards_left_out_not_specific": 661,
+      "awards_shared": 360,
+      "awards_without_details": 0,
+      "edges_without_specificity_rule": 762,
+      "max_award_members": 10,
+      "max_award_outputs": 20,
+      "works_with_awards": 2885
+    },
+    "layers": {
+      "advisor": {
+        "also_copub_pct": 97.9,
+        "edges": 47,
+        "members_with_tie": 76,
+        "new_vs_copub": 1
+      },
+      "coadvisor": {
+        "also_copub_pct": 83.9,
+        "edges": 62,
+        "members_with_tie": 71,
+        "new_vs_copub": 10
+      },
+      "copub": {
+        "also_copub_pct": 100.0,
+        "edges": 352,
+        "members_with_tie": 200,
+        "new_vs_copub": 0
+      },
+      "funding": {
+        "also_copub_pct": 73.8,
+        "edges": 229,
+        "members_with_tie": 142,
+        "new_vs_copub": 60
+      },
+      "project": {
+        "also_copub_pct": 79.6,
+        "edges": 137,
+        "members_with_tie": 134,
+        "new_vs_copub": 28
+      }
+    },
+    "measures": {
+      "copub": {
+        "broker_betweenness_share_pct": 35.8,
+        "clustering": 0.288,
+        "communities": 26,
+        "components_size2plus": 11,
+        "edges": 352,
+        "isolates_pct": 21.9,
+        "lcc_after_brokers_pct": 74.9,
+        "lcc_share_pct": 65.2,
+        "max_kcore": 6,
+        "mean_degree": 2.75,
+        "members": 256,
+        "modularity": 0.874,
+        "same_culture_exp_pct": 33.0,
+        "same_culture_obs_pct": 59.9,
+        "same_region_exp_pct": 25.7,
+        "same_region_obs_pct": 57.1,
+        "same_university_exp_pct": 3.5,
+        "same_university_obs_pct": 27.3,
+        "small_world_sigma": 6.02
+      },
+      "copub+advisor": {
+        "broker_betweenness_share_pct": 35.6,
+        "clustering": 0.286,
+        "communities": 26,
+        "components_size2plus": 11,
+        "edges": 353,
+        "isolates_pct": 21.5,
+        "lcc_after_brokers_pct": 76.2,
+        "lcc_share_pct": 65.6,
+        "max_kcore": 6,
+        "mean_degree": 2.76,
+        "members": 256,
+        "modularity": 0.875,
+        "same_culture_exp_pct": 33.0,
+        "same_culture_obs_pct": 59.8,
+        "same_region_exp_pct": 25.7,
+        "same_region_obs_pct": 56.9,
+        "same_university_exp_pct": 3.5,
+        "same_university_obs_pct": 27.2
+      },
+      "copub+coadvisor": {
+        "broker_betweenness_share_pct": 35.2,
+        "clustering": 0.286,
+        "communities": 27,
+        "components_size2plus": 11,
+        "edges": 362,
+        "isolates_pct": 21.5,
+        "lcc_after_brokers_pct": 78.6,
+        "lcc_share_pct": 65.6,
+        "max_kcore": 6,
+        "mean_degree": 2.83,
+        "members": 256,
+        "modularity": 0.867,
+        "same_culture_exp_pct": 33.1,
+        "same_culture_obs_pct": 59.7,
+        "same_region_exp_pct": 25.6,
+        "same_region_obs_pct": 57.2,
+        "same_university_exp_pct": 3.6,
+        "same_university_obs_pct": 27.3
+      },
+      "copub+funding": {
+        "broker_betweenness_share_pct": 38.4,
+        "clustering": 0.302,
+        "communities": 24,
+        "components_size2plus": 10,
+        "edges": 412,
+        "isolates_pct": 20.7,
+        "lcc_after_brokers_pct": 80.8,
+        "lcc_share_pct": 67.2,
+        "max_kcore": 6,
+        "mean_degree": 3.22,
+        "members": 256,
+        "modularity": 0.847,
+        "same_culture_exp_pct": 32.5,
+        "same_culture_obs_pct": 57.0,
+        "same_region_exp_pct": 27.5,
+        "same_region_obs_pct": 54.4,
+        "same_university_exp_pct": 3.6,
+        "same_university_obs_pct": 24.5
+      },
+      "copub+project": {
+        "broker_betweenness_share_pct": 33.6,
+        "clustering": 0.298,
+        "communities": 27,
+        "components_size2plus": 11,
+        "edges": 380,
+        "isolates_pct": 20.3,
+        "lcc_after_brokers_pct": 72.9,
+        "lcc_share_pct": 66.4,
+        "max_kcore": 6,
+        "mean_degree": 2.97,
+        "members": 256,
+        "modularity": 0.869,
+        "same_culture_exp_pct": 33.0,
+        "same_culture_obs_pct": 59.2,
+        "same_region_exp_pct": 25.2,
+        "same_region_obs_pct": 57.1,
+        "same_university_exp_pct": 3.6,
+        "same_university_obs_pct": 27.6
+      },
+      "extended": {
+        "broker_betweenness_share_pct": 35.3,
+        "clustering": 0.311,
+        "communities": 25,
+        "components_size2plus": 10,
+        "edges": 451,
+        "isolates_pct": 18.8,
+        "lcc_after_brokers_pct": 84.1,
+        "lcc_share_pct": 68.8,
+        "max_kcore": 6,
+        "mean_degree": 3.52,
+        "members": 256,
+        "modularity": 0.844,
+        "same_culture_exp_pct": 32.6,
+        "same_culture_obs_pct": 56.3,
+        "same_region_exp_pct": 26.8,
+        "same_region_obs_pct": 54.5,
+        "same_university_exp_pct": 3.7,
+        "same_university_obs_pct": 25.1,
+        "small_world_sigma": 5.62
+      }
+    },
+    "members": 256
+  },
+  "network": {
+    "bridging": {
+      "lcc_share_after_10_links_pct": 78.1,
+      "lcc_share_after_1_links_pct": 67.6,
+      "lcc_share_after_2_links_pct": 69.5,
+      "lcc_share_after_5_links_pct": 74.2,
+      "lcc_share_pct": 65.2
+    },
+    "brokers": {
+      "betweenness_share_of_brokers_pct": 35.8,
+      "broker_median_degree": 8.5,
+      "lcc_after_removing_brokers_pct_of_before": 74.9,
+      "n_brokers": 10,
+      "others_median_degree": 2.0
+    },
+    "core": {
+      "avg_clustering": 0.288,
+      "components": 67,
+      "components_size2plus": 11,
+      "density": 0.0108,
+      "edges": 352,
+      "isolates": 56,
+      "lcc_nodes": 167,
+      "lcc_share_pct": 65.2,
+      "max_degree": 23,
+      "mean_degree": 2.75,
+      "median_degree": 2.0,
+      "nodes": 256
+    },
+    "core_bio_only": {
+      "avg_clustering": 0.222,
+      "components": 115,
+      "components_size2plus": 28,
+      "density": 0.0066,
+      "edges": 217,
+      "isolates": 87,
+      "lcc_nodes": 94,
+      "lcc_share_pct": 36.7,
+      "max_degree": 18,
+      "mean_degree": 1.7,
+      "median_degree": 1.0,
+      "nodes": 256
+    },
+    "core_periphery": {
+      "core_density": 0.143,
+      "core_share_pct": 21.0,
+      "core_size": 35,
+      "edges_inside_core_pct": 26.5,
+      "lcc_nodes": 167,
+      "n_random": 20,
+      "p_random_ge": 0.0,
+      "rho": 0.239,
+      "rho_random_max": 0.235,
+      "rho_random_mean": 0.229
+    },
+    "homophily": {
+      "culture": {
+        "assortativity": 0.402,
+        "expected_same_pct": 33.0,
+        "observed_same_pct": 59.9
+      },
+      "degree": {
+        "assortativity": 0.11
+      },
+      "dept": {
+        "assortativity": 0.348,
+        "expected_same_pct": 21.1,
+        "observed_same_pct": 48.6
+      },
+      "rank": {
+        "assortativity": 0.026,
+        "expected_same_pct": 32.3,
+        "observed_same_pct": 34.1
+      },
+      "region": {
+        "assortativity": 0.423,
+        "expected_same_pct": 25.7,
+        "observed_same_pct": 57.1
+      },
+      "score": {
+        "assortativity": 0.138
+      },
+      "uni_type": {
+        "assortativity": 0.264,
+        "expected_same_pct": 61.4,
+        "observed_same_pct": 71.6
+      },
+      "university": {
+        "assortativity": 0.246,
+        "expected_same_pct": 3.5,
+        "observed_same_pct": 27.3
+      }
+    },
+    "kcore_max_size": 7,
+    "layers": [
+      {
+        "components_with_core_members": 67,
+        "core_members_in_largest": 167,
+        "core_share_in_largest_pct": 65.2,
+        "edges": 352,
+        "layer": "core",
+        "nodes": 256
+      },
+      {
+        "components_with_core_members": 29,
+        "core_members_in_largest": 227,
+        "core_share_in_largest_pct": 88.7,
+        "edges": 74829,
+        "layer": "core+tr",
+        "nodes": 10591
+      },
+      {
+        "components_with_core_members": 22,
+        "core_members_in_largest": 234,
+        "core_share_in_largest_pct": 91.4,
+        "edges": 523805,
+        "layer": "core+all",
+        "nodes": 26783
+      }
+    ],
+    "louvain": {
+      "communities": 26,
+      "modularity": 0.874
+    },
+    "max_kcore": 6,
+    "small_world": {
+      "clustering": 0.353,
+      "clustering_er": 0.02,
+      "clustering_rewired": 0.044,
+      "lcc_nodes": 167,
+      "path_length": 4.64,
+      "path_length_rewired": 3.69,
+      "sigma": 6.41
+    }
+  },
+  "oa_areas": {
+    "llm": {
+      "coauthor_overlap": {
+        "edges": 352,
+        "mean_jaccard": 0.275,
+        "null_mean": 0.126,
+        "p_value": 0.001
+      },
+      "labelled_members": 256,
+      "labels_per_member": 2.22,
+      "members_per_label": {
+        "Bioimage informatics": 8,
+        "Biological databases & Data standards": 37,
+        "Cancer genomics / bioinformatics": 47,
+        "Comparative genomics": 23,
+        "Epigenomics": 6,
+        "Functional genomics": 31,
+        "Genome assembly": 6,
+        "Immunoinformatics": 9,
+        "Metabolomics": 6,
+        "Metagenomics & Microbiome analysis": 9,
+        "Multi-omics integration": 73,
+        "Pharmacogenomics & Drug discovery": 64,
+        "Phylogenetics": 2,
+        "Population genetics": 23,
+        "Precision / translational medicine": 25,
+        "Proteomics": 10,
+        "Sequence analysis": 29,
+        "Single-cell genomics": 8,
+        "Structural bioinformatics": 64,
+        "Systems biology & Network biology": 71,
+        "Transcriptomics": 17
+      }
+    },
+    "mapped": {
+      "coauthor_overlap": {
+        "edges": 144,
+        "mean_jaccard": 0.271,
+        "null_mean": 0.125,
+        "p_value": 0.001
+      },
+      "labelled_members": 115,
+      "labels_per_member": 1.83,
+      "members_per_label": {
+        "Bioimage informatics": 3,
+        "Biological databases & Data standards": 2,
+        "Cancer genomics / bioinformatics": 10,
+        "Comparative genomics": 9,
+        "Epigenomics": 3,
+        "Functional genomics": 24,
+        "Immunoinformatics": 5,
+        "Metabolomics": 1,
+        "Metagenomics & Microbiome analysis": 4,
+        "Pharmacogenomics & Drug discovery": 26,
+        "Phylogenetics": 8,
+        "Population genetics": 9,
+        "Precision / translational medicine": 11,
+        "Proteomics": 1,
+        "Sequence analysis": 11,
+        "Single-cell genomics": 2,
+        "Structural bioinformatics": 25,
+        "Systems biology & Network biology": 35,
+        "Transcriptomics": 22
+      }
+    },
+    "mapped_vs_llm": {
+      "mean_jaccard": 0.3,
+      "members_labelled_by_both": 115,
+      "members_sharing_an_area_pct": 77.4,
+      "precision_vs_llm": 0.507,
+      "recall_vs_llm": 0.341,
+      "spearman_culture_profiles": 0.48,
+      "spearman_members_per_area": 0.519
+    },
+    "mapping": {
+      "agreement": {
+        "claude~codex": {
+          "identical_pct": 66.4,
+          "mean_jaccard": 0.683,
+          "topics": 223
+        },
+        "claude~grok": {
+          "identical_pct": 61.4,
+          "mean_jaccard": 0.633,
+          "topics": 223
+        },
+        "codex~grok": {
+          "identical_pct": 89.7,
+          "mean_jaccard": 0.911,
+          "topics": 223
+        }
+      },
+      "available": true,
+      "labellers": [
+        "claude",
+        "codex",
+        "grok"
+      ],
+      "topics": 223,
+      "topics_with_area": 59
+    },
+    "max_labels": 3,
+    "members": 256,
+    "min_share": 0.2,
+    "min_works": 3,
+    "native": {
+      "coauthor_overlap": {
+        "edges": 174,
+        "mean_jaccard": 0.528,
+        "null_mean": 0.355,
+        "p_value": 0.001
+      },
+      "labelled_members": 130,
+      "labels_per_member": 1.85,
+      "members_per_label": {
+        "Agronomy and Crop Science": 1,
+        "Artificial Intelligence": 6,
+        "Biochemistry": 2,
+        "Biomaterials": 1,
+        "Biomedical Engineering": 1,
+        "Cancer Research": 16,
+        "Cardiology and Cardiovascular Medicine": 1,
+        "Cell Biology": 1,
+        "Cellular and Molecular Neuroscience": 1,
+        "Clinical Psychology": 1,
+        "Cognitive Neuroscience": 1,
+        "Computer Vision and Pattern Recognition": 2,
+        "Developmental Neuroscience": 1,
+        "Drug Discovery": 26,
+        "Endocrinology, Diabetes and Metabolism": 1,
+        "Food Science": 1,
+        "Genetics": 16,
+        "Genetics (clinical)": 1,
+        "Health Informatics": 3,
+        "Health Information Management": 2,
+        "Health, Toxicology and Mutagenesis": 2,
+        "Hematology": 2,
+        "Hepatology": 2,
+        "Immunology": 5,
+        "Infectious Diseases": 3,
+        "Microbiology": 1,
+        "Molecular Biology": 105,
+        "Obstetrics and Gynecology": 1,
+        "Oncology": 6,
+        "Organic Chemistry": 1,
+        "Otorhinolaryngology": 1,
+        "Pediatrics, Perinatology and Child Health": 3,
+        "Periodontics": 1,
+        "Pharmacology (medical)": 1,
+        "Physiology (medical)": 1,
+        "Plant Science": 9,
+        "Radiology, Nuclear Medicine and Imaging": 3,
+        "Reproductive Medicine": 1,
+        "Rheumatology": 1,
+        "Spectroscopy": 1,
+        "Speech and Hearing": 1,
+        "Statistical and Nonlinear Physics": 2,
+        "Structural Biology": 1,
+        "Theoretical Computer Science": 1
+      }
+    }
+  },
+  "provenance": {
+    "code_commit": "a7e720584f7d7a39b28db9068ee67f6678811444",
+    "created_at": "2026-12-02T21:36:46+00:00",
+    "generated_at": "2026-12-16T00:14:21+00:00",
+    "in_catalog": 256,
+    "label": "2026-12-03",
+    "portal_commit": "ed1091448a99bbabf195639ac9c0db26f1b76cf9",
+    "records": 1079,
+    "ref_year": 2026,
+    "researchers_sha256": "f1f0dbc5e97a47ce1dd5c8210d0c1b9d311dd32a0b44aa019c1932d280e1c591",
+    "scoring_config": {
+      "min_score": 200,
+      "q1_mult": 10.0,
+      "q2_mult": 7.0,
+      "q3_mult": 4.0,
+      "q4_mult": 3.0,
+      "w_article": 10,
+      "w_field": 100,
+      "w_patent": 1,
+      "w_proceedings": 10,
+      "w_thesis": 1
+    },
+    "work_flags_sha256": "574722d3c6ee2e59a25907df2a5637b88c58cf3a3575573c92239400fb6cf8b7"
+  },
+  "robustness": {
+    "bootstrap": {
+      "edges_minus_10pct": {
+        "broker_betweenness_share_pct": [
+          37.0,
+          32.5,
+          40.852
+        ],
+        "clustering": [
+          0.237,
+          0.207,
+          0.263
+        ],
+        "communities": [
+          26.0,
+          23.0,
+          30.0
+        ],
+        "components_size2plus": [
+          12.0,
+          10.0,
+          15.525
+        ],
+        "edges": [
+          317.0,
+          317.0,
+          317.0
+        ],
+        "isolates_pct": [
+          23.8,
+          22.3,
+          25.8
+        ],
+        "lcc_after_brokers_pct": [
+          74.5,
+          48.208,
+          80.6
+        ],
+        "lcc_share_pct": [
+          61.7,
+          58.6,
+          64.5
+        ],
+        "max_kcore": [
+          5.0,
+          4.0,
+          6.0
+        ],
+        "mean_degree": [
+          2.48,
+          2.48,
+          2.48
+        ],
+        "modularity": [
+          0.876,
+          0.866,
+          0.885
+        ],
+        "same_culture_exp_pct": [
+          33.0,
+          32.7,
+          33.4
+        ],
+        "same_culture_obs_pct": [
+          59.9,
+          58.0,
+          61.657
+        ],
+        "same_region_exp_pct": [
+          25.7,
+          24.648,
+          26.8
+        ],
+        "same_region_obs_pct": [
+          57.1,
+          55.5,
+          58.7
+        ],
+        "same_university_exp_pct": [
+          3.6,
+          3.4,
+          3.7
+        ],
+        "same_university_obs_pct": [
+          27.4,
+          25.742,
+          28.7
+        ]
+      },
+      "edges_minus_20pct": {
+        "broker_betweenness_share_pct": [
+          36.7,
+          30.547,
+          42.453
+        ],
+        "clustering": [
+          0.189,
+          0.156,
+          0.224
+        ],
+        "communities": [
+          27.0,
+          24.0,
+          31.0
+        ],
+        "components_size2plus": [
+          14.0,
+          10.0,
+          18.0
+        ],
+        "edges": [
+          282.0,
+          282.0,
+          282.0
+        ],
+        "isolates_pct": [
+          26.6,
+          24.2,
+          28.9
+        ],
+        "lcc_after_brokers_pct": [
+          74.2,
+          43.547,
+          83.4
+        ],
+        "lcc_share_pct": [
+          58.2,
+          53.9,
+          61.3
+        ],
+        "max_kcore": [
+          4.0,
+          3.0,
+          5.0
+        ],
+        "mean_degree": [
+          2.2,
+          2.2,
+          2.2
+        ],
+        "modularity": [
+          0.879,
+          0.864,
+          0.891
+        ],
+        "same_culture_exp_pct": [
+          33.1,
+          32.6,
+          33.6
+        ],
+        "same_culture_obs_pct": [
+          59.9,
+          57.4,
+          62.4
+        ],
+        "same_region_exp_pct": [
+          25.7,
+          24.2,
+          27.2
+        ],
+        "same_region_obs_pct": [
+          57.1,
+          54.6,
+          59.757
+        ],
+        "same_university_exp_pct": [
+          3.6,
+          3.3,
+          3.8
+        ],
+        "same_university_obs_pct": [
+          27.3,
+          24.8,
+          29.4
+        ]
+      },
+      "members_minus_10pct": {
+        "broker_betweenness_share_pct": [
+          37.3,
+          30.99,
+          43.7
+        ],
+        "clustering": [
+          0.261,
+          0.226,
+          0.296
+        ],
+        "communities": [
+          26.0,
+          22.0,
+          29.0
+        ],
+        "components_size2plus": [
+          12.0,
+          9.0,
+          16.0
+        ],
+        "edges": [
+          284.0,
+          254.0,
+          309.0
+        ],
+        "isolates_pct": [
+          23.9,
+          21.3,
+          26.5
+        ],
+        "lcc_after_brokers_pct": [
+          72.65,
+          39.142,
+          81.457
+        ],
+        "lcc_share_pct": [
+          61.3,
+          56.1,
+          65.2
+        ],
+        "max_kcore": [
+          5.0,
+          4.0,
+          6.0
+        ],
+        "mean_degree": [
+          2.47,
+          2.21,
+          2.69
+        ],
+        "modularity": [
+          0.873,
+          0.852,
+          0.889
+        ],
+        "same_culture_exp_pct": [
+          33.1,
+          32.3,
+          34.7
+        ],
+        "same_culture_obs_pct": [
+          60.0,
+          57.3,
+          63.4
+        ],
+        "same_region_exp_pct": [
+          25.9,
+          22.648,
+          29.252
+        ],
+        "same_region_obs_pct": [
+          57.2,
+          54.0,
+          61.0
+        ],
+        "same_university_exp_pct": [
+          3.7,
+          3.2,
+          4.1
+        ],
+        "same_university_obs_pct": [
+          27.3,
+          24.447,
+          30.105
+        ]
+      }
+    },
+    "bootstrap_draws": 500,
+    "configurations": 36,
+    "grid_homophily": {
+      "same_culture_above_expected": "36/36",
+      "same_region_above_expected": "36/36",
+      "same_university_above_expected": "36/36"
+    },
+    "grid_ranges": {
+      "broker_betweenness_share_pct": {
+        "default": 35.8,
+        "max": 83.5,
+        "min": 35.6
+      },
+      "clustering": {
+        "default": 0.288,
+        "max": 0.288,
+        "min": 0.158
+      },
+      "communities": {
+        "default": 26.0,
+        "max": 40.0,
+        "min": 26.0
+      },
+      "components_size2plus": {
+        "default": 11.0,
+        "max": 36.0,
+        "min": 11.0
+      },
+      "edges": {
+        "default": 352.0,
+        "max": 352.0,
+        "min": 138.0
+      },
+      "isolates_pct": {
+        "default": 21.9,
+        "max": 48.4,
+        "min": 21.9
+      },
+      "lcc_after_brokers_pct": {
+        "default": 74.9,
+        "max": 74.9,
+        "min": 15.6
+      },
+      "lcc_share_pct": {
+        "default": 65.2,
+        "max": 65.2,
+        "min": 11.3
+      },
+      "max_kcore": {
+        "default": 6.0,
+        "max": 6.0,
+        "min": 4.0
+      },
+      "mean_degree": {
+        "default": 2.75,
+        "max": 2.75,
+        "min": 1.08
+      },
+      "modularity": {
+        "default": 0.874,
+        "max": 0.901,
+        "min": 0.837
+      },
+      "same_culture_exp_pct": {
+        "default": 33.0,
+        "max": 33.9,
+        "min": 32.5
+      },
+      "same_culture_obs_pct": {
+        "default": 59.9,
+        "max": 67.4,
+        "min": 59.6
+      },
+      "same_region_exp_pct": {
+        "default": 25.7,
+        "max": 30.3,
+        "min": 22.8
+      },
+      "same_region_obs_pct": {
+        "default": 57.1,
+        "max": 66.7,
+        "min": 56.5
+      },
+      "same_university_exp_pct": {
+        "default": 3.5,
+        "max": 5.1,
+        "min": 3.4
+      },
+      "same_university_obs_pct": {
+        "default": 27.3,
+        "max": 32.6,
+        "min": 25.8
+      },
+      "small_world_sigma": {
+        "default": 6.02,
+        "max": 12.08,
+        "min": 1.23
+      }
+    },
+    "last_years": 10,
+    "team_max_authors": 20
+  },
+  "sensitivity": {
+    "article_10pct_rule": {
+      "big_three_share_pct": 60.0,
+      "broker_betweenness_share_pct": 31.4,
+      "clustering": 0.268,
+      "components": 60,
+      "computational_pct": 45.0,
+      "gini_universities": 0.376,
+      "international_works_pct": 54.5,
+      "isolates_pct": 27.8,
+      "lcc_after_brokers_pct": 83.2,
+      "lcc_share_pct": 56.1,
+      "life_science_pct": 28.9,
+      "members": 180,
+      "modularity": 0.858,
+      "same_university_exp_pct": 4.4,
+      "same_university_obs_pct": 27.2,
+      "universities": 79
+    },
+    "baseline": {
+      "big_three_share_pct": 59.4,
+      "broker_betweenness_share_pct": 35.8,
+      "clustering": 0.288,
+      "components": 67,
+      "computational_pct": 43.4,
+      "gini_universities": 0.403,
+      "international_works_pct": 53.6,
+      "isolates_pct": 21.9,
+      "lcc_after_brokers_pct": 74.9,
+      "lcc_share_pct": 65.2,
+      "life_science_pct": 33.6,
+      "members": 256,
+      "modularity": 0.874,
+      "same_university_exp_pct": 3.5,
+      "same_university_obs_pct": 27.3,
+      "universities": 97
+    },
+    "identity_overlap_50pct": {
+      "big_three_share_pct": 59.2,
+      "broker_betweenness_share_pct": 30.9,
+      "clustering": 0.252,
+      "components": 47,
+      "computational_pct": 46.2,
+      "gini_universities": 0.369,
+      "international_works_pct": 56.0,
+      "isolates_pct": 23.1,
+      "lcc_after_brokers_pct": 78.3,
+      "lcc_share_pct": 68.0,
+      "life_science_pct": 32.0,
+      "members": 169,
+      "modularity": 0.842,
+      "same_university_exp_pct": 3.9,
+      "same_university_obs_pct": 23.8,
+      "universities": 70
+    },
+    "lead_author": {
+      "big_three_share_pct": 59.1,
+      "broker_betweenness_share_pct": 38.9,
+      "clustering": 0.265,
+      "components": 54,
+      "computational_pct": 46.1,
+      "gini_universities": 0.377,
+      "international_works_pct": 53.6,
+      "isolates_pct": 22.3,
+      "lcc_after_brokers_pct": 68.6,
+      "lcc_share_pct": 62.7,
+      "life_science_pct": 32.1,
+      "members": 193,
+      "modularity": 0.865,
+      "same_university_exp_pct": 4.2,
+      "same_university_obs_pct": 23.9,
+      "universities": 84
+    },
+    "min_score_250": {
+      "big_three_share_pct": 63.2,
+      "broker_betweenness_share_pct": 31.8,
+      "clustering": 0.272,
+      "components": 42,
+      "computational_pct": 44.8,
+      "gini_universities": 0.38,
+      "international_works_pct": 54.1,
+      "isolates_pct": 19.5,
+      "lcc_after_brokers_pct": 82.2,
+      "lcc_share_pct": 67.8,
+      "life_science_pct": 31.6,
+      "members": 174,
+      "modularity": 0.861,
+      "same_university_exp_pct": 4.4,
+      "same_university_obs_pct": 26.1,
+      "universities": 71
+    },
+    "min_score_300": {
+      "big_three_share_pct": 64.7,
+      "broker_betweenness_share_pct": 28.7,
+      "clustering": 0.289,
+      "components": 31,
+      "computational_pct": 43.3,
+      "gini_universities": 0.374,
+      "international_works_pct": 54.8,
+      "isolates_pct": 16.7,
+      "lcc_after_brokers_pct": 78.0,
+      "lcc_share_pct": 72.7,
+      "life_science_pct": 32.0,
+      "members": 150,
+      "modularity": 0.861,
+      "same_university_exp_pct": 4.2,
+      "same_university_obs_pct": 23.1,
+      "universities": 67
+    },
+    "min_score_400": {
+      "big_three_share_pct": 65.4,
+      "broker_betweenness_share_pct": 29.7,
+      "clustering": 0.328,
+      "components": 18,
+      "computational_pct": 43.3,
+      "gini_universities": 0.387,
+      "international_works_pct": 56.7,
+      "isolates_pct": 10.6,
+      "lcc_after_brokers_pct": 76.9,
+      "lcc_share_pct": 75.0,
+      "life_science_pct": 30.8,
+      "members": 104,
+      "modularity": 0.85,
+      "same_university_exp_pct": 5.2,
+      "same_university_obs_pct": 26.6,
+      "universities": 50
+    },
+    "ratio_10pct_all": {
+      "big_three_share_pct": 62.2,
+      "broker_betweenness_share_pct": 29.6,
+      "clustering": 0.291,
+      "components": 37,
+      "computational_pct": 40.9,
+      "gini_universities": 0.375,
+      "international_works_pct": 55.2,
+      "isolates_pct": 24.4,
+      "lcc_after_brokers_pct": 68.3,
+      "lcc_share_pct": 64.6,
+      "life_science_pct": 28.3,
+      "members": 127,
+      "modularity": 0.799,
+      "same_university_exp_pct": 5.6,
+      "same_university_obs_pct": 29.1,
+      "universities": 58
+    }
+  },
+  "temporal": {
+    "attachment": [
+      {
+        "entrant_ties_to_incumbents": 11,
+        "from": "2001-2005",
+        "incumbents": 94,
+        "mean_incumbent_degree_percentile": 0.728,
+        "spearman_degree_vs_new_ties": 0.128,
+        "to": "2006-2010"
+      },
+      {
+        "entrant_ties_to_incumbents": 21,
+        "from": "2006-2010",
+        "incumbents": 160,
+        "mean_incumbent_degree_percentile": 0.687,
+        "spearman_degree_vs_new_ties": 0.15,
+        "to": "2011-2015"
+      },
+      {
+        "entrant_ties_to_incumbents": 22,
+        "from": "2011-2015",
+        "incumbents": 220,
+        "mean_incumbent_degree_percentile": 0.53,
+        "spearman_degree_vs_new_ties": 0.067,
+        "to": "2016-2020"
+      },
+      {
+        "entrant_ties_to_incumbents": 4,
+        "from": "2016-2020",
+        "incumbents": 250,
+        "mean_incumbent_degree_percentile": 0.59,
+        "spearman_degree_vs_new_ties": 0.243,
+        "to": "2021-2025"
+      }
+    ],
+    "windows": [
+      {
+        "active_members": 89,
+        "clustering": 0.045,
+        "cumulative_lcc_share_pct": 4.3,
+        "cumulative_members": 94,
+        "density": 0.0031,
+        "entrants": 50,
+        "entrants_new_university_pct": 32.0,
+        "lcc_share_pct": 4.5,
+        "mean_degree": 0.27,
+        "ties": 12,
+        "window": "2001-2005"
+      },
+      {
+        "active_members": 156,
+        "clustering": 0.024,
+        "cumulative_lcc_share_pct": 11.9,
+        "cumulative_members": 160,
+        "density": 0.0024,
+        "entrants": 66,
+        "entrants_new_university_pct": 37.9,
+        "lcc_share_pct": 9.6,
+        "mean_degree": 0.37,
+        "ties": 29,
+        "window": "2006-2010"
+      },
+      {
+        "active_members": 216,
+        "clustering": 0.111,
+        "cumulative_lcc_share_pct": 19.5,
+        "cumulative_members": 220,
+        "density": 0.0037,
+        "entrants": 60,
+        "entrants_new_university_pct": 43.3,
+        "lcc_share_pct": 10.6,
+        "mean_degree": 0.81,
+        "ties": 87,
+        "window": "2011-2015"
+      },
+      {
+        "active_members": 246,
+        "clustering": 0.193,
+        "cumulative_lcc_share_pct": 50.8,
+        "cumulative_members": 250,
+        "density": 0.0055,
+        "entrants": 30,
+        "entrants_new_university_pct": 56.7,
+        "lcc_share_pct": 15.4,
+        "mean_degree": 1.35,
+        "ties": 166,
+        "window": "2016-2020"
+      },
+      {
+        "active_members": 253,
+        "clustering": 0.216,
+        "cumulative_lcc_share_pct": 64.7,
+        "cumulative_members": 255,
+        "density": 0.0078,
+        "entrants": 5,
+        "entrants_new_university_pct": 20.0,
+        "lcc_share_pct": 46.2,
+        "mean_degree": 1.97,
+        "ties": 249,
+        "window": "2021-2025"
+      }
+    ]
+  },
+  "tools": {
+    "by_type": {
+      "Database": 17,
+      "Dataset / benchmark": 2,
+      "Method / model": 85,
+      "Software / pipeline": 29,
+      "Web server / service": 20
+    },
+    "candidates": 227,
+    "curated": 181,
+    "tools_and_databases": 153
+  },
+  "topics": {
+    "areas": 21,
+    "coauthor_area_overlap": {
+      "edges": 352,
+      "mean_jaccard": 0.275,
+      "null_mean": 0.126,
+      "p_value": 0.001
+    },
+    "core_fields": {
+      "fields": [
+        "Biochemistry, Genetics and Molecular Biology",
+        "Computer Science"
+      ],
+      "share_pct": 68.3,
+      "topics": 95,
+      "works": 741
+    },
+    "distinct_subfields": 83,
+    "distinct_topics": 223,
+    "emerging_last5_share_pct": {
+      "COVID-19": 5.3,
+      "Deep learning": 8.0,
+      "Protein structure prediction": 0.4,
+      "Single-cell": 4.2,
+      "Structural biology": 11.3
+    },
+    "labelled_members": 256,
+    "rca_community_vs_turkiye": {
+      "bottom": [
+        [
+          "Epigenetics and DNA Methylation",
+          7,
+          0.75
+        ],
+        [
+          "Genomics and Rare Diseases",
+          9,
+          0.64
+        ],
+        [
+          "Gut microbiota and health",
+          7,
+          0.48
+        ],
+        [
+          "Privacy-Preserving Technologies in Data",
+          5,
+          0.46
+        ],
+        [
+          "Breast Cancer Treatment Studies",
+          6,
+          0.19
+        ]
+      ],
+      "stable_topics": 27,
+      "top": [
+        [
+          "Bioinformatics and Genomic Networks",
+          131,
+          15.66
+        ],
+        [
+          "Single-cell and spatial transcriptomics",
+          10,
+          9.71
+        ],
+        [
+          "Machine Learning in Bioinformatics",
+          31,
+          8.21
+        ],
+        [
+          "Genomics and Phylogenetic Studies",
+          66,
+          7.91
+        ],
+        [
+          "Gene Regulatory Network Analysis",
+          32,
+          7.65
+        ]
+      ],
+      "topics_compared": 95
+    },
+    "rca_community_vs_world": {
+      "bottom": [
+        [
+          "Privacy-Preserving Technologies in Data",
+          5,
+          0.56
+        ],
+        [
+          "DNA Repair Mechanisms",
+          5,
+          0.51
+        ],
+        [
+          "Gut microbiota and health",
+          7,
+          0.45
+        ],
+        [
+          "Breast Cancer Treatment Studies",
+          6,
+          0.34
+        ],
+        [
+          "Genomics and Chromatin Dynamics",
+          14,
+          0.17
+        ]
+      ],
+      "stable_topics": 27,
+      "top": [
+        [
+          "Bioinformatics and Genomic Networks",
+          131,
+          23.22
+        ],
+        [
+          "Machine Learning in Bioinformatics",
+          31,
+          13.96
+        ],
+        [
+          "Gene expression and cancer classification",
+          36,
+          7.07
+        ],
+        [
+          "Gene Regulatory Network Analysis",
+          32,
+          6.3
+        ],
+        [
+          "Fractal and DNA sequence analysis",
+          5,
+          5.92
+        ]
+      ],
+      "topics_compared": 95
+    },
+    "top_areas": {
+      "Cancer genomics / bioinformatics": 47,
+      "Multi-omics integration": 73,
+      "Pharmacogenomics & Drug discovery": 64,
+      "Structural bioinformatics": 64,
+      "Systems biology & Network biology": 71
+    },
+    "works_with_topic": 1085
+  },
+  "training": {
+    "genealogy": {
+      "evidence": {
+        "title": 118,
+        "university+year": 7
+      },
+      "families": 75,
+      "largest_family": 14,
+      "links": 125,
+      "links_within_catalogue": 47,
+      "max_generations": 3,
+      "members_with_advisor_in_records": 52
+    },
+    "phd_abroad": 88,
+    "phd_abroad_countries": {
+      "AZ": 1,
+      "CA": 2,
+      "CH": 2,
+      "DE": 11,
+      "ES": 1,
+      "GB": 12,
+      "GR": 1,
+      "IE": 2,
+      "IR": 2,
+      "IT": 1,
+      "NL": 3,
+      "NZ": 1,
+      "SE": 1,
+      "US": 48
+    },
+    "phd_abroad_us_share_pct": 54.5,
+    "phd_domestic_universities": 51,
+    "returnee_models": {
+      "degree": {
+        "ci": [
+          -1.1644,
+          0.58
+        ],
+        "coef": -0.2922,
+        "n": 251,
+        "p": 0.5114
+      },
+      "international_share": {
+        "ci": [
+          0.1489,
+          0.3719
+        ],
+        "coef": 0.2604,
+        "n": 230,
+        "p": 0.0
+      },
+      "log_mean_fwci": {
+        "ci": [
+          -0.0656,
+          0.2393
+        ],
+        "coef": 0.0868,
+        "n": 234,
+        "p": 0.2642
+      }
+    },
+    "unmapped_foreign_phd": 0
+  },
+  "universities": {
+    "between_tie_same_city_pct": 28.3,
+    "gravity": {
+      "linked_pairs": 179,
+      "logit_converged": true,
+      "logit_pseudo_r2": 0.196,
+      "pairs": 4656,
+      "ppml_converged": true
+    },
+    "gravity_ratios": {
+      "logit:both_foundation": [
+        1.9142,
+        1.0516,
+        3.4845,
+        0.0336
+      ],
+      "logit:const": [
+        0.0036,
+        0.0007,
+        0.0173,
+        0.0
+      ],
+      "logit:log_distance": [
+        0.9283,
+        0.7357,
+        1.1714,
+        0.5309
+      ],
+      "logit:log_mass": [
+        3.4023,
+        2.8411,
+        4.0744,
+        0.0
+      ],
+      "logit:mixed_type": [
+        1.1815,
+        0.8156,
+        1.7116,
+        0.3778
+      ],
+      "logit:same_city": [
+        2.1635,
+        0.5447,
+        8.5927,
+        0.2728
+      ],
+      "logit:same_region_other_city": [
+        2.8349,
+        1.2841,
+        6.2586,
+        0.0099
+      ],
+      "ppml:both_foundation": [
+        2.4613,
+        0.7032,
+        8.6149,
+        0.1588
+      ],
+      "ppml:const": [
+        0.0346,
+        0.0022,
+        0.5357,
+        0.0161
+      ],
+      "ppml:log_distance": [
+        0.9274,
+        0.5904,
+        1.4567,
+        0.7434
+      ],
+      "ppml:log_mass": [
+        3.1157,
+        2.4829,
+        3.9098,
+        0.0
+      ],
+      "ppml:mixed_type": [
+        1.1625,
+        0.6705,
+        2.0155,
+        0.5918
+      ],
+      "ppml:same_city": [
+        1.1264,
+        0.07,
+        18.1331,
+        0.9331
+      ],
+      "ppml:same_region_other_city": [
+        2.1898,
+        0.8624,
+        5.56,
+        0.0992
+      ]
+    },
+    "institution_map": {
+      "backbone_edges": 40,
+      "edges": 1279,
+      "institutions": 150
+    },
+    "located": {
+      "city_centroid": 8,
+      "institution": 89
+    },
+    "universities_with_external_ties": 81,
+    "university_backbone_edges": 39,
+    "university_pairs_linked": 179,
+    "within_university_tie_share_pct": 35.8
+  }
+}

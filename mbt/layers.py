@@ -15,14 +15,14 @@ import itertools
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import networkx as nx
 import numpy as np
 import pandas as pd
 
 from . import network
-from .dataset import Data, bio_works
+from .dataset import MIN_YEAR, Data, bio_works, plausible_year
 from .institutions import fold
 from .openalex import work_key
 
@@ -76,8 +76,10 @@ def funder_members(data: Data) -> Counter:
     return out
 
 
-def topic_vectors(data: Data, shared: Set[str] = frozenset()) -> Tuple[List[str], np.ndarray]:
-    """TF-IDF topic vectors per member; works whose key is in ``shared`` are left out."""
+def topic_vectors(data: Data, shared: Set[str] = frozenset(),
+                  max_year: Optional[int] = None) -> Tuple[List[str], np.ndarray]:
+    """TF-IDF topic vectors per member; works whose key is in ``shared`` are left out, and with
+    ``max_year`` also works published later or without a plausible year."""
     oa = data.oa_works()
     docs = {}
     for rec in data.catalogue:
@@ -85,6 +87,10 @@ def topic_vectors(data: Data, shared: Set[str] = frozenset()) -> Tuple[List[str]
         for work, _ in bio_works(rec, data.flags[rec["yok_id"]]):
             if network.local_work_key(work, data.ref_year) in shared:
                 continue
+            if max_year is not None:
+                year = plausible_year(work.get("year"), data.ref_year)
+                if not year or year > max_year:
+                    continue
             w = oa.get(work_key((work.get("ids") or {}).get("openalex")))
             t = (((w or {}).get("primary_topic") or {}).get("id") or "")
             if t:
@@ -112,6 +118,58 @@ def auc(pos: np.ndarray, neg: np.ndarray) -> float:
     if len(pos) == 0 or len(neg) == 0:
         return float("nan")
     return float(mannwhitneyu(pos, neg).statistic / (len(pos) * len(neg)))
+
+
+LIFT_CUTOFF = 2020
+LIFT_TOPS = (0.01, 0.05, 0.10)
+
+
+def temporal_lift(data: Data, works: Dict[str, Dict[str, Any]], cutoff: int = LIFT_CUTOFF,
+                  tops: Tuple[float, ...] = LIFT_TOPS) -> Dict[str, Any]:
+    """Editor's comment 6: does past topic similarity point to later co-authorship?
+
+    Topic vectors are built only from bioinformatics works published up to ``cutoff`` (works shared
+    with another member up to then are left out, as in the main AUC). Among member pairs with no
+    co-authored work up to ``cutoff``, the most similar ``tops`` shares are compared with the base rate
+    of pairs that co-author at least one work after ``cutoff`` (lift = rate / base rate, one-sided
+    binomial test). Members with no dated bioinformatics work up to ``cutoff`` have no vector and are
+    not in any pair. Counts only; pair lists are not written.
+    """
+    from scipy.stats import binomtest
+
+    before = network.build_graph(data, works, "core", years=(MIN_YEAR, cutoff))
+    after = network.build_graph(data, works, "core", years=(cutoff + 1, data.ref_year))
+    shared = {k for k, e in works.items() if len(e["members"]) >= 2 and e["year"] and e["year"] <= cutoff}
+    ids, vec = topic_vectors(data, shared, max_year=cutoff)
+    out: Dict[str, Any] = {"cutoff": cutoff, "test_years": [cutoff + 1, data.ref_year],
+                           "members_with_topics": len(ids)}
+    if len(ids) < 3:
+        return out
+    sim = vec @ vec.T
+    rows_i, cols_j = np.triu_indices(len(ids), 1)
+    s = sim[rows_i, cols_j]
+    linked = np.array([before.has_edge(ids[i], ids[j]) for i, j in zip(rows_i, cols_j)], dtype=bool)
+    new = np.array([after.has_edge(ids[i], ids[j]) for i, j in zip(rows_i, cols_j)], dtype=bool)
+    s, new = s[~linked], new[~linked]
+    base = float(new.mean()) if len(new) else 0.0
+    order = np.argsort(-s, kind="stable")
+    rows = []
+    for q in tops:
+        k = max(1, int(round(q * len(s))))
+        hits = int(new[order[:k]].sum())
+        rate = hits / k
+        rows.append({"top_pct": round(100 * q, 1), "pairs": k, "new_coauthor_pairs": hits,
+                     "rate_pct": round(100 * rate, 2),
+                     "lift": round(rate / base, 2) if base else None,
+                     "binomial_p": round(float(binomtest(hits, k, base, alternative="greater").pvalue), 6)
+                     if 0 < base < 1 else None})
+    out.update({"unconnected_pairs": int(len(s)), "pairs_coauthoring_after": int(new.sum()),
+                "base_rate_pct": round(100 * base, 2),
+                "zero_similarity_pct": round(100 * float((s == 0).mean()), 1),
+                "new_pairs_with_zero_similarity": int((s[new] == 0).sum()),
+                "auc_unconnected_pairs": round(auc(s[new], s[~new]), 3) if new.any() and (~new).any() else None,
+                "tops": rows})
+    return out
 
 
 def run(data: Data, out: Path) -> Dict[str, Any]:
@@ -165,5 +223,8 @@ def run(data: Data, out: Path) -> Dict[str, Any]:
         }
         pd.DataFrame({"similarity": np.round(s, 4), "coauthors": linked.astype(int)}).describe().to_csv(
             out / "similarity_summary.csv")
+    summary["temporal_lift"] = lift = temporal_lift(data, works)
+    if lift.get("tops"):
+        pd.DataFrame(lift["tops"]).to_csv(out / "temporal_lift.csv", index=False)
     (out / "layers.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     return summary

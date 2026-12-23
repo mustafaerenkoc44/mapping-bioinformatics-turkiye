@@ -19,11 +19,19 @@ def test_entries_split_by_braces():
     assert "{Data Intell}" in journal_bibs.styled(out["a"], "a")
 
 
+def _entries(text):
+    head, *rest = ("\n" + text).split("\n@")
+    return head.strip(), sorted(e.strip() for e in rest)
+
+
 @needs_papers
 def test_generated_reference_files_are_current():
     source = journal_bibs.entries(journal_bibs.SOURCE.read_text(encoding="utf-8"))
     for target in journal_bibs.TARGETS.values():
-        assert target["out"].read_text(encoding="utf-8") == journal_bibs.build(target, source)
+        # The entries must be the generator's; their order in the file may differ (the reference list follows the
+        # citations), so that moving a citation in the text does not require a new .bib on Overleaf (Step 184).
+        committed, built = target["out"].read_text(encoding="utf-8"), journal_bibs.build(target, source)
+        assert _entries(committed) == _entries(built)
 
 
 @needs_papers

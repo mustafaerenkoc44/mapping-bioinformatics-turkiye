@@ -21,7 +21,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, Iterable, List, Optional, Set
 
 import networkx as nx
 import numpy as np
@@ -33,6 +33,10 @@ from .institutions import fold
 from .openalex import work_key
 
 SEED = 20261101
+# Table S2 (face validity of the sub-field labels): a topic needs at least this many works of the label's
+# members (BIB revision: 3 -> 5; an annotator noted unrelated topic matches, and some rows rested on three
+# works).
+LIFT_MIN_WORKS = 5
 # OpenAlex fields (id -> name) whose topics count as core bioinformatics topics for the RCA.
 CORE_FIELDS = {"13": "Biochemistry, Genetics and Molecular Biology", "17": "Computer Science"}
 EMERGING = {
@@ -138,6 +142,32 @@ def culture_area_profiles(people: pd.DataFrame, labelled: Dict[str, Set[str]], a
     return table.rename_axis("area")
 
 
+def area_topic_lift(member_works: Dict[str, Dict[str, str]], labelled: Dict[str, set], areas: Any,
+                    min_works: int = LIFT_MIN_WORKS, top: int = 5) -> List[Dict[str, Any]]:
+    """Table S2: per sub-field label, the OpenAlex primary topics most over-represented among its members'
+    bioinformatics works (lift = the topic's share of these works / its share of all members' works), at most
+    ``top`` topics with at least ``min_works`` works each and a lift above 1. ``member_works``: member ->
+    {work id: primary topic}. Step 170: each work counts once, however many of the members wrote it (a work of five
+    members counted five times), and a topic with lift 1 or below is not over-represented, so it is not listed."""
+    def topic_counts(members: Iterable[str]) -> Counter:
+        works: Dict[str, str] = {}
+        for yid in members:
+            works.update(member_works.get(yid, {}))
+        return Counter(works.values())
+
+    overall = topic_counts(member_works)
+    total = sum(overall.values())
+    rows = []
+    for area in areas:
+        in_area = topic_counts(yid for yid, v in labelled.items() if area in v)
+        n_in = sum(in_area.values())
+        scored = [(t, n, (n / n_in) / (overall[t] / total)) for t, n in in_area.items() if n >= min_works and n_in]
+        scored = [s for s in scored if s[2] > 1]
+        for t, n, lift in sorted(scored, key=lambda x: -x[2])[:top]:
+            rows.append({"area": area, "openalex_topic": t, "works": n, "lift": round(lift, 2)})
+    return rows
+
+
 def run(data: Data, out: Path) -> Dict[str, Any]:
     out.mkdir(parents=True, exist_ok=True)
     people = data.people().set_index("yok_id")
@@ -210,26 +240,14 @@ def run(data: Data, out: Path) -> Dict[str, Any]:
                                   "top": stable.head(5)[["name", "works", "rca"]].values.tolist(),
                                   "bottom": stable.tail(5)[["name", "works", "rca"]].values.tolist()}
 
-    lift_rows = []
-    member_topics = defaultdict(Counter)
+    member_works: Dict[str, Dict[str, str]] = defaultdict(dict)
     for rec in data.catalogue:
         for work, _ in bio_works(rec, data.flags[rec["yok_id"]]):
-            w = works.get(work_key((work.get("ids") or {}).get("openalex")))
+            wid = work_key((work.get("ids") or {}).get("openalex"))
+            w = works.get(wid)
             if w and topic_key(w.get("primary_topic")):
-                member_topics[rec["yok_id"]][names.get(topic_key(w["primary_topic"]))] += 1
-    overall = Counter()
-    for c in member_topics.values():
-        overall.update(c)
-    total = sum(overall.values())
-    for area in per_area:
-        in_area = Counter()
-        for yid, v in labelled.items():
-            if area in v:
-                in_area.update(member_topics.get(yid, {}))
-        n_in = sum(in_area.values())
-        scored = [(t, n, (n / n_in) / (overall[t] / total)) for t, n in in_area.items() if n >= 3 and n_in]
-        for t, n, lift in sorted(scored, key=lambda x: -x[2])[:5]:
-            lift_rows.append({"area": area, "openalex_topic": t, "works": n, "lift": round(lift, 2)})
+                member_works[rec["yok_id"]][wid] = names.get(topic_key(w["primary_topic"]))
+    lift_rows = area_topic_lift(member_works, labelled, per_area)
     pd.DataFrame(lift_rows).to_csv(out / "area_topic_lift.csv", index=False)
 
     em = emerging(data, works)

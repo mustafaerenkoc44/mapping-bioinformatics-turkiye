@@ -46,7 +46,8 @@ def test_runs_on_synthetic(synthetic, tmp_path):
 def test_all_modules_are_registered():
     from mbt import run
     assert list(run.MODULES) == ["census", "network", "universities", "training", "topics", "layers",
-                                 "international", "temporal", "impact", "linkpred", "sensitivity", "gender", "tools", "identity"]
+                                 "international", "temporal", "impact", "linkpred", "sensitivity", "robustness", "multiplex", "oa_areas", "gender", "tools",
+                                 "identity"]
 
 
 def test_outside_coauthor_balance(synthetic, tmp_path):

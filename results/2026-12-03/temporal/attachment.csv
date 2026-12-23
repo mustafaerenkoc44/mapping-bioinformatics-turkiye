@@ -1,0 +1,5 @@
+from,to,incumbents,spearman_degree_vs_new_ties,entrant_ties_to_incumbents,mean_incumbent_degree_percentile
+2001-2005,2006-2010,94,0.128,11,0.728
+2006-2010,2011-2015,160,0.15,21,0.687
+2011-2015,2016-2020,220,0.067,22,0.53
+2016-2020,2021-2025,250,0.243,4,0.59

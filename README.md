@@ -65,8 +65,11 @@ python -m venv .venv
 
 - The snapshot contains personal data from public profiles (names, YÖK identifiers). It
   stays on the analysis server under `data/` and is never committed.
-- Released data are aggregates and a de-identified co-authorship edge list: version 1.0 is
-  archived on Zenodo, https://doi.org/10.5281/zenodo.24208634 (data CC BY 4.0, code MIT).
+- Released data are aggregates and a de-identified co-publication edge list: version 1.0
+  (snapshot 2026-11-01; the Database paper) https://doi.org/10.5281/zenodo.24208634 and
+  version 1.1 (snapshot 2026-12-03; the revised BIB paper)
+  https://doi.org/10.5281/zenodo.24784232; all versions:
+  https://doi.org/10.5281/zenodo.24208633 (data CC BY 4.0, code MIT).
   Pseudonymous identifiers use a secret salt, so they cannot be mapped back to YÖK ids.
 - The papers report results in aggregate and do not rank or name individuals.
   Processing follows KVKK (Turkish data-protection law).
@@ -81,7 +84,7 @@ python -m venv .venv
 | `paper-database/` | Resource paper (LaTeX) |
 | `results/<label>/` | Aggregate results and figures of one snapshot |
 | `tools/` | Reference styling, the OUP class, university table |
-| `release/<label>/` | De-identified co-authorship network (CC BY 4.0) |
+| `release/<label>/` | De-identified co-publication network (CC BY 4.0) |
 
 ## License
 

@@ -1,0 +1,51 @@
+{
+  "works": 1087,
+  "works_with_countries": 1020,
+  "international_pct": 53.6,
+  "international_pct_last5": 41.6,
+  "partner_countries": 65,
+  "top_partners": {
+    "US": 293,
+    "CA": 96,
+    "GB": 85,
+    "DE": 72,
+    "FR": 41,
+    "IL": 39,
+    "IT": 38,
+    "CH": 36
+  },
+  "open_access_pct": 69.2,
+  "impact": {
+    "international_works": 541,
+    "domestic_works": 468,
+    "median_fwci_international": 1.464,
+    "median_fwci_domestic": 0.593,
+    "mean_log1p_fwci_international": 1.001,
+    "mean_log1p_fwci_domestic": 0.615,
+    "mannwhitney_p": 0.0,
+    "top10_share_international_pct": 32.53,
+    "top10_share_domestic_pct": 11.75
+  },
+  "members_foreign_share_of_outside_coauthors_median": 0.303,
+  "members_mostly_foreign_outside_pct": 28.2,
+  "within_member": {
+    "min_works_each": 2,
+    "members": 45,
+    "members_with_any_both": 101,
+    "works": 712,
+    "median_diff_log1p_fwci": 0.366,
+    "mean_diff_log1p_fwci": 0.399,
+    "members_international_higher_pct": 80.0,
+    "wilcoxon_p": 2e-06,
+    "fixed_effects_diff_log1p_fwci": 0.327,
+    "fixed_effects_ci95": [
+      0.218,
+      0.439
+    ],
+    "bootstrap": 2000,
+    "top10_share_pct_within": {
+      "international": 36.2,
+      "domestic": 14.2
+    }
+  }
+}

@@ -1,0 +1,96 @@
+topic,name,works,share_pct,baseline_share_pct,rca,stable
+T10887,Bioinformatics and Genomic Networks,131,17.68,1.129,15.66,True
+T11289,Single-cell and spatial transcriptomics,10,1.35,0.139,9.71,True
+T12610,RNA regulation and disease,2,0.27,0.03,9.0,False
+T12254,Machine Learning in Bioinformatics,31,4.18,0.51,8.21,True
+T10015,Genomics and Phylogenetic Studies,66,8.91,1.126,7.91,True
+T10621,Gene Regulatory Network Analysis,32,4.32,0.564,7.65,True
+T10521,RNA and protein synthesis mechanisms,16,2.16,0.284,7.62,True
+T10044,Protein Structure and Dynamics,98,13.23,2.034,6.5,True
+T10222,Genomics and Chromatin Dynamics,14,1.89,0.327,5.78,True
+T10885,Gene expression and cancer classification,36,4.86,0.861,5.64,True
+T12576,vaccines and immunoinformatics approaches,9,1.21,0.243,5.01,True
+T10932,Microbial Metabolic Engineering and Bioproduction,29,3.91,0.891,4.39,True
+T11765,Circular RNAs in diseases,4,0.54,0.134,4.04,False
+T13937,"Genetics, Bioinformatics, and Biomedical Research",3,0.4,0.104,3.91,False
+T11882,Plant biochemistry and biosynthesis,4,0.54,0.15,3.6,False
+T10604,RNA Research and Splicing,7,0.94,0.278,3.4,True
+T11482,RNA modifications and cancer,3,0.4,0.136,2.97,False
+T12946,Fractal and DNA sequence analysis,5,0.67,0.229,2.95,True
+T11287,Cancer Genomics and Diagnostics,12,1.62,0.551,2.94,True
+T10836,Metabolomics and Mass Spectrometry Studies,9,1.21,0.417,2.91,True
+T11273,Advanced Graph Neural Networks,3,0.4,0.254,1.6,False
+T10261,Genetic Associations and Epidemiology,14,1.89,1.178,1.6,True
+T10515,Cancer-related molecular mechanisms research,7,0.94,0.657,1.44,True
+T10062,MicroRNA in disease regulation,25,3.37,2.366,1.43,True
+T11213,Genomic variations and chromosomal abnormalities,14,1.89,1.428,1.32,True
+T10123,DNA Repair Mechanisms,5,0.67,0.54,1.25,True
+T10432,DNA and Nucleic Acid Chemistry,3,0.4,0.33,1.23,False
+T11841,Nuclear Structure and Function,1,0.13,0.12,1.13,False
+T11178,Receptor Mechanisms and Signaling,4,0.54,0.545,0.99,False
+T11308,Sphingolipid Metabolism and Signaling,2,0.27,0.273,0.99,False
+T10434,Chromosomal and Genetic Variations,12,1.62,1.807,0.9,True
+T10602,Glycosylation and Glycoproteins Research,4,0.54,0.616,0.88,False
+T11844,Lipid metabolism and biosynthesis,1,0.13,0.155,0.87,False
+T12910,Eicosanoids and Hypertension Pharmacology,1,0.13,0.164,0.83,False
+T10493,Ion channel regulation and function,4,0.54,0.657,0.82,False
+T10120,Bacterial Genetics and Biotechnology,3,0.4,0.507,0.8,False
+T10497,Fungal and yeast genetics research,5,0.67,0.842,0.8,True
+T11297,Ferroptosis and cancer prognosis,1,0.13,0.172,0.79,False
+T10269,Epigenetics and DNA Methylation,7,0.94,1.257,0.75,True
+T13702,Machine Learning in Healthcare,1,0.13,0.183,0.74,False
+T11162,Enzyme Structure and Function,1,0.13,0.202,0.67,False
+T10952,PI3K/AKT/mTOR signaling in cancer,2,0.27,0.417,0.65,False
+T11642,Genomics and Rare Diseases,9,1.21,1.9,0.64,True
+T11077,Genetic and Clinical Aspects of Sex Determination and Chromosomal Abnormalities,3,0.4,0.638,0.63,False
+T11041,Ubiquitin and proteasome pathways,1,0.13,0.215,0.63,False
+T10751,Forensic and Genetic Research,4,0.54,0.886,0.61,False
+T10268,Developmental Biology and Gene Regulation,1,0.13,0.245,0.55,False
+T11845,Cancer therapeutics and mechanisms,1,0.13,0.254,0.53,False
+T10303,Photosynthetic Processes and Mechanisms,1,0.13,0.256,0.53,False
+T10676,"Genetics, Aging, and Longevity in Model Organisms",2,0.27,0.51,0.53,False
+T12859,Cell Image Analysis Techniques,2,0.27,0.518,0.52,False
+T10631,"Cancer, Hypoxia, and Metabolism",2,0.27,0.553,0.49,False
+T10066,Gut microbiota and health,7,0.94,1.955,0.48,True
+T10764,Privacy-Preserving Technologies in Data,5,0.67,1.461,0.46,True
+T11131,Proteoglycans and glycosaminoglycans research,1,0.13,0.294,0.46,False
+T11335,Prion Diseases and Protein Misfolding,1,0.13,0.303,0.45,False
+T11412,Genetic and Kidney Cyst Diseases,4,0.54,1.238,0.44,False
+T11171,Diabetes and associated disorders,2,0.27,0.643,0.42,False
+T10613,Virus-based gene therapy research,1,0.13,0.341,0.4,False
+T12205,Time Series Analysis and Forecasting,1,0.13,0.379,0.36,False
+T10492,Microtubule and mitosis dynamics,1,0.13,0.406,0.33,False
+T10799,Data Visualization and Analytics,1,0.13,0.444,0.3,False
+T13083,Advanced Text Analysis Techniques,1,0.13,0.453,0.3,False
+T10407,Lipid Membrane Structure and Behavior,1,0.13,0.463,0.29,False
+T11650,Skin and Cellular Biology Research,1,0.13,0.461,0.29,False
+T10538,Data Mining Algorithms and Applications,2,0.27,1.025,0.26,False
+T10637,Advanced Clustering Algorithms Research,3,0.4,1.587,0.26,False
+T10878,CRISPR and Genetic Engineering,1,0.13,0.548,0.25,False
+T10773,Extracellular vesicles in disease,2,0.27,1.096,0.25,False
+T11884,Redox biology and oxidative stress,1,0.13,0.592,0.23,False
+T12026,Explainable Artificial Intelligence (XAI),1,0.13,0.622,0.22,False
+T10620,Protease and Inhibitor Mechanisms,1,0.13,0.613,0.22,False
+T11150,Endoplasmic Reticulum Stress and Disease,1,0.13,0.641,0.21,False
+T11550,Text and Document Classification Technologies,2,0.27,1.257,0.21,False
+T11772,Genetics and Neurodevelopmental Disorders,1,0.13,0.662,0.2,False
+T10183,Breast Cancer Treatment Studies,6,0.81,4.345,0.19,True
+T10769,BRCA gene mutations in cancer,1,0.13,0.758,0.18,False
+T11034,Digital Filter Design and Implementation,1,0.13,0.812,0.17,False
+T10215,Semantic Web and Ontologies,1,0.13,0.867,0.16,False
+T10317,Advanced Database Systems and Queries,1,0.13,0.875,0.15,False
+T12187,Glutathione Transferases and Polymorphisms,1,0.13,0.941,0.14,False
+T10543,Prostate Cancer Treatment and Research,2,0.27,2.053,0.13,False
+T10667,Emotion and Mood Recognition,2,0.27,2.14,0.13,False
+T12702,Brain Tumor Detection and Classification,1,0.13,1.159,0.12,False
+T11468,Genetic Mapping and Diversity in Plants and Animals,1,0.13,1.112,0.12,False
+T10594,Genetic and phenotypic traits in livestock,4,0.54,4.506,0.12,False
+T11310,Connective tissue disorders research,1,0.13,1.521,0.09,False
+T10824,Image Retrieval and Classification Techniques,1,0.13,1.527,0.09,False
+T10862,AI in cancer detection,2,0.27,2.952,0.09,False
+T10012,Genetic diversity and population structure,2,0.27,3.37,0.08,False
+T10052,Medical Image Segmentation Techniques,1,0.13,2.928,0.05,False
+T10270,Blockchain Technology Applications and Security,1,0.13,3.549,0.04,False
+T10404,Enzyme Catalysis and Immobilization,1,0.13,3.697,0.04,False
+T11078,Inflammasome and immune disorders,1,0.13,4.934,0.03,False
+T10100,Metaheuristic Optimization Algorithms Research,1,0.13,7.69,0.02,False

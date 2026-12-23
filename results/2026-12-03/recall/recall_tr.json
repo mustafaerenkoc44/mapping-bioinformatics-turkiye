@@ -1,0 +1,158 @@
+{
+  "core_venues": {
+    "scope": "tr",
+    "years": [
+      2016,
+      2025
+    ],
+    "min_works": 2,
+    "venues": 11,
+    "chunks_missing": 0,
+    "works": 252,
+    "works_with_tr_affiliation": 252,
+    "linked_academics_any_work": 129,
+    "ambiguous_author_ids": 0,
+    "unlinked_tr_authors_min_works": 48,
+    "unlinked_tr_authors_by_snapshot_openalex_id": {
+      "catalogue": 0,
+      "recorded_not_catalogue": 0,
+      "not_in_snapshot": 48
+    },
+    "all": {
+      "academics": 47,
+      "catalogue": 39,
+      "recorded_not_catalogue": 1,
+      "not_recorded": 7,
+      "recall_catalogue_pct": 83.0,
+      "recall_recorded_pct": 85.1
+    },
+    "strict_tr_affiliation": {
+      "academics": 47,
+      "catalogue": 39,
+      "recorded_not_catalogue": 1,
+      "not_recorded": 7,
+      "recall_catalogue_pct": 83.0,
+      "recall_recorded_pct": 85.1
+    },
+    "identity_links_vs_snapshot": {
+      "same_openalex_id": 40,
+      "other_openalex_id": 0,
+      "snapshot_without_openalex_id": 0
+    },
+    "not_recorded_by_main_field": {
+      "Mühendislik Temel Alanı": 5,
+      "Fen Bilimleri ve Matematik Temel Alanı": 2
+    },
+    "not_recorded_by_field": {
+      "Bilgisayar Bilimleri ve Mühendisliği": 4,
+      "Fizik": 1,
+      "Biyoloji": 1,
+      "Elektrik-Elektronik ve Haberleşme Mühendisliği": 1
+    },
+    "not_recorded_by_title": {
+      "PROFESOR": 3,
+      "DOCENT": 2,
+      "DOKTOR OGRETIM UYESI": 1,
+      "ARASTIRMA GOREVLISI": 1
+    },
+    "with_name_links": {
+      "name_lookup": {
+        "authors": 48,
+        "methods": {
+          "name_other_university": 8,
+          "name_and_university": 6,
+          "none": 34
+        }
+      },
+      "name_links": 6,
+      "unlinked_tr_authors_min_works": 42,
+      "all": {
+        "academics": 53,
+        "catalogue": 39,
+        "recorded_not_catalogue": 2,
+        "not_recorded": 12,
+        "recall_catalogue_pct": 73.6,
+        "recall_recorded_pct": 77.4
+      },
+      "strict_tr_affiliation": {
+        "academics": 53,
+        "catalogue": 39,
+        "recorded_not_catalogue": 2,
+        "not_recorded": 12,
+        "recall_catalogue_pct": 73.6,
+        "recall_recorded_pct": 77.4
+      },
+      "not_recorded_by_main_field": {
+        "Mühendislik Temel Alanı": 7,
+        "Fen Bilimleri ve Matematik Temel Alanı": 2,
+        "Sağlık Bilimleri Temel Alanı": 2,
+        "unknown": 1
+      },
+      "not_recorded_by_field": {
+        "Bilgisayar Bilimleri ve Mühendisliği": 5,
+        "Endüstri Mühendisliği": 1,
+        "Fizik": 1,
+        "Biyoloji": 1,
+        "unknown": 1,
+        "İç Hastalıkları": 1,
+        "Çocuk İmmünolojisi ve Allerji Hastalıkları (Çocuk Sağlığı ve Hastalıkları)": 1,
+        "Elektrik-Elektronik ve Haberleşme Mühendisliği": 1
+      },
+      "not_recorded_by_title": {
+        "PROFESOR": 7,
+        "ARASTIRMA GOREVLISI": 2,
+        "DOCENT": 2,
+        "DOKTOR OGRETIM UYESI": 1
+      }
+    }
+  },
+  "rsg": {
+    "people": 122,
+    "resolved_to_yok_academic": 117,
+    "methods": {
+      "name_and_university": 2,
+      "unique_name": 26,
+      "openalex_link": 89,
+      "none": 5
+    },
+    "not_a_yok_academic_or_unresolved": 5,
+    "academics": 117,
+    "catalogue": 61,
+    "recorded_not_catalogue": 13,
+    "not_recorded": 43,
+    "recall_catalogue_pct": 52.1,
+    "recall_recorded_pct": 63.2,
+    "not_recorded_by_main_field": {
+      "Fen Bilimleri ve Matematik Temel Alanı": 24,
+      "Mühendislik Temel Alanı": 9,
+      "Sağlık Bilimleri Temel Alanı": 6,
+      "unknown": 3,
+      "Ziraat, Orman ve Su Ürünleri Temel Alanı": 1
+    },
+    "not_recorded_by_field": {
+      "Moleküler Biyoloji ve Genetik": 12,
+      "Kimya": 6,
+      "Biyomühendislik": 5,
+      "Biyoloji": 4,
+      "unknown": 3,
+      "Tıbbi Genetik": 3,
+      "Bilgisayar Bilimleri ve Mühendisliği": 2,
+      "Sağlık Bilişimi": 2,
+      "İstatistik": 1,
+      "Biyomedikal Mühendisliği": 1,
+      "Endüstri Mühendisliği": 1,
+      "Tarımsal Biyoteknoloji": 1
+    },
+    "not_recorded_by_title": {
+      "DOKTOR OGRETIM UYESI": 20,
+      "PROFESOR": 17,
+      "DOCENT": 5,
+      "OGRETIM GOREVLISI": 1
+    }
+  },
+  "hocaportal": {
+    "academics_total": 209748,
+    "identity_links_total": 111043,
+    "exported_at": "2026-12-02T22:53:59+00:00"
+  }
+}

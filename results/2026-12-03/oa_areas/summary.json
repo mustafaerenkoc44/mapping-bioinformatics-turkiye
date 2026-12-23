@@ -1,0 +1,162 @@
+{
+  "members": 256,
+  "min_share": 0.2,
+  "max_labels": 3,
+  "min_works": 3,
+  "mapping": {
+    "labellers": [
+      "claude",
+      "codex",
+      "grok"
+    ],
+    "available": true,
+    "topics": 223,
+    "topics_with_area": 59,
+    "agreement": {
+      "claude~codex": {
+        "topics": 223,
+        "mean_jaccard": 0.683,
+        "identical_pct": 66.4
+      },
+      "claude~grok": {
+        "topics": 223,
+        "mean_jaccard": 0.633,
+        "identical_pct": 61.4
+      },
+      "codex~grok": {
+        "topics": 223,
+        "mean_jaccard": 0.911,
+        "identical_pct": 89.7
+      }
+    }
+  },
+  "mapped_vs_llm": {
+    "members_labelled_by_both": 115,
+    "mean_jaccard": 0.3,
+    "members_sharing_an_area_pct": 77.4,
+    "precision_vs_llm": 0.507,
+    "recall_vs_llm": 0.341,
+    "spearman_members_per_area": 0.519,
+    "spearman_culture_profiles": 0.48
+  },
+  "llm": {
+    "labelled_members": 256,
+    "labels_per_member": 2.22,
+    "members_per_label": {
+      "Multi-omics integration": 73,
+      "Systems biology & Network biology": 71,
+      "Pharmacogenomics & Drug discovery": 64,
+      "Structural bioinformatics": 64,
+      "Cancer genomics / bioinformatics": 47,
+      "Biological databases & Data standards": 37,
+      "Functional genomics": 31,
+      "Sequence analysis": 29,
+      "Precision / translational medicine": 25,
+      "Population genetics": 23,
+      "Comparative genomics": 23,
+      "Transcriptomics": 17,
+      "Proteomics": 10,
+      "Immunoinformatics": 9,
+      "Metagenomics & Microbiome analysis": 9,
+      "Bioimage informatics": 8,
+      "Single-cell genomics": 8,
+      "Metabolomics": 6,
+      "Genome assembly": 6,
+      "Epigenomics": 6,
+      "Phylogenetics": 2
+    },
+    "coauthor_overlap": {
+      "edges": 352,
+      "mean_jaccard": 0.275,
+      "null_mean": 0.126,
+      "p_value": 0.001
+    }
+  },
+  "native": {
+    "labelled_members": 130,
+    "labels_per_member": 1.85,
+    "members_per_label": {
+      "Molecular Biology": 105,
+      "Drug Discovery": 26,
+      "Cancer Research": 16,
+      "Genetics": 16,
+      "Plant Science": 9,
+      "Oncology": 6,
+      "Artificial Intelligence": 6,
+      "Immunology": 5,
+      "Radiology, Nuclear Medicine and Imaging": 3,
+      "Pediatrics, Perinatology and Child Health": 3,
+      "Health Informatics": 3,
+      "Infectious Diseases": 3,
+      "Hepatology": 2,
+      "Health, Toxicology and Mutagenesis": 2,
+      "Computer Vision and Pattern Recognition": 2,
+      "Health Information Management": 2,
+      "Statistical and Nonlinear Physics": 2,
+      "Biochemistry": 2,
+      "Hematology": 2,
+      "Microbiology": 1,
+      "Agronomy and Crop Science": 1,
+      "Genetics (clinical)": 1,
+      "Cardiology and Cardiovascular Medicine": 1,
+      "Physiology (medical)": 1,
+      "Endocrinology, Diabetes and Metabolism": 1,
+      "Reproductive Medicine": 1,
+      "Speech and Hearing": 1,
+      "Rheumatology": 1,
+      "Pharmacology (medical)": 1,
+      "Theoretical Computer Science": 1,
+      "Cellular and Molecular Neuroscience": 1,
+      "Biomaterials": 1,
+      "Biomedical Engineering": 1,
+      "Obstetrics and Gynecology": 1,
+      "Cell Biology": 1,
+      "Cognitive Neuroscience": 1,
+      "Organic Chemistry": 1,
+      "Periodontics": 1,
+      "Otorhinolaryngology": 1,
+      "Structural Biology": 1,
+      "Developmental Neuroscience": 1,
+      "Spectroscopy": 1,
+      "Food Science": 1,
+      "Clinical Psychology": 1
+    },
+    "coauthor_overlap": {
+      "edges": 174,
+      "mean_jaccard": 0.528,
+      "null_mean": 0.355,
+      "p_value": 0.001
+    }
+  },
+  "mapped": {
+    "labelled_members": 115,
+    "labels_per_member": 1.83,
+    "members_per_label": {
+      "Systems biology & Network biology": 35,
+      "Pharmacogenomics & Drug discovery": 26,
+      "Structural bioinformatics": 25,
+      "Functional genomics": 24,
+      "Transcriptomics": 22,
+      "Precision / translational medicine": 11,
+      "Sequence analysis": 11,
+      "Cancer genomics / bioinformatics": 10,
+      "Population genetics": 9,
+      "Comparative genomics": 9,
+      "Phylogenetics": 8,
+      "Immunoinformatics": 5,
+      "Metagenomics & Microbiome analysis": 4,
+      "Bioimage informatics": 3,
+      "Epigenomics": 3,
+      "Biological databases & Data standards": 2,
+      "Single-cell genomics": 2,
+      "Metabolomics": 1,
+      "Proteomics": 1
+    },
+    "coauthor_overlap": {
+      "edges": 144,
+      "mean_jaccard": 0.271,
+      "null_mean": 0.125,
+      "p_value": 0.001
+    }
+  }
+}

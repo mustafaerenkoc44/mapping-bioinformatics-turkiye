@@ -1,6 +1,7 @@
 """De-identified data release (for Zenodo at submission).
 
-Writes, for one snapshot, the core co-authorship edge list with pseudonymous node ids and a
+Writes, for one snapshot, the core co-publication edge list (the file names keep 'coauthorship_'
+of version 1.0) with pseudonymous node ids and a
 node table with a single coarse attribute (department culture: three groups). University,
 city, region, rank and gender are left out on purpose: combined with the network structure
 they could single out a person. Pseudonyms are HMAC-SHA256 of the YOK id with a secret salt
@@ -56,7 +57,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     for name, df in tables.items():
         df.to_csv(out / f"coauthorship_{name}.csv", index=False)
     (out / "README.txt").write_text(
-        "Co-authorship network of the trbio.info catalogue, snapshot " + data.label + ".\n"
+        "Co-publication network of the trbio.info catalogue, snapshot " + data.label + ": two members are linked\n"
+        "when they co-authored at least one article or proceedings paper.\n"
         "Nodes: pseudonymous researchers (keyed HMAC; not reversible without the authors' secret).\n"
         "culture: Computational / Hybrid / Life sciences & medicine / Other (department of appointment).\n"
         "Edges: undirected; weight = number of co-authored articles and proceedings papers.\n",

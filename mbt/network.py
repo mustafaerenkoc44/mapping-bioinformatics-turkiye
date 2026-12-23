@@ -231,7 +231,8 @@ def core_periphery(g: nx.Graph, seed: int = SEED, n_random: int = N_RANDOM) -> D
 
 
 def expected_same(g: nx.Graph, attr: str) -> Tuple[float, float]:
-    """(observed share of edges joining equal attribute values, degree-weighted expectation)."""
+    """(observed share of edges joining equal attribute values, degree-weighted expectation), not rounded: the
+    callers round once (Step 174)."""
     edges = list(g.edges())
     if not edges:
         return 0.0, 0.0
@@ -241,7 +242,7 @@ def expected_same(g: nx.Graph, attr: str) -> Tuple[float, float]:
         stubs[g.nodes[v].get(attr)] += d
     total = sum(stubs.values())
     exp = sum((s / total) ** 2 for s in stubs.values()) if total else 0.0
-    return round(obs, 3), round(exp, 3)
+    return obs, exp
 
 
 def bridging(g: nx.Graph, ks=(1, 2, 5, 10)) -> Dict[str, Any]:
@@ -331,7 +332,7 @@ def run(data: Data, out: Path) -> Dict[str, Any]:
     homophily = {}
     for attr in ("university", "dept", "culture", "rank", "region", "uni_type"):
         obs, exp = expected_same(linked, attr)
-        homophily[attr] = {"observed_same_pct": round(100 * obs, 1), "expected_same_pct": round(100 * exp, 1),
+        homophily[attr] = {"observed_same_pct": round(100 * obs, 2), "expected_same_pct": round(100 * exp, 2),
                            "assortativity": _safe(nx.attribute_assortativity_coefficient, linked, attr)}
     homophily["score"] = {"assortativity": _safe(nx.numeric_assortativity_coefficient, linked, "score")}
     homophily["degree"] = {"assortativity": _safe(nx.degree_assortativity_coefficient, linked)}

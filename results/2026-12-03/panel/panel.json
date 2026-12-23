@@ -1,0 +1,208 @@
+{
+  "bio": {
+    "items": 256,
+    "finished_by_annotator": {
+      "A1": 1,
+      "A3": 256,
+      "A4": 256
+    },
+    "annotators": 2,
+    "items_all_labelled": 256,
+    "pairwise": {
+      "A3~A4": {
+        "items": 256,
+        "agreement_pct": 94.9,
+        "kappa": 0.21,
+        "ac1": 0.946
+      }
+    },
+    "mean_pairwise_agreement_pct": 94.9,
+    "mean_pairwise_kappa": 0.21,
+    "mean_pairwise_ac1": 0.946,
+    "decided": 243,
+    "fleiss_kappa": null,
+    "label_shares_pct": {
+      "A3": {
+        "yes": 96.1,
+        "no": 3.9
+      },
+      "A4": {
+        "yes": 97.3,
+        "no": 2.7
+      }
+    },
+    "consensus": {
+      "yes": 241,
+      "no": 2,
+      "no_majority": 13
+    },
+    "catalogue_precision_pct": 99.2,
+    "undecided": 13,
+    "catalogue_precision_bounds_pct": {
+      "split_as_no": 94.1,
+      "split_as_yes": 99.2
+    },
+    "vs_llm_majority": {
+      "items": 240,
+      "agreement_pct": 96.2,
+      "kappa": 0.298,
+      "ac1": 0.96
+    }
+  },
+  "areas": {
+    "items": 50,
+    "finished_by_annotator": {
+      "A1": 1,
+      "A3": 50,
+      "A4": 50
+    },
+    "annotators": 2,
+    "items_all_labelled": 50,
+    "pairwise": {
+      "A3~A4": {
+        "items": 50,
+        "mean_jaccard": 0.227,
+        "macro_area_kappa": 0.161
+      }
+    },
+    "mean_pairwise_jaccard": 0.227,
+    "mean_pairwise_area_kappa": 0.161,
+    "same_areas_items": 4,
+    "common_area_items": 26,
+    "consensus_areas_per_member": 0.64,
+    "model_vs_consensus": {
+      "items": 50,
+      "precision": 0.224,
+      "recall": 0.812,
+      "f1": 0.351,
+      "mean_jaccard": 0.225
+    },
+    "model_vs_annotator": {
+      "A3": {
+        "precision": 0.733,
+        "recall": 0.72,
+        "f1": 0.726
+      },
+      "A4": {
+        "precision": 0.284,
+        "recall": 0.34,
+        "f1": 0.31
+      }
+    },
+    "model_vs_annotator_f1": {
+      "min": 0.31,
+      "max": 0.726
+    },
+    "model_labels_chosen_pct": {
+      "any": 79.3,
+      "all": 22.4
+    }
+  },
+  "identity": {
+    "items": 100,
+    "finished_by_annotator": {
+      "A1": 1,
+      "A2": 100
+    },
+    "annotators": 1,
+    "items_all_labelled": 100,
+    "pairwise": {},
+    "mean_pairwise_agreement_pct": null,
+    "mean_pairwise_kappa": null,
+    "mean_pairwise_ac1": null,
+    "decided": 100,
+    "fleiss_kappa": null,
+    "label_shares_pct": {
+      "A2": {
+        "correct": 95.0,
+        "wrong": 0.0,
+        "mixed": 5.0
+      }
+    },
+    "consensus": {
+      "correct": 95,
+      "wrong": 0,
+      "mixed": 5,
+      "no_majority": 0
+    },
+    "consensus_correct_pct": 95.0,
+    "overlap_by_consensus": {
+      "correct": {
+        "members": 95,
+        "median": 0.596
+      },
+      "mixed": {
+        "members": 5,
+        "median": 0.565
+      }
+    }
+  },
+  "nonmatch": {
+    "items": 30,
+    "works": 844,
+    "finished_by_annotator": {
+      "A2": 30
+    },
+    "annotators": 1,
+    "items_all_labelled": 844,
+    "pairwise": {},
+    "mean_pairwise_agreement_pct": null,
+    "mean_pairwise_kappa": null,
+    "mean_pairwise_ac1": null,
+    "decided": 844,
+    "fleiss_kappa": null,
+    "label_shares_pct": {
+      "A2": {
+        "national_not_in_oa": 0.8,
+        "oa_other_author": 30.2,
+        "oa_author_missing": 1.4,
+        "type_not_covered": 43.6,
+        "yok_record_error": 0.1,
+        "title_mismatch_same": 6.2,
+        "other": 17.7
+      }
+    },
+    "consensus": {
+      "national_not_in_oa": 7,
+      "oa_other_author": 255,
+      "oa_author_missing": 12,
+      "type_not_covered": 368,
+      "yok_record_error": 1,
+      "title_mismatch_same": 52,
+      "other": 149,
+      "no_majority": 0
+    },
+    "consensus_reason_pct": {
+      "national_not_in_oa": 0.8,
+      "oa_other_author": 30.2,
+      "oa_author_missing": 1.4,
+      "type_not_covered": 43.6,
+      "yok_record_error": 0.1,
+      "title_mismatch_same": 6.2,
+      "other": 17.7
+    },
+    "models_vs_consensus": {
+      "claude": {
+        "items": 844,
+        "agreement_pct": 66.6,
+        "kappa": 0.533
+      },
+      "codex": {
+        "items": 844,
+        "agreement_pct": 71.6,
+        "kappa": 0.6
+      },
+      "grok": {
+        "items": 687,
+        "agreement_pct": 67.7,
+        "kappa": 0.538
+      }
+    },
+    "model_majority_vs_consensus": {
+      "items": 809,
+      "agreement_pct": 68.6,
+      "kappa": 0.55
+    }
+  },
+  "min_share": 0.5
+}

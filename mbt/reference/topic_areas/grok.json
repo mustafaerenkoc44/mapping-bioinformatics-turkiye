@@ -1,0 +1,689 @@
+{
+ "labeller": "grok",
+ "model": "grok-4.7 (effort xhigh, Grok CLI 1.0.96)",
+ "date": "2026-12-03",
+ "snapshot": "2026-12-03",
+ "topics": {
+  "T10887": [
+   "Systems biology & Network biology"
+  ],
+  "T10044": [
+   "Structural bioinformatics"
+  ],
+  "T10211": [
+   "Pharmacogenomics & Drug discovery"
+  ],
+  "T10015": [
+   "Phylogenetics",
+   "Comparative genomics"
+  ],
+  "T10885": [
+   "Transcriptomics",
+   "Cancer genomics / bioinformatics"
+  ],
+  "T10621": [
+   "Systems biology & Network biology",
+   "Functional genomics"
+  ],
+  "T12254": [
+   "none"
+  ],
+  "T10932": [
+   "none"
+  ],
+  "T10062": [
+   "Transcriptomics",
+   "Cancer genomics / bioinformatics"
+  ],
+  "T11710": [
+   "Biological databases & Data standards"
+  ],
+  "T10521": [
+   "none"
+  ],
+  "T10222": [
+   "Epigenomics",
+   "Functional genomics"
+  ],
+  "T10261": [
+   "Population genetics"
+  ],
+  "T11213": [
+   "Population genetics",
+   "Precision / translational medicine"
+  ],
+  "T10434": [
+   "Population genetics"
+  ],
+  "T11287": [
+   "Cancer genomics / bioinformatics",
+   "Precision / translational medicine"
+  ],
+  "T11289": [
+   "Single-cell genomics",
+   "Transcriptomics"
+  ],
+  "T10836": [
+   "Metabolomics"
+  ],
+  "T11642": [
+   "Precision / translational medicine"
+  ],
+  "T12576": [
+   "Immunoinformatics"
+  ],
+  "T10086": [
+   "none"
+  ],
+  "T10184": [
+   "none"
+  ],
+  "T10014": [
+   "none"
+  ],
+  "T10066": [
+   "Metagenomics & Microbiome analysis"
+  ],
+  "T10129": [
+   "none"
+  ],
+  "T10269": [
+   "Epigenomics"
+  ],
+  "T10515": [
+   "none"
+  ],
+  "T10604": [
+   "none"
+  ],
+  "T10118": [
+   "none"
+  ],
+  "T10183": [
+   "none"
+  ],
+  "T10733": [
+   "none"
+  ],
+  "T11396": [
+   "none"
+  ],
+  "T10123": [
+   "none"
+  ],
+  "T10497": [
+   "none"
+  ],
+  "T10519": [
+   "Proteomics"
+  ],
+  "T10550": [
+   "none"
+  ],
+  "T10764": [
+   "none"
+  ],
+  "T11103": [
+   "none"
+  ],
+  "T12334": [
+   "none"
+  ],
+  "T12946": [
+   "Sequence analysis"
+  ],
+  "T10493": [
+   "none"
+  ],
+  "T10594": [
+   "Population genetics"
+  ],
+  "T10602": [
+   "none"
+  ],
+  "T10751": [
+   "Population genetics"
+  ],
+  "T11178": [
+   "none"
+  ],
+  "T11269": [
+   "none"
+  ],
+  "T11412": [
+   "Precision / translational medicine"
+  ],
+  "T11765": [
+   "Transcriptomics"
+  ],
+  "T11882": [
+   "none"
+  ],
+  "T10064": [
+   "none"
+  ],
+  "T10073": [
+   "none"
+  ],
+  "T10106": [
+   "none"
+  ],
+  "T10120": [
+   "none"
+  ],
+  "T10307": [
+   "none"
+  ],
+  "T10329": [
+   "none"
+  ],
+  "T10342": [
+   "none"
+  ],
+  "T10432": [
+   "none"
+  ],
+  "T10637": [
+   "none"
+  ],
+  "T10790": [
+   "none"
+  ],
+  "T11077": [
+   "Precision / translational medicine"
+  ],
+  "T11273": [
+   "none"
+  ],
+  "T11418": [
+   "none"
+  ],
+  "T11482": [
+   "Transcriptomics",
+   "Cancer genomics / bioinformatics"
+  ],
+  "T11986": [
+   "none"
+  ],
+  "T13937": [
+   "none"
+  ],
+  "T10012": [
+   "Population genetics"
+  ],
+  "T10023": [
+   "none"
+  ],
+  "T10059": [
+   "none"
+  ],
+  "T10112": [
+   "none"
+  ],
+  "T10147": [
+   "none"
+  ],
+  "T10231": [
+   "none"
+  ],
+  "T10274": [
+   "none"
+  ],
+  "T10378": [
+   "none"
+  ],
+  "T10397": [
+   "none"
+  ],
+  "T10429": [
+   "none"
+  ],
+  "T10506": [
+   "Metagenomics & Microbiome analysis"
+  ],
+  "T10538": [
+   "none"
+  ],
+  "T10543": [
+   "none"
+  ],
+  "T10583": [
+   "none"
+  ],
+  "T10631": [
+   "none"
+  ],
+  "T10667": [
+   "none"
+  ],
+  "T10676": [
+   "Functional genomics"
+  ],
+  "T10696": [
+   "none"
+  ],
+  "T10773": [
+   "none"
+  ],
+  "T10832": [
+   "none"
+  ],
+  "T10862": [
+   "none"
+  ],
+  "T10882": [
+   "none"
+  ],
+  "T10950": [
+   "none"
+  ],
+  "T10952": [
+   "none"
+  ],
+  "T11016": [
+   "none"
+  ],
+  "T11171": [
+   "Population genetics",
+   "Precision / translational medicine"
+  ],
+  "T11214": [
+   "none"
+  ],
+  "T11247": [
+   "none"
+  ],
+  "T11308": [
+   "none"
+  ],
+  "T11359": [
+   "none"
+  ],
+  "T11550": [
+   "none"
+  ],
+  "T11636": [
+   "none"
+  ],
+  "T12085": [
+   "none"
+  ],
+  "T12566": [
+   "none"
+  ],
+  "T12610": [
+   "Transcriptomics"
+  ],
+  "T12859": [
+   "Bioimage informatics"
+  ],
+  "T14208": [
+   "none"
+  ],
+  "T14521": [
+   "none"
+  ],
+  "T10052": [
+   "none"
+  ],
+  "T10085": [
+   "none"
+  ],
+  "T10100": [
+   "none"
+  ],
+  "T10102": [
+   "none"
+  ],
+  "T10116": [
+   "none"
+  ],
+  "T10137": [
+   "none"
+  ],
+  "T10146": [
+   "none"
+  ],
+  "T10158": [
+   "Precision / translational medicine"
+  ],
+  "T10166": [
+   "none"
+  ],
+  "T10170": [
+   "none"
+  ],
+  "T10171": [
+   "none"
+  ],
+  "T10212": [
+   "none"
+  ],
+  "T10215": [
+   "none"
+  ],
+  "T10217": [
+   "none"
+  ],
+  "T10253": [
+   "none"
+  ],
+  "T10257": [
+   "none"
+  ],
+  "T10268": [
+   "Functional genomics"
+  ],
+  "T10270": [
+   "none"
+  ],
+  "T10290": [
+   "none"
+  ],
+  "T10303": [
+   "none"
+  ],
+  "T10309": [
+   "none"
+  ],
+  "T10317": [
+   "none"
+  ],
+  "T10336": [
+   "none"
+  ],
+  "T10345": [
+   "none"
+  ],
+  "T10351": [
+   "none"
+  ],
+  "T10376": [
+   "none"
+  ],
+  "T10404": [
+   "none"
+  ],
+  "T10407": [
+   "none"
+  ],
+  "T10449": [
+   "none"
+  ],
+  "T10469": [
+   "none"
+  ],
+  "T10492": [
+   "none"
+  ],
+  "T10513": [
+   "none"
+  ],
+  "T10516": [
+   "none"
+  ],
+  "T10536": [
+   "none"
+  ],
+  "T10608": [
+   "none"
+  ],
+  "T10613": [
+   "Precision / translational medicine"
+  ],
+  "T10616": [
+   "none"
+  ],
+  "T10620": [
+   "none"
+  ],
+  "T10673": [
+   "none"
+  ],
+  "T10728": [
+   "none"
+  ],
+  "T10729": [
+   "none"
+  ],
+  "T10754": [
+   "none"
+  ],
+  "T10769": [
+   "Cancer genomics / bioinformatics",
+   "Precision / translational medicine"
+  ],
+  "T10771": [
+   "none"
+  ],
+  "T10774": [
+   "none"
+  ],
+  "T10799": [
+   "none"
+  ],
+  "T10816": [
+   "none"
+  ],
+  "T10824": [
+   "none"
+  ],
+  "T10839": [
+   "none"
+  ],
+  "T10863": [
+   "none"
+  ],
+  "T10870": [
+   "none"
+  ],
+  "T10878": [
+   "Functional genomics"
+  ],
+  "T10897": [
+   "none"
+  ],
+  "T10925": [
+   "none"
+  ],
+  "T10935": [
+   "none"
+  ],
+  "T10976": [
+   "none"
+  ],
+  "T10978": [
+   "none"
+  ],
+  "T10983": [
+   "none"
+  ],
+  "T10993": [
+   "none"
+  ],
+  "T11001": [
+   "none"
+  ],
+  "T11015": [
+   "none"
+  ],
+  "T11034": [
+   "none"
+  ],
+  "T11041": [
+   "none"
+  ],
+  "T11067": [
+   "none"
+  ],
+  "T11078": [
+   "none"
+  ],
+  "T11092": [
+   "none"
+  ],
+  "T11107": [
+   "none"
+  ],
+  "T11131": [
+   "none"
+  ],
+  "T11150": [
+   "none"
+  ],
+  "T11155": [
+   "none"
+  ],
+  "T11162": [
+   "Structural bioinformatics"
+  ],
+  "T11167": [
+   "none"
+  ],
+  "T11190": [
+   "none"
+  ],
+  "T11194": [
+   "none"
+  ],
+  "T11266": [
+   "none"
+  ],
+  "T11268": [
+   "none"
+  ],
+  "T11288": [
+   "none"
+  ],
+  "T11297": [
+   "none"
+  ],
+  "T11310": [
+   "Precision / translational medicine"
+  ],
+  "T11335": [
+   "none"
+  ],
+  "T11353": [
+   "none"
+  ],
+  "T11361": [
+   "none"
+  ],
+  "T11364": [
+   "none"
+  ],
+  "T11390": [
+   "none"
+  ],
+  "T11407": [
+   "none"
+  ],
+  "T11442": [
+   "none"
+  ],
+  "T11457": [
+   "none"
+  ],
+  "T11468": [
+   "Population genetics"
+  ],
+  "T11503": [
+   "none"
+  ],
+  "T11535": [
+   "none"
+  ],
+  "T11650": [
+   "none"
+  ],
+  "T11660": [
+   "none"
+  ],
+  "T11772": [
+   "Precision / translational medicine"
+  ],
+  "T11775": [
+   "none"
+  ],
+  "T11791": [
+   "Metagenomics & Microbiome analysis"
+  ],
+  "T11841": [
+   "none"
+  ],
+  "T11844": [
+   "none"
+  ],
+  "T11845": [
+   "none"
+  ],
+  "T11879": [
+   "Phylogenetics"
+  ],
+  "T11884": [
+   "none"
+  ],
+  "T11977": [
+   "none"
+  ],
+  "T12026": [
+   "none"
+  ],
+  "T12187": [
+   "Pharmacogenomics & Drug discovery",
+   "Population genetics"
+  ],
+  "T12192": [
+   "none"
+  ],
+  "T12205": [
+   "none"
+  ],
+  "T12226": [
+   "none"
+  ],
+  "T12268": [
+   "none"
+  ],
+  "T12340": [
+   "none"
+  ],
+  "T12400": [
+   "Precision / translational medicine"
+  ],
+  "T12552": [
+   "none"
+  ],
+  "T12568": [
+   "Phylogenetics"
+  ],
+  "T12627": [
+   "none"
+  ],
+  "T12702": [
+   "none"
+  ],
+  "T12817": [
+   "none"
+  ],
+  "T12910": [
+   "none"
+  ],
+  "T12932": [
+   "none"
+  ],
+  "T13044": [
+   "none"
+  ],
+  "T13083": [
+   "none"
+  ],
+  "T13365": [
+   "none"
+  ],
+  "T13702": [
+   "none"
+  ]
+ }
+}

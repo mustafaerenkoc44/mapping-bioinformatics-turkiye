@@ -17,3 +17,5 @@ paper-*/build/
 validation/
 submission/overleaf/
 submission/package/
+paper-bib/main_marked.tex
+paper-bib/main_marked.pdf

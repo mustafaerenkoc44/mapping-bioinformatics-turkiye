@@ -72,3 +72,33 @@ def test_run_writes_core_rca_tables(synthetic, tmp_path):
 
 def test_rca_table_without_shared_topics_is_empty():
     assert topics.rca_table(Counter({"T9": 3}), {"T1": {"count": 5}}, {}).empty
+
+
+def _works(prefix, **topic_counts):
+    """{work id: topic} with the given number of works per topic."""
+    return {f"{prefix}{t}{i}": t for t, n in topic_counts.items() for i in range(n)}
+
+
+def test_area_topic_lift_needs_the_minimum_works():
+    member_works = {"1": _works("a", Genomics=6, Epigenetics=4), "2": _works("b", Genomics=2, Ecology=20)}
+    labelled = {"1": {"Genomics area"}, "2": {"Other"}}
+    rows = topics.area_topic_lift(member_works, labelled, ["Genomics area", "Other"])
+    assert topics.LIFT_MIN_WORKS == 5
+    assert [(r["area"], r["openalex_topic"], r["works"]) for r in rows] == [
+        ("Genomics area", "Genomics", 6), ("Other", "Ecology", 20)]          # Epigenetics: 4 works, left out
+    assert rows[0]["lift"] == round((6 / 10) / (8 / 32), 2)
+    assert len(topics.area_topic_lift(member_works, labelled, ["Genomics area"], min_works=3)) == 2
+
+
+def test_area_topic_lift_counts_a_shared_work_once_and_needs_a_lift_above_one():
+    # Step 170: five members of one label sharing a work counted it five times, and lifts below 1 were listed.
+    shared = _works("s", Genomics=5)
+    member_works = {str(i): dict(shared) for i in range(1, 6)}
+    member_works["6"] = _works("o", Genomics=5, Ecology=5)
+    labelled = {str(i): {"Genomics area"} for i in range(1, 6)}
+    labelled["6"] = {"Mixed area"}
+    rows = topics.area_topic_lift(member_works, labelled, ["Genomics area", "Mixed area"])
+    # All works: 10 Genomics, 5 Ecology (not 30 and 5). Genomics area: 5 of 5 Genomics.
+    assert rows == [{"area": "Genomics area", "openalex_topic": "Genomics", "works": 5, "lift": 1.5},
+                    {"area": "Mixed area", "openalex_topic": "Ecology", "works": 5, "lift": 1.5}]
+    # Mixed area's Genomics share (5/10) is below its overall share (10/15): lift 0.75, not listed.

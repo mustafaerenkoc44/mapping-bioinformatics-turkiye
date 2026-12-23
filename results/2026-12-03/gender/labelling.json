@@ -1,0 +1,35 @@
+{
+  "labellers": [
+    "claude",
+    "codex",
+    "grok"
+  ],
+  "names": 199,
+  "labels_by_labeller": {
+    "claude": {
+      "F": 86,
+      "M": 89,
+      "U": 24
+    },
+    "codex": {
+      "F": 84,
+      "M": 96,
+      "U": 19
+    },
+    "grok": {
+      "F": 81,
+      "M": 93,
+      "U": 25
+    }
+  },
+  "pairwise_agreement_pct": {
+    "claude~codex": 94.5,
+    "claude~grok": 92.5,
+    "codex~grok": 94.0
+  },
+  "unanimous": {
+    "F": 80,
+    "M": 86
+  },
+  "left_unknown": 33
+}

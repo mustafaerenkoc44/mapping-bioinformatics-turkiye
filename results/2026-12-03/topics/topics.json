@@ -1,0 +1,152 @@
+{
+  "labelled_members": 256,
+  "areas": 21,
+  "top_areas": {
+    "Multi-omics integration": 73,
+    "Systems biology & Network biology": 71,
+    "Pharmacogenomics & Drug discovery": 64,
+    "Structural bioinformatics": 64,
+    "Cancer genomics / bioinformatics": 47
+  },
+  "works_with_topic": 1085,
+  "distinct_topics": 223,
+  "distinct_subfields": 83,
+  "core_fields": {
+    "fields": [
+      "Biochemistry, Genetics and Molecular Biology",
+      "Computer Science"
+    ],
+    "topics": 95,
+    "works": 741,
+    "share_pct": 68.3
+  },
+  "rca_community_vs_world": {
+    "topics_compared": 95,
+    "stable_topics": 27,
+    "top": [
+      [
+        "Bioinformatics and Genomic Networks",
+        131,
+        23.22
+      ],
+      [
+        "Machine Learning in Bioinformatics",
+        31,
+        13.96
+      ],
+      [
+        "Gene expression and cancer classification",
+        36,
+        7.07
+      ],
+      [
+        "Gene Regulatory Network Analysis",
+        32,
+        6.3
+      ],
+      [
+        "Fractal and DNA sequence analysis",
+        5,
+        5.92
+      ]
+    ],
+    "bottom": [
+      [
+        "Privacy-Preserving Technologies in Data",
+        5,
+        0.56
+      ],
+      [
+        "DNA Repair Mechanisms",
+        5,
+        0.51
+      ],
+      [
+        "Gut microbiota and health",
+        7,
+        0.45
+      ],
+      [
+        "Breast Cancer Treatment Studies",
+        6,
+        0.34
+      ],
+      [
+        "Genomics and Chromatin Dynamics",
+        14,
+        0.17
+      ]
+    ]
+  },
+  "rca_community_vs_turkiye": {
+    "topics_compared": 95,
+    "stable_topics": 27,
+    "top": [
+      [
+        "Bioinformatics and Genomic Networks",
+        131,
+        15.66
+      ],
+      [
+        "Single-cell and spatial transcriptomics",
+        10,
+        9.71
+      ],
+      [
+        "Machine Learning in Bioinformatics",
+        31,
+        8.21
+      ],
+      [
+        "Genomics and Phylogenetic Studies",
+        66,
+        7.91
+      ],
+      [
+        "Gene Regulatory Network Analysis",
+        32,
+        7.65
+      ]
+    ],
+    "bottom": [
+      [
+        "Epigenetics and DNA Methylation",
+        7,
+        0.75
+      ],
+      [
+        "Genomics and Rare Diseases",
+        9,
+        0.64
+      ],
+      [
+        "Gut microbiota and health",
+        7,
+        0.48
+      ],
+      [
+        "Privacy-Preserving Technologies in Data",
+        5,
+        0.46
+      ],
+      [
+        "Breast Cancer Treatment Studies",
+        6,
+        0.19
+      ]
+    ]
+  },
+  "emerging_last5_share_pct": {
+    "Single-cell": 4.2,
+    "Deep learning": 8.0,
+    "Protein structure prediction": 0.4,
+    "COVID-19": 5.3,
+    "Structural biology": 11.3
+  },
+  "coauthor_area_overlap": {
+    "edges": 352,
+    "mean_jaccard": 0.275,
+    "null_mean": 0.126,
+    "p_value": 0.001
+  }
+}

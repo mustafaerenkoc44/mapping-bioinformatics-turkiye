@@ -1,0 +1,66 @@
+{
+  "project_ties": 137,
+  "coauthor_ties": 352,
+  "both": 109,
+  "project_ties_also_coauthors_pct": 79.6,
+  "coauthor_ties_also_projects_pct": 31.0,
+  "jaccard": 0.287,
+  "projects_by_funder": {
+    "University (BAP)": 962,
+    "TUBITAK": 791,
+    "Other": 200,
+    "International / EU": 188,
+    "Other public": 87,
+    "TUSEB": 63
+  },
+  "topic_similarity": {
+    "members_with_topics": 181,
+    "pairs": 16290,
+    "auc_similarity_predicts_coauthorship": 0.562,
+    "top5pct_threshold": 0.26,
+    "missed_pairs": 797,
+    "missed_cross_university_pct": 97.2,
+    "missed_cross_city_pct": 79.2,
+    "missed_across_components": 449,
+    "components_before": 67,
+    "components_if_missed_realised": 20
+  },
+  "temporal_lift": {
+    "cutoff": 2020,
+    "test_years": [
+      2021,
+      2026
+    ],
+    "members_with_topics": 125,
+    "unconnected_pairs": 7664,
+    "pairs_coauthoring_after": 35,
+    "base_rate_pct": 0.46,
+    "auc_unconnected_pairs": 0.5,
+    "tops": [
+      {
+        "top_pct": 1.0,
+        "pairs": 77,
+        "new_coauthor_pairs": 0,
+        "rate_pct": 0.0,
+        "lift": 0.0,
+        "binomial_p": 1.0
+      },
+      {
+        "top_pct": 5.0,
+        "pairs": 383,
+        "new_coauthor_pairs": 1,
+        "rate_pct": 0.26,
+        "lift": 0.57,
+        "binomial_p": 0.826763
+      },
+      {
+        "top_pct": 10.0,
+        "pairs": 766,
+        "new_coauthor_pairs": 4,
+        "rate_pct": 0.52,
+        "lift": 1.14,
+        "binomial_p": 0.463219
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "subfield_labels": "snapshot",
+  "train_pairs": 64366,
+  "train_positives": 145,
+  "test_pairs": 30901,
+  "test_positives": 124,
+  "evaluation": {
+    "common_neighbours": {
+      "roc_auc": 0.659,
+      "average_precision": 0.0329,
+      "precision_at_50": 0.06,
+      "precision_at_100": 0.1
+    },
+    "adamic_adar": {
+      "roc_auc": 0.658,
+      "average_precision": 0.031,
+      "precision_at_50": 0.08,
+      "precision_at_100": 0.05
+    },
+    "jaccard": {
+      "roc_auc": 0.659,
+      "average_precision": 0.0382,
+      "precision_at_50": 0.16,
+      "precision_at_100": 0.13
+    },
+    "resource_allocation": {
+      "roc_auc": 0.658,
+      "average_precision": 0.0304,
+      "precision_at_50": 0.04,
+      "precision_at_100": 0.05
+    },
+    "pref_attachment": {
+      "roc_auc": 0.68,
+      "average_precision": 0.0125,
+      "precision_at_50": 0.04,
+      "precision_at_100": 0.05
+    },
+    "neg_path_length": {
+      "roc_auc": 0.742,
+      "average_precision": 0.0402,
+      "precision_at_50": 0.06,
+      "precision_at_100": 0.07
+    },
+    "topic_cosine": {
+      "roc_auc": 0.525,
+      "average_precision": 0.0043,
+      "precision_at_50": 0.0,
+      "precision_at_100": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.777,
+      "average_precision": 0.0768,
+      "precision_at_50": 0.3,
+      "precision_at_100": 0.16
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.716,
+      "average_precision": 0.0539,
+      "precision_at_50": 0.1,
+      "precision_at_100": 0.15
+    },
+    "base_rate": {
+      "roc_auc": 0.5,
+      "average_precision": 0.004,
+      "precision_at_50": 0.004,
+      "precision_at_100": 0.004
+    }
+  },
+  "portal_model": {
+    "test_roc_auc": 0.806,
+    "test_average_precision": 0.0794,
+    "test_precision_at_50": 0.26,
+    "test_base_rate": 0.004
+  }
+}

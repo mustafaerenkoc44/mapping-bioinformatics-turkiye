@@ -1,0 +1,151 @@
+institution,name,type,lat,lon,works
+I109297418,Gebze Technical University,education,40.80276,29.43068,30
+I1351752,Koç University,education,41.01384,28.94966,76
+I4405392,Boğaziçi University,education,41.01383972167969,28.94965934753418,92
+I74897591,Marmara University,education,41.01383972167969,28.94965934753418,96
+I12700597,Sivas Cumhuriyet Üniversitesi,education,39.748329162597656,37.016109466552734,7
+I67581229,Istanbul University,education,41.01384,28.94966,27
+I48912391,Istanbul Technical University,education,41.01384,28.94966,25
+I198068145,Türkiye Bilimsel ve Teknolojik Araştırma Kurumu,government,39.91987,32.85427,7
+I197185219,Istanbul Kültür University,education,41.01383972167969,28.94965934753418,3
+I55931168,Cukurova University,education,36.986148834228516,35.32530975341797,5
+I54001450,Düzce Üniversitesi,education,40.838890075683594,31.163890838623047,19
+I140912994,Muş Alparslan University,education,38.73162841796875,41.48482131958008,7
+I197907453,Akdeniz University,education,36.908119201660156,30.695560455322266,9
+I344703621,Iğdır Üniversitesi,education,39.92371,44.045,2
+I123466251,Dicle University,education,37.913631439208984,40.21720886230469,5
+I4210135744,Sanko University,education,37.07181167602539,37.36668014526367,1
+I188740104,Başkent University,education,39.91986846923828,32.854270935058594,3
+I95634034,Gazi University,education,39.91987,32.85427,4
+I4210100577,Antalya Bilim University,education,36.908119201660156,30.695560455322266,6
+I134235054,Sabancı Üniversitesi,education,41.01383972167969,28.94965934753418,60
+I4210098488,Antalya Bilim Üniversitesi,education,37.02333,30.60247,6
+I201799495,Middle East Technical University,education,39.91987,32.85427,68
+I1281256770,Üsküdar University,education,41.02273941040039,29.013660430908203,2
+I4210161153,Intergen (Turkey),company,39.91166687011719,32.765445709228516,1
+I149218525,Ankara University,education,39.91986846923828,32.854270935058594,16
+I66514158,Hacettepe University,education,39.91986846923828,32.854270935058594,24
+I64134780,Atatürk University,education,39.90861,41.27694,28
+I133229071,Ardahan University,education,41.10871,42.70222,4
+I176037994,Erzincan Binali Yıldırım University,education,39.73919,39.49015,5
+I133743585,Anadolu University,education,39.776668548583984,30.520559310913086,1
+I95293974,Abdullah Gül University,education,38.73763656616211,35.47346878051758,36
+I120217413,Izmir Institute of Technology,education,38.4127311706543,27.13838005065918,11
+I3017902709,Zonguldak Bülent Ecevit University,education,41.45139,31.79305,7
+I87673952,Erciyes University,education,38.73222,35.48528,11
+I51209816,Eskişehir Osmangazi University,education,39.776668548583984,30.520559310913086,4
+I4210127232,Kayseri Eğitim ve Araştırma Hastanesi,healthcare,38.72840118408203,35.477718353271484,1
+I76806599,Adnan Menderes University,education,37.84501,27.83963,1
+I4405265970,Bursa City Hospital,healthcare,40.19559,29.06013,1
+I4387154071,Afyonkarahisar Sağlık Bilimleri Üniversitesi,education,38.75667190551758,30.5433292388916,2
+I193615760,Dokuz Eylül University,education,38.41273,27.13838,44
+I51826884,Kocaeli Üniversitesi,education,40.76499,29.92928,6
+I118567650,Van Yüzüncü Yıl Üniversitesi,education,38.49457,43.38323,2
+I115953327,Çanakkale Onsekiz Mart Üniversitesi,education,40.155521392822266,26.412710189819336,6
+I12387023,Trakya University,education,41.677188873291016,26.55596923828125,3
+I4210138303,Dışkapı Yıldırım Beyazıt Eğitim ve Araştırma Hastanesi,healthcare,39.91987,32.85427,1
+I131835042,Bursa Uludağ Üni̇versi̇tesi̇,education,40.19559,29.06013,8
+I322491407,Acıbadem University,education,41.01384,28.94966,22
+I4210094564,Ankara Atatürk Eğitim ve Araştırma Hastanesi,healthcare,39.91987,32.85427,1
+I51780484,Mersin Üniversitesi,education,36.81195831298828,34.638858795166016,1
+I4210138368,Etlik Zübeyde Hanım Kadın Hastalıkları Eğitim ve Araştırma Hastanesi,healthcare,39.96461868286133,32.841224670410156,1
+I250383648,Izmir Kâtip Çelebi University,education,38.41273,27.13838,3
+I48843708,Pamukkale University,education,37.774169921875,29.087499618530273,2
+I167138147,Istanbul Bilim University,education,41.06536865234375,29.00515365600586,1
+I198587356,Adıyaman University,education,37.76441,38.27629,1
+I41641357,Ege University,education,38.41273,27.13838,14
+I137996928,Selçuk University,education,37.87135,32.48464,10
+I3125175737,Bezmiâlem Vakıf Üniversitesi,education,41.01384,28.94966,2
+I4210107659,Necmettin Erbakan University,education,37.87135,32.48464,4
+I4210150808,Ankara Yıldırım Beyazıt University,education,39.91987,32.85427,1
+I204585392,Usak University,education,38.67351150512695,29.405799865722656,1
+I46017,Kahramanmaraş Sütçü İmam University,education,37.58470153808594,36.92641067504883,2
+I1281109512,Nevşehir Hacı Bektaş Veli University,education,38.625,34.71221923828125,2
+I4387155408,Türkiye Büyük Millet Meclisi,government,39.91986846923828,32.854270935058594,1
+I161597582,Recep Tayyip Erdoğan University,education,41.02083,40.52194,7
+I162720556,Karadeniz Technical University,education,41.005001068115234,39.7269401550293,7
+I64957398,Ordu University,education,40.977821350097656,37.89046859741211,1
+I125454184,Tekirdağ Namık Kemal University,education,40.9781,27.51101,3
+I59738393,Gaziantep University,education,37.05944061279297,37.38249969482422,7
+I4210121333,Istinye University,education,41.01383972167969,28.94965934753418,8
+I4210104933,Biruni University,education,40.99441,28.90417,6
+I168864056,Bilkent University,education,39.91986846923828,32.854270935058594,103
+I32481161,Batman University,education,37.88737869262695,41.13220977783203,3
+I4405280879,Koç Üniversitesi Translasyonel Tıp Araştırma Merkezi,facility,41.01384,28.94966,7
+I4405261022,Izmir Biomedicine and Genome Center,government,38.41273,27.13838,23
+I4210155859,İskenderun Technical University,education,36.58718,36.17347,10
+I198265615,Niğde Ömer Halisdemir Üniversitesi,education,37.9658317565918,34.679351806640625,4
+I50379099,Adana Science and Technology University,education,36.98615,35.32531,24
+I15059493,İzmir University of Economics,education,38.41273,27.13838,7
+I57913696,Istanbul Medeniyet University,education,41.01384,28.94966,18
+I42317466,Altınbaş University,education,41.01383972167969,28.94965934753418,2
+I59944920,Yaşar University,education,38.4127311706543,27.13838005065918,5
+I103703290,Sakarya University,education,40.78056,30.40333,3
+I40790370,Yalova University,education,40.64537811279297,29.124500274658203,5
+I4210112471,Istanbul University-Cerrahpaşa,education,41.01383972167969,28.94965934753418,9
+I118036225,Istanbul Bilgi University,education,41.01383972167969,28.94965934753418,11
+I54515432,Burdur Mehmet Akif Ersoy Üniversitesi,education,37.720279693603516,30.290830612182617,1
+I3125470973,Istanbul Medipol University,education,41.01383972167969,28.94965934753418,18
+I4387152971,Ankara Medipol Üniversitesi,education,39.91986846923828,32.854270935058594,3
+I13236232,TOBB University of Economics and Technology,education,39.91986846923828,32.854270935058594,9
+I20126385,Inonu University,education,38.35018,38.31667,4
+I3133171086,Bandırma Onyedi Eylül University,education,40.35221862792969,27.976669311523438,2
+I100072489,Yeditepe University,education,41.01383972167969,28.94965934753418,7
+I140106629,Artvin Coruh University,education,41.181610107421875,41.821720123291016,2
+I311431067,Istanbul Yeni Yüzyıl University,education,41.0184326171875,28.906265258789062,2
+I4101805,Yıldız Technical University,education,41.01383972167969,28.94965934753418,31
+I64925351,Munzur University,education,39.09920883178711,39.54351043701172,1
+I192257213,Bursa Technical University,education,40.19559097290039,29.060129165649414,6
+I4210101260,Türkisch-Deutsche Universität,education,41.01384,28.94966,7
+I4210128276,Sağlık Bilimleri Üniversitesi,education,41.01384,28.94966,4
+I128277893,Bahçeşehir University,education,41.01383972167969,28.94965934753418,11
+I50627504,Istanbul Arel University,education,41.020721435546875,28.585020065307617,5
+I4210141511,TUBITAK BILGEM,government,40.786354064941406,29.445589065551758,4
+I132286405,Kadir Has University,education,41.01383972167969,28.94965934753418,9
+I46464968,Karamanoğlu Mehmetbey University,education,37.18111038208008,33.21500015258789,1
+I94294566,Galatasaray University,education,41.01383972167969,28.94965934753418,2
+I76973811,Bolu Abant İzzet Baysal University,education,40.7358283996582,31.606109619140625,3
+I282159120,İstanbul Nişantaşı Üniversitesi,education,41.01384,28.94966,5
+I265519392,Erzurum Technical University,education,39.90861129760742,41.276939392089844,6
+I46000314,Mustafa Kemal University,education,36.20655,36.15722,1
+I4210125526,Şanlıurfa Mehmet Akif İnan Eğitim ve Araştırma Hastanesi,healthcare,37.18354797363281,38.81129837036133,1
+I96268669,Okan University,education,41.01383972167969,28.94965934753418,6
+I79946792,Muğla University,education,37.21807,28.3665,5
+I2799958217,Konya Food and Agriculture University,education,37.8713493347168,32.48463821411133,6
+I98905743,Kastamonu University,education,41.3780517578125,33.7752799987793,8
+I4210115083,TÜBİTAK Marmara Research Center,government,40.80276,29.43068,1
+I164120614,Mimar Sinan Güzel Sanatlar Üniversitesi,education,41.01383972167969,28.94965934753418,1
+I149717392,Siirt Üniversitesi,education,37.9293,41.94134,3
+I121596126,Aksaray University,education,38.37255096435547,34.02537155151367,1
+I16748637,Manisa Celal Bayar University,education,38.61202,27.42647,4
+I25010766,Haliç University,education,41.01384,28.94966,3
+I101840525,Piri Reis University,education,41.01383972167969,28.94965934753418,1
+I4387152795,National Nanotechnology Research Center,nonprofit,39.91986846923828,32.854270935058594,3
+I4210147190,Turkish Aerospace Industries (Turkey),company,39.91987,32.85427,1
+I13419840,Istanbul Şehir University,education,41.01383972167969,28.94965934753418,2
+I4387153495,İstanbul Başakşehir Çam ve Sakura Şehir Hastanesi,healthcare,41.01383972167969,28.94965934753418,3
+I376670,Turkish Academy of Sciences,government,39.9179,32.86268,1
+I143396566,Fırat University,education,38.67431,39.22321,3
+I264262938,Kırklareli University,education,41.73508,27.22521,2
+I4210091955,Eskisehir Technical University,education,39.776668548583984,30.520559310913086,2
+I4210132607,Diyarbakır Gazi Yaşargil Eğitim ve Araştırma Hastanesi,healthcare,37.98460006713867,40.13472366333008,2
+I204483917,Ahi Evran University,education,39.14583,34.16389,1
+I160534799,Hakkari University,education,37.574440002441406,43.74082946777344,1
+I227306068,Ondokuz Mayıs University,education,41.27975845336914,36.33610153198242,2
+I173761726,Karabük University,education,41.20487976074219,32.627681732177734,3
+I44925452,Özyeğin University,education,41.01384,28.94966,17
+I167234411,Işık University,education,41.01383972167969,28.94965934753418,1
+I2802529618,Istanbul Topkapi University,education,41.01383972167969,28.94965934753418,1
+I8666313,Beykent University,education,41.01384,28.94966,1
+I169255954,Bilecik Şeyh Edebali Üniversitesi,education,40.14192,29.97932,1
+I52407163,Afyon Kocatepe University,education,38.75667190551758,30.5433292388916,1
+I148202161,Giresun University,education,40.9169807434082,38.38740921020508,1
+I224962290,Çankırı Karatekin University,education,40.59995,33.6153,2
+I4210098942,Milli Savunma Üniversitesi,education,41.01384,28.94966,2
+I99312532,Turkish Air Force Academy,education,41.01383972167969,28.94965934753418,1
+I4210118295,Isparta University of Applied Sciences,education,37.76443862915039,30.55221939086914,1
+I4210115931,Samsun University,education,41.27975845336914,36.33610153198242,1
+I4387154963,TC İstanbul Rumeli Üniversitesi,education,41.01383972167969,28.94965934753418,2
+I32462889,Fatih University,education,41.01384,28.94966,1
+I4210151619,Kilis 7 Aralık University,education,36.71611022949219,37.1150016784668,1
+I4210146544,Fatih Sultan Mehmet Waqf University,education,41.01384,28.94966,1

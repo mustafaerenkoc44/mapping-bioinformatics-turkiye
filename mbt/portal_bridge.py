@@ -33,6 +33,21 @@ from .snapshot import load_snapshot
 
 FORMAT = "mbt_work_flags_v1"
 
+# The scoring inputs that the portal's build_context reads under <root>/data (Step 93).
+INPUT_FILES = ("scoring_config.json", "keyword_overrides.json", "journal_overrides.json",
+               "scopus/scimagojr 2024.csv", "scopus/cwts_journal_indicators_2025.xlsx",
+               "scopus/scopus_quartiles.json", "scopus/journal_quartile_overrides.json",
+               "scopus/sjr_yearly.json")
+
+
+def input_digests(inputs_root: Path) -> Dict[str, Optional[str]]:
+    """sha256 of every scoring input under ``inputs_root/data``; None for an absent file."""
+    out: Dict[str, Optional[str]] = {}
+    for name in INPUT_FILES:
+        path = inputs_root / "data" / name
+        out[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    return out
+
 
 def classify_work(w: Dict[str, Any], br: Any, kw: Any, j_inc: set, j_exc: set, jq: Any) -> Dict[str, Any]:
     """Mirror of the per-work branch of ``score_record`` (see module docstring)."""
@@ -78,9 +93,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--portal-root", required=True, type=Path)
     ap.add_argument("--snapshot", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--inputs-root", type=Path, default=None,
+                    help="folder whose data/ holds the scoring inputs, e.g. the exports written by "
+                         "ops/server/portal_inputs.sh (default: --portal-root)")
     args = ap.parse_args(argv)
 
     root = args.portal_root.expanduser().resolve()
+    inputs = args.inputs_root.expanduser().resolve() if args.inputs_root else root
     sys.path[:0] = [str(root), str(root / "scripts"), str(root / "portal" / "scripts")]
     import bioinformatics_ranking as br  # noqa: E402
     from portal.app.db import get_db  # noqa: E402
@@ -88,7 +107,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     snap = args.snapshot.expanduser()
     records = load_snapshot(snap)
-    ctx = rescore.build_context(get_db(), root)
+    ctx = rescore.build_context(get_db(), inputs)
     rows, mismatches, checked, unscored = [], [], 0, 0
     for rec in records:
         flags = [classify_work(w or {}, br, ctx["kw"], ctx["j_inc"], ctx["j_exc"], ctx["jq"])
@@ -120,7 +139,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     meta = {"format": FORMAT, "records": len(rows), "works": sum(len(r["flags"]) for r in rows),
             "ref_year": ctx.get("ref_year"), "last_years": ctx.get("last_years"),
             "score_check": f"{checked} records re-scored, 0 mismatches; {unscored} not scored (none in catalogue)",
-            "work_flags_sha256": hashlib.sha256(blob).hexdigest()}
+            "work_flags_sha256": hashlib.sha256(blob).hexdigest(),
+            "inputs_source": "exports" if args.inputs_root else "portal",
+            "inputs_sha256": input_digests(inputs)}
     (out_dir / "work_flags.manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
     print(json.dumps(meta))
     return 0

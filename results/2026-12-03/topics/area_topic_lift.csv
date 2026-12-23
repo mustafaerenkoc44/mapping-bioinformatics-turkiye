@@ -1,0 +1,62 @@
+area,openalex_topic,works,lift
+Pharmacogenomics & Drug discovery,Glioma Diagnosis and Treatment,6,2.87
+Pharmacogenomics & Drug discovery,Computational Drug Discovery Methods,71,2.45
+Pharmacogenomics & Drug discovery,Biomedical Text Mining and Ontologies,13,2.29
+Pharmacogenomics & Drug discovery,Gene expression and cancer classification,16,1.49
+Pharmacogenomics & Drug discovery,Machine Learning in Bioinformatics,11,1.19
+Structural bioinformatics,Protein Structure and Dynamics,95,3.06
+Structural bioinformatics,vaccines and immunoinformatics approaches,6,2.1
+Structural bioinformatics,Genomics and Chromatin Dynamics,9,2.03
+Structural bioinformatics,Machine Learning in Bioinformatics,19,1.93
+Structural bioinformatics,Computational Drug Discovery Methods,46,1.5
+Sequence analysis,Wheat and Barley Genetics and Pathology,6,3.47
+Sequence analysis,Genomic variations and chromosomal abnormalities,13,3.22
+Sequence analysis,Plant Molecular Biology Research,7,3.03
+Sequence analysis,Chromosomal and Genetic Variations,10,2.89
+Sequence analysis,Plant Stress Responses and Tolerance,5,2.48
+Cancer genomics / bioinformatics,Ovarian cancer diagnosis and treatment,5,4.48
+Cancer genomics / bioinformatics,Alzheimer's disease research and treatments,6,3.36
+Cancer genomics / bioinformatics,RNA Research and Splicing,5,3.2
+Cancer genomics / bioinformatics,Cancer Genomics and Diagnostics,7,2.62
+Cancer genomics / bioinformatics,Gene expression and cancer classification,16,1.99
+Functional genomics,Cancer-related molecular mechanisms research,5,3.91
+Functional genomics,RNA Research and Splicing,5,3.91
+Functional genomics,Genetic Associations and Epidemiology,6,2.35
+Functional genomics,Cancer Genomics and Diagnostics,5,2.28
+Functional genomics,Gene Regulatory Network Analysis,13,2.23
+Multi-omics integration,Ovarian cancer diagnosis and treatment,5,2.36
+Multi-omics integration,Alzheimer's disease research and treatments,7,2.07
+Multi-omics integration,Epigenetics and DNA Methylation,6,2.03
+Multi-omics integration,Cancer-related molecular mechanisms research,6,2.03
+Multi-omics integration,Breast Cancer Treatment Studies,5,1.97
+Biological databases & Data standards,Biomedical Text Mining and Ontologies,17,4.31
+Biological databases & Data standards,vaccines and immunoinformatics approaches,5,2.68
+Biological databases & Data standards,Cancer Genomics and Diagnostics,6,2.41
+Biological databases & Data standards,Genetic Associations and Epidemiology,7,2.41
+Biological databases & Data standards,Microbial Metabolic Engineering and Bioproduction,11,1.83
+Systems biology & Network biology,Microbial Metabolic Engineering and Bioproduction,29,2.14
+Systems biology & Network biology,Metabolomics and Mass Spectrometry Studies,9,2.14
+Systems biology & Network biology,Ovarian cancer diagnosis and treatment,5,2.14
+Systems biology & Network biology,Gene Regulatory Network Analysis,31,2.08
+Systems biology & Network biology,Genetic Associations and Epidemiology,11,1.68
+Metabolomics,Metabolomics and Mass Spectrometry Studies,7,12.23
+Metabolomics,Microbial Metabolic Engineering and Bioproduction,14,7.59
+Metabolomics,Genetic Associations and Epidemiology,5,5.62
+Bioimage informatics,Machine Learning in Bioinformatics,5,4.61
+Population genetics,Privacy-Preserving Technologies in Data,5,6.42
+Population genetics,Genetic Associations and Epidemiology,12,5.5
+Population genetics,Wheat and Barley Genetics and Pathology,5,5.35
+Population genetics,Metabolomics and Mass Spectrometry Studies,5,3.57
+Population genetics,Microbial Metabolic Engineering and Bioproduction,9,1.99
+Precision / translational medicine,Protein Structure and Dynamics,7,1.21
+Comparative genomics,Wheat and Barley Genetics and Pathology,6,6.74
+Comparative genomics,Genomic variations and chromosomal abnormalities,11,5.3
+Comparative genomics,Chromosomal and Genetic Variations,9,5.05
+Comparative genomics,Plant Stress Responses and Tolerance,5,4.81
+Comparative genomics,Genomics and Phylogenetic Studies,40,4.08
+Genome assembly,Genomic variations and chromosomal abnormalities,11,8.36
+Genome assembly,Chromosomal and Genetic Variations,8,7.09
+Genome assembly,Genomics and Phylogenetic Studies,30,4.84
+Genome assembly,Bioinformatics and Genomic Networks,20,1.62
+Genome assembly,Protein Structure and Dynamics,12,1.3
+Single-cell genomics,Single-cell and spatial transcriptomics,6,19.15

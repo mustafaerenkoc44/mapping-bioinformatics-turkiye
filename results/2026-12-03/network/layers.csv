@@ -1,0 +1,4 @@
+layer,nodes,edges,components_with_core_members,core_members_in_largest,core_share_in_largest_pct
+core,256,352,67,167,65.2
+core+tr,10591,74829,29,227,88.7
+core+all,26783,523805,22,234,91.4

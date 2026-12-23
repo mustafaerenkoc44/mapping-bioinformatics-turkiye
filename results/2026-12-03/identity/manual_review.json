@@ -1,0 +1,9 @@
+{
+  "reviewed": 6,
+  "criterion": "members with >= 5 YOK-listed scholarly works and overlap < 0.2",
+  "identity_correct": 6,
+  "low_overlap_explained_by_national_venues": 4,
+  "openalex_author_record_sparse_or_split": 1,
+  "openalex_author_record_with_one_namesake_work": 1,
+  "method": "read-only comparison of YOK-only and OpenAlex-only titles, venues and departments on the server (2026-12-03 snapshot, 2026-12-03); names are not recorded"
+}

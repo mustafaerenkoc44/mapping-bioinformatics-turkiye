@@ -37,6 +37,12 @@ ABBREV = {
     "Physica A: Statistical Mechanics and its Applications": "Physica A",
     "Physical Review E": "Phys Rev E",
     "PLoS Biology": "PLoS Biol",
+    # Added 2026-12-03 for the BIB revision's Discussion (NLM where listed, otherwise ISO 4).
+    "Biology": "Biology (Basel)",
+    r"Chaos, Solitons \& Fractals": "Chaos Solitons Fractals",
+    # Added 2026-12-08 for the human panel's agreement statistics (NLM Catalog, by ISSN).
+    "British Journal of Mathematical and Statistical Psychology": "Br J Math Stat Psychol",
+    "Journal of Clinical Epidemiology": "J Clin Epidemiol",
     "Briefings in Bioinformatics": "Brief Bioinform",
     "Bioinformatics": "Bioinformatics",
     "Data Intelligence": "Data Intell",

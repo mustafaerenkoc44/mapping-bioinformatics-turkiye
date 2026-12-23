@@ -1,0 +1,66 @@
+{
+  "classified_pct": 85.2,
+  "female_pct": 42.7,
+  "female_pct_by_rank": {
+    "Professor": 40.5,
+    "Associate professor": 33.9,
+    "Assistant professor": 52.3,
+    "Lecturer": 28.6,
+    "Research assistant": 50.0
+  },
+  "female_pct_by_culture": {
+    "Computational": 33.0,
+    "Hybrid": 62.2,
+    "Life sciences & medicine": 46.7,
+    "Other": 0.0
+  },
+  "same_gender_ties_observed_pct": 47.1,
+  "same_gender_ties_expected_pct": 50.2,
+  "indicators": {
+    "degree": [
+      3.0,
+      2.544,
+      0.3156
+    ],
+    "in_lcc": [
+      0.6774,
+      0.592,
+      0.1982
+    ],
+    "betweenness": [
+      0.0058,
+      0.0067,
+      0.9689
+    ],
+    "international_share": [
+      0.3422,
+      0.4403,
+      0.0844
+    ],
+    "log_mean_fwci": [
+      0.6811,
+      0.8056,
+      0.0337
+    ]
+  },
+  "adjusted_models": {
+    "international_share": {
+      "coef": -0.0906,
+      "ci": [
+        -0.1986,
+        0.0174
+      ],
+      "p": 0.1001,
+      "n": 198
+    },
+    "log_mean_fwci": {
+      "coef": -0.1298,
+      "ci": [
+        -0.2965,
+        0.0369
+      ],
+      "p": 0.1269,
+      "n": 201
+    }
+  }
+}

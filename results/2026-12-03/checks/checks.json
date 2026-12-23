@@ -1,0 +1,110 @@
+{
+  "members": 256,
+  "ties": 352,
+  "shared_works": 1617,
+  "outside_layers": {
+    "core": {
+      "outside_authors": 0,
+      "components": 67,
+      "members_in_largest": 167,
+      "share_pct": 65.2
+    },
+    "core+tr": {
+      "outside_authors": 10335,
+      "components": 29,
+      "members_in_largest": 227,
+      "share_pct": 88.7
+    },
+    "core+foreign": {
+      "outside_authors": 12935,
+      "components": 45,
+      "members_in_largest": 205,
+      "share_pct": 80.1
+    },
+    "core+foreign+unknown": {
+      "outside_authors": 17852,
+      "components": 36,
+      "members_in_largest": 218,
+      "share_pct": 85.2
+    },
+    "core+all": {
+      "outside_authors": 26527,
+      "components": 22,
+      "members_in_largest": 234,
+      "share_pct": 91.4
+    }
+  },
+  "label_overlap": {
+    "all_works": {
+      "native": {
+        "members": 130,
+        "edges": 174,
+        "mean_jaccard": 0.528,
+        "null_mean": 0.355,
+        "p_value": 0.001
+      },
+      "mapped": {
+        "members": 115,
+        "edges": 144,
+        "mean_jaccard": 0.271,
+        "null_mean": 0.125,
+        "p_value": 0.001
+      }
+    },
+    "without_shared_works": {
+      "native": {
+        "members": 80,
+        "edges": 70,
+        "mean_jaccard": 0.52,
+        "null_mean": 0.446,
+        "p_value": 0.02
+      },
+      "mapped": {
+        "members": 74,
+        "edges": 68,
+        "mean_jaccard": 0.218,
+        "null_mean": 0.131,
+        "p_value": 0.007
+      }
+    }
+  },
+  "similar_pairs": {
+    "members_with_topics": 181,
+    "pairs": 16290,
+    "unconnected_pairs": 16092,
+    "similar_unconnected_pairs": 797,
+    "cross_university_similar_pct": 97.2,
+    "cross_university_unconnected_pct": 98.7,
+    "components_now": 67,
+    "components_with_similar_pairs": 20,
+    "components_with_random_ties": {
+      "draws": 200,
+      "mean": 15.0,
+      "min": 15,
+      "max": 16
+    }
+  },
+  "after_doctorate": {
+    "all_works": {
+      "abroad_n": 80,
+      "abroad_mean_pct": 59.2,
+      "domestic_n": 150,
+      "domestic_mean_pct": 29.2,
+      "mannwhitney_p": 8.014278024643506e-09
+    },
+    "more_than_0_years_after": {
+      "abroad_n": 74,
+      "abroad_mean_pct": 52.3,
+      "domestic_n": 129,
+      "domestic_mean_pct": 30.4,
+      "mannwhitney_p": 2.264689664650678e-05
+    },
+    "more_than_2_years_after": {
+      "abroad_n": 71,
+      "abroad_mean_pct": 48.0,
+      "domestic_n": 110,
+      "domestic_mean_pct": 30.8,
+      "mannwhitney_p": 0.0005755258434461798
+    }
+  }
+}

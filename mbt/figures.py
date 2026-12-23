@@ -21,6 +21,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
+from .numbers import whole_pct  # noqa: E402
+
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e4e3df"
 BLUES = LinearSegmentedColormap.from_list("blues", ["#f4f8fd", "#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
@@ -76,11 +78,12 @@ def fig1_growth_departments(res: Path, out: Path) -> List[str]:
     last = growth.iloc[-1]
     a.annotate(f"{int(last['cumulative'])}", (last["year"], last["cumulative"]), xytext=(-4, 4),
                textcoords="offset points", ha="right", color=INK2)
+    members = dep["n"].sum()
     dep = dep.iloc[::-1]
     colours = [CULTURE_COLOURS.get(c, MUTED) for c in dep["culture"]]
     b.barh(dep["value"], dep["n"], color=colours, height=0.62)
     for y, (n, pct) in enumerate(zip(dep["n"], dep["pct"])):
-        b.text(n + 1, y, f"{pct:.0f}%", va="center", color=INK2, fontsize=7.5)
+        b.text(n + 1, y, f"{whole_pct(pct, members)}%", va="center", color=INK2, fontsize=7.5)
     b.set_title("B  Department of Appointment")
     b.set_xlabel("Members")
     b.grid(axis="y", visible=False)
@@ -115,7 +118,7 @@ def fig2_network(data, out: Path) -> List[str]:
                            edgecolors=INK, linewidths=1.4, ax=ax,
                            node_size=[60 + 9 * lcc.degree(v) for v in brokers if v in lcc], label="Broker (Top 5% Betweenness)")
     ax.set_axis_off()
-    ax.set_title(f"Largest Component of the Co-Authorship Network ({lcc.number_of_nodes()} of "
+    ax.set_title(f"Largest Component of the Co-Publication Network ({lcc.number_of_nodes()} of "
                  f"{core.number_of_nodes()} Members; Node Size = Degree)")
     ax.legend(loc="lower left", fontsize=7, markerscale=0.6)
     return save(fig, out, "fig2_network_brokers")
@@ -277,7 +280,7 @@ def fig3_university_map(res: Path, out: Path, min_label: int = 5) -> List[str]:
     """University collaboration network on the map of Turkiye.
 
     Nodes: universities (area ~ members, colour = state/foundation), packed around their city;
-    Istanbul's universities form a cluster drawn above the city. Arcs: co-authorship ties between
+    Istanbul's universities form a cluster drawn above the city. Arcs: co-publication ties between
     universities; the disparity backbone (alpha = 0.05) is drawn darker and wider by shared works.
     Only universities with at least ``min_label`` members are named, so no individual is identifiable.
     """
@@ -341,6 +344,15 @@ def fig3_university_map(res: Path, out: Path, min_label: int = 5) -> List[str]:
     order = np.argsort(-unis["members"].to_numpy(), kind="stable")[::-1]          # small nodes on top
     ax.scatter(xy[order, 0], xy[order, 1], s=sizes[order], color=[colours[i] for i in order],
                edgecolor="white", linewidth=0.7, zorder=3)
+    # Like Istanbul, label Antalya as a city, without lowering the university threshold.
+    antalya = (unis["city"] == "Antalya").to_numpy()
+    if antalya.any():
+        centre = disp[antalya, 0].mean()
+        bottom = (disp[antalya, 1] - radii_pt[antalya] * px).min()
+        caption = ax.annotate("Antalya", ax.transData.inverted().transform((centre, bottom)),
+                              xytext=(-1.5, -2.5), textcoords="offset points", ha="left", va="top",
+                              fontsize=7, color=INK2, style="italic", zorder=6)
+        reserved.append(caption.get_window_extent(fig.canvas.get_renderer()).expanded(1.06, 1.2))
     labelled = unis.index[unis["members"] >= min_label]
     items = [(short_university(unis.at[i, "university"]), xy[i][0], xy[i][1], radii_pt[i])
              for i in sorted(labelled, key=lambda i: -unis.at[i, "members"])]
@@ -360,7 +372,7 @@ def fig3_university_map(res: Path, out: Path, min_label: int = 5) -> List[str]:
                  for n in (1, 5, 10)]
     ax.legend(handles=sizes_key, loc="upper right", fontsize=6.6, ncol=3, handletextpad=0.3,
               columnspacing=1.4, borderaxespad=0.3, bbox_to_anchor=(1.0, 0.885))
-    ax.set_title(f"University Collaboration Network ({len(unis)} Universities, {g.number_of_edges()} Ties, "
+    ax.set_title(f"University Co-Publication Network ({len(unis)} Universities, {g.number_of_edges()} Ties, "
                  f"{backbone.number_of_edges()} in the Backbone)")
     return save(fig, out, "fig3_university_map")
 
@@ -405,6 +417,11 @@ def figS2_institution_cities(res: Path, out: Path) -> List[str]:
     top = city.assign(r=radius).nlargest(8, "works")
     place_labels(ax, [(name.replace("İstanbul", "Istanbul"), r.lon, r.lat, r.r) for name, r in top.iterrows()],
                  [(d[0], d[1], rr * px + 1.0) for d, rr in zip(disp, radius)], fontsize=7)
+    # The text also singles out Antalya. Set it just above the coastline.
+    if "Antalya" in city.index and "Antalya" not in top.index:
+        point = city.loc["Antalya"]
+        ax.annotate("Antalya", (point.lon, point.lat), xytext=(radius.at["Antalya"] + 2, 2),
+                    textcoords="offset points", fontsize=7, color=INK, ha="left", va="center", zorder=6)
     ax.set_title(f"Institution Cities on Bioinformatics Works: {len(city)} Cities, "
                  f"{len(pairs)} Backbone Links (α = 0.05)")
     return save(fig, out, "figS2_institution_cities")
@@ -602,7 +619,7 @@ def fig7_culture_subfields(res: Path, out: Path) -> List[str]:
     for i in range(heat.shape[0]):
         for j in range(heat.shape[1]):
             val = heat.values[i, j]
-            ax.text(j, i, f"{val:.0f}", ha="center", va="center", fontsize=6.5,
+            ax.text(j, i, whole_pct(val, size[CULTURES[j]]), ha="center", va="center", fontsize=6.5,
                     color="white" if val >= 30 else INK2)
     ax.grid(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)

@@ -1,0 +1,51 @@
+llm_area,openalex_subfield,members,lift
+Bioimage informatics,Molecular Biology,4,0.99
+Biological databases & Data standards,Genetics,5,1.5
+Biological databases & Data standards,Molecular Biology,24,1.1
+Biological databases & Data standards,Drug Discovery,5,0.93
+Cancer genomics / bioinformatics,Oncology,4,3.21
+Cancer genomics / bioinformatics,Cancer Research,8,2.41
+Cancer genomics / bioinformatics,Molecular Biology,20,0.92
+Cancer genomics / bioinformatics,Drug Discovery,3,0.56
+Comparative genomics,Plant Science,7,5.95
+Comparative genomics,Genetics,7,3.35
+Comparative genomics,Molecular Biology,11,0.8
+Functional genomics,Plant Science,3,2.17
+Functional genomics,Cancer Research,5,2.03
+Functional genomics,Molecular Biology,16,0.99
+Functional genomics,Drug Discovery,3,0.75
+Genome assembly,Molecular Biology,4,1.24
+Immunoinformatics,Molecular Biology,3,0.93
+Metabolomics,Molecular Biology,4,0.99
+Metagenomics & Microbiome analysis,Molecular Biology,3,1.24
+Multi-omics integration,Cancer Research,10,1.66
+Multi-omics integration,Oncology,3,1.33
+Multi-omics integration,Molecular Biology,38,0.96
+Multi-omics integration,Plant Science,3,0.88
+Multi-omics integration,Drug Discovery,7,0.71
+Multi-omics integration,Genetics,4,0.66
+Pharmacogenomics & Drug discovery,Drug Discovery,21,2.76
+Pharmacogenomics & Drug discovery,Immunology,3,2.05
+Pharmacogenomics & Drug discovery,Oncology,3,1.71
+Pharmacogenomics & Drug discovery,Molecular Biology,28,0.91
+Population genetics,"Pediatrics, Perinatology and Child Health",3,7.65
+Population genetics,Genetics,8,3.82
+Population genetics,Molecular Biology,13,0.95
+Precision / translational medicine,Cancer Research,4,3.25
+Precision / translational medicine,Molecular Biology,4,0.5
+Sequence analysis,Plant Science,6,3.21
+Sequence analysis,Genetics,5,1.5
+Sequence analysis,Cancer Research,4,1.2
+Sequence analysis,Molecular Biology,21,0.96
+Sequence analysis,Drug Discovery,4,0.74
+Single-cell genomics,Molecular Biology,3,1.24
+Structural bioinformatics,Infectious Diseases,3,2.95
+Structural bioinformatics,Drug Discovery,17,1.93
+Structural bioinformatics,Molecular Biology,40,1.13
+Structural bioinformatics,Cancer Research,3,0.55
+Systems biology & Network biology,Oncology,4,1.93
+Systems biology & Network biology,Molecular Biology,39,1.07
+Systems biology & Network biology,Cancer Research,5,0.9
+Systems biology & Network biology,Drug Discovery,7,0.78
+Systems biology & Network biology,Genetics,4,0.72
+Transcriptomics,Molecular Biology,8,1.1

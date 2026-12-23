@@ -15,8 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
-from . import (census, dataset, gender, identity, impact, international, layers, linkpred, network, sensitivity, temporal,
-               tools_registry, topics, training, universities)
+from . import (census, dataset, gender, identity, impact, international, layers, linkpred, multiplex, network,
+               oa_areas, robustness, sensitivity, temporal, tools_registry, topics, training, universities)
 
 MODULES: Dict[str, Callable] = {
     "census": census.run,
@@ -30,6 +30,9 @@ MODULES: Dict[str, Callable] = {
     "impact": impact.run,
     "linkpred": linkpred.run,
     "sensitivity": sensitivity.run,
+    "robustness": robustness.run,
+    "multiplex": multiplex.run,
+    "oa_areas": oa_areas.run,
     "gender": gender.run,
     "tools": tools_registry.run,
     "identity": identity.run,

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -18,7 +19,7 @@ MACROS: List[Tuple[str, str, str]] = [
     ("SnapshotLabel", "provenance/label", "s"),
     ("CodeCommit", "provenance/code_commit", "short"),
     ("NMembers", "census/n_catalogue", "d"),
-    ("NRecords", "census/n_records", "d"),
+    ("NRecords", "census/n_records", ",d"),
     ("NUniversities", "census/n_universities", "d"),
     ("NCities", "census/n_cities", "d"),
     ("GiniUniversities", "census/gini_universities", ".2f"),
@@ -173,20 +174,12 @@ OPTIONAL_MACROS: List[Tuple[str, str, str]] = [
     ("ValRecall", "validation/community/recall_in_sample", "pct"),
     ("ValDecided", "validation/community/decided", "d"),
     ("ValKappaCG", "validation/community/pairwise_kappa/claude~grok", ".2f"),
-    ("ValKappaCC", "validation/community/pairwise_kappa/claude~codex", ".2f"),
-    ("ValKappaXG", "validation/community/pairwise_kappa/codex~grok", ".2f"),
     ("ValSubPrecision", "validation/subfields/precision", ".2f"),
     ("ValSubRecall", "validation/subfields/recall", ".2f"),
     ("ValSubFOne", "validation/subfields/f1", ".2f"),
     ("RecAuc", "linkpred/portal_model/test_roc_auc", ".2f"),
     ("RecPrecFifty", "linkpred/portal_model/test_precision_at_50", "pct"),
     ("RecBaseRate", "linkpred/portal_model/test_base_rate", "pct1"),
-    ("LatApiList", "performance/median_ms/api_list_50", "d"),
-    ("LatApiRecord", "performance/median_ms/api_record", "d"),
-    ("LatSuggest", "performance/median_ms/api_suggestions", "d"),
-    ("LatProfile", "performance/median_ms/profile_page", "d"),
-    ("LatCatalogue", "performance/median_ms/catalogue_page", "d"),
-    ("LatCatalogueEn", "performance/median_ms/catalogue_page_english", "d"),
     ("IdMatched", "identity/with_openalex_author", "d"),
     ("IdOrcidBase", "identity/match_methods/orcid", "d"),
     ("IdOrcidApi", "identity/match_methods/orcid_api_strict", "d"),
@@ -195,6 +188,131 @@ OPTIONAL_MACROS: List[Tuple[str, str, str]] = [
     ("IdMedianOverlap", "identity/median_overlap", "pct"),
     ("IdHalfOverlap", "identity/overlap_at_least_half_pct", ".0f"),
     ("IdLow", "identity/low_overlap_members", "d"),
+]
+
+
+# BIB revision (snapshot 2026-12-03 on): written only when the summary has the revision modules ("robustness").
+_ROB, _MB = "robustness/grid_ranges", "robustness/bootstrap/members_minus_10pct"
+_LIFT, _WM, _OV = "layers/temporal_lift", "international/within_member", "sensitivity/identity_overlap_50pct"
+_XM, _XL, _RC = "multiplex/measures", "multiplex/layers", "recall/core_venues"
+REVISION_MACROS: List[Tuple[str, str, str]] = [
+    # Step 167: moved here from MACROS; the Database paper's 2026-11-01 summary has none of them.
+    # BIB revision: the 10% minimum share for every member, without the field exemption
+    ("SensMembersRatioAll", "sensitivity/ratio_10pct_all/members", "d"),
+    ("SensLccRatioAll", "sensitivity/ratio_10pct_all/lcc_share_pct", ".0f"),
+    ("SensBigThreeRatioAll", "sensitivity/ratio_10pct_all/big_three_share_pct", ".0f"),
+    ("SensIsolatesRatioAll", "sensitivity/ratio_10pct_all/isolates_pct", ".0f"),
+    # BIB revision: first, last or sole author of at least one bioinformatics work
+    ("SensMembersLead", "sensitivity/lead_author/members", "d"),
+    ("SensLccLead", "sensitivity/lead_author/lcc_share_pct", ".0f"),
+    ("SensBigThreeLead", "sensitivity/lead_author/big_three_share_pct", ".0f"),
+    ("SensIsolatesLead", "sensitivity/lead_author/isolates_pct", ".0f"),
+    # BIB revision: women's coefficient with the returnee model's controls (rank, career, culture)
+    ("GenderFwciAdj", "gender/adjusted_models/log_mean_fwci/coef", ".2f"),
+    ("GenderFwciAdjLow", "gender/adjusted_models/log_mean_fwci/ci[0]", ".2f"),
+    ("GenderFwciAdjHigh", "gender/adjusted_models/log_mean_fwci/ci[1]", ".2f"),
+    ("GenderFwciAdjP", "gender/adjusted_models/log_mean_fwci/p", ".2f"),
+    ("GenderIntlAdj", "gender/adjusted_models/international_share/coef", "pp"),
+    ("GenderIntlAdjLow", "gender/adjusted_models/international_share/ci[0]", "pp"),
+    ("GenderIntlAdjHigh", "gender/adjusted_models/international_share/ci[1]", "pp"),
+    ("GenderIntlAdjP", "gender/adjusted_models/international_share/p", ".2f"),
+    ("RobConfigs", "robustness/configurations", "d"),
+    ("RobUniAbove", "robustness/grid_homophily/same_university_above_expected", "s"),
+    ("RobRegionAbove", "robustness/grid_homophily/same_region_above_expected", "s"),
+    ("RobCultureAbove", "robustness/grid_homophily/same_culture_above_expected", "s"),
+    ("RobModMin", f"{_ROB}/modularity/min", ".2f"), ("RobModMax", f"{_ROB}/modularity/max", ".2f"),
+    ("RobSigmaMin", f"{_ROB}/small_world_sigma/min", ".1f"), ("RobSigmaMax", f"{_ROB}/small_world_sigma/max", ".1f"),
+    ("RobLccMin", f"{_ROB}/lcc_share_pct/min", ".0f"), ("RobLccMax", f"{_ROB}/lcc_share_pct/max", ".0f"),
+    ("RobUniObsMin", f"{_ROB}/same_university_obs_pct/min", ".0f"),
+    ("RobUniObsMax", f"{_ROB}/same_university_obs_pct/max", ".0f"),
+    ("RobUniExpMax", f"{_ROB}/same_university_exp_pct/max", ".0f"),
+    ("RobTeamMax", "robustness/team_max_authors", "d"), ("RobLastYears", "robustness/last_years", "d"),
+    ("RobBootDraws", "robustness/bootstrap_draws", "d"),
+    ("RobBootLccLow", f"{_MB}/lcc_share_pct[1]", ".0f"), ("RobBootLccHigh", f"{_MB}/lcc_share_pct[2]", ".0f"),
+    ("RobBootModLow", f"{_MB}/modularity[1]", ".2f"), ("RobBootModHigh", f"{_MB}/modularity[2]", ".2f"),
+    ("RobBootUniLow", f"{_MB}/same_university_obs_pct[1]", ".0f"),
+    ("RobBootUniHigh", f"{_MB}/same_university_obs_pct[2]", ".0f"),
+    ("LiftCutoff", f"{_LIFT}/cutoff", "d"), ("LiftMembers", f"{_LIFT}/members_with_topics", "d"),
+    ("LiftPairs", f"{_LIFT}/unconnected_pairs", ",d"), ("LiftNewPairs", f"{_LIFT}/pairs_coauthoring_after", "d"),
+    ("LiftBaseRate", f"{_LIFT}/base_rate_pct", ".2f"), ("LiftAuc", f"{_LIFT}/auc_unconnected_pairs", ".2f"),
+    ("LiftTopOneNew", f"{_LIFT}/tops[0]/new_coauthor_pairs", "d"),
+    ("LiftTopFive", f"{_LIFT}/tops[1]/lift", ".2f"), ("LiftTopTen", f"{_LIFT}/tops[2]/lift", ".2f"),
+    ("LiftTopTenP", f"{_LIFT}/tops[2]/binomial_p", ".2f"),
+    ("LiftTestFirst", f"{_LIFT}/test_years[0]", "d"), ("LiftTestLast", f"{_LIFT}/test_years[1]", "d"),
+    ("WithinMembers", f"{_WM}/members", "d"), ("WithinMinWorks", f"{_WM}/min_works_each", "d"),
+    ("WithinDiff", f"{_WM}/fixed_effects_diff_log1p_fwci", ".2f"),
+    ("WithinLow", f"{_WM}/fixed_effects_ci95[0]", ".2f"), ("WithinHigh", f"{_WM}/fixed_effects_ci95[1]", ".2f"),
+    ("WithinHigherShare", f"{_WM}/members_international_higher_pct", ".0f"),
+    ("WithinTopTenIntl", f"{_WM}/top10_share_pct_within/international", ".0f"),
+    ("WithinTopTenDom", f"{_WM}/top10_share_pct_within/domestic", ".0f"),
+    ("OvMembers", f"{_OV}/members", "d"), ("OvLcc", f"{_OV}/lcc_share_pct", ".0f"),
+    ("OvIsolatesPct", f"{_OV}/isolates_pct", ".0f"), ("OvModularity", f"{_OV}/modularity", ".2f"),
+    ("OvClustering", f"{_OV}/clustering", ".2f"),
+    ("OvSameUniObs", f"{_OV}/same_university_obs_pct", ".0f"), ("OvSameUniExp", f"{_OV}/same_university_exp_pct", ".0f"),
+    ("OvIntlPct", f"{_OV}/international_works_pct", ".0f"),
+    ("XnEdgesCopub", f"{_XM}/copub/edges", "d"), ("XnEdgesExt", f"{_XM}/extended/edges", "d"),
+    ("XnLccCopub", f"{_XM}/copub/lcc_share_pct", ".1f"), ("XnLccExt", f"{_XM}/extended/lcc_share_pct", ".1f"),
+    ("XnModCopub", f"{_XM}/copub/modularity", ".2f"), ("XnModExt", f"{_XM}/extended/modularity", ".2f"),
+    ("XnClustCopub", f"{_XM}/copub/clustering", ".2f"), ("XnClustExt", f"{_XM}/extended/clustering", ".2f"),
+    ("XnSigmaCopub", f"{_XM}/copub/small_world_sigma", ".1f"), ("XnSigmaExt", f"{_XM}/extended/small_world_sigma", ".1f"),
+    ("XnProjectEdges", f"{_XL}/project/edges", "d"), ("XnProjectAlso", f"{_XL}/project/also_copub_pct", ".0f"),
+    ("XnAdvisorEdges", f"{_XL}/advisor/edges", "d"), ("XnAdvisorAlso", f"{_XL}/advisor/also_copub_pct", ".0f"),
+    ("XnCoadvisorEdges", f"{_XL}/coadvisor/edges", "d"), ("XnCoadvisorAlso", f"{_XL}/coadvisor/also_copub_pct", ".0f"),
+    ("XnFundingEdges", f"{_XL}/funding/edges", "d"), ("XnFundingAlso", f"{_XL}/funding/also_copub_pct", ".0f"),
+    ("XnAwardsShared", "multiplex/funding/awards_shared", "d"),
+    ("XnAwardsNotSpecific", "multiplex/funding/awards_left_out_not_specific", "d"),
+    ("XnAwardMaxOutputs", "multiplex/funding/max_award_outputs", "d"),
+    ("XnAwardMaxMembers", "multiplex/funding/max_award_members", "d"),
+    ("XnFundingEdgesAll", "multiplex/funding/edges_without_specificity_rule", "d"),
+    ("XnIsolates", "multiplex/copub_isolates", "d"), ("XnIsolatesTied", "multiplex/copub_isolates_tied_in_extended", "d"),
+    ("OaTopics", "oa_areas/mapping/topics", "d"), ("OaTopicsWithArea", "oa_areas/mapping/topics_with_area", "d"),
+    ("OaNativeMembers", "oa_areas/native/labelled_members", "d"),
+    ("OaMappedMembers", "oa_areas/mapped/labelled_members", "d"),
+    ("OaShareArea", "oa_areas/mapped_vs_llm/members_sharing_an_area_pct", ".0f"),
+    ("OaBoth", "oa_areas/mapped_vs_llm/members_labelled_by_both", "d"),
+    ("OaPrecision", "oa_areas/mapped_vs_llm/precision_vs_llm", ".2f"),
+    ("OaRecall", "oa_areas/mapped_vs_llm/recall_vs_llm", ".2f"),
+    ("OaSpearman", "oa_areas/mapped_vs_llm/spearman_members_per_area", ".2f"),
+    ("OaSpearmanCulture", "oa_areas/mapped_vs_llm/spearman_culture_profiles", ".2f"),
+    ("OaLlmJaccard", "oa_areas/llm/coauthor_overlap/mean_jaccard", ".2f"),
+    ("OaLlmNull", "oa_areas/llm/coauthor_overlap/null_mean", ".2f"),
+    ("OaNativeJaccard", "oa_areas/native/coauthor_overlap/mean_jaccard", ".2f"),
+    ("OaNativeNull", "oa_areas/native/coauthor_overlap/null_mean", ".2f"),
+    ("OaMappedJaccard", "oa_areas/mapped/coauthor_overlap/mean_jaccard", ".2f"),
+    ("OaMappedNull", "oa_areas/mapped/coauthor_overlap/null_mean", ".2f"),
+    ("RcVenues", f"{_RC}/venues", "d"), ("RcFirstYear", f"{_RC}/years[0]", "d"), ("RcLastYear", f"{_RC}/years[1]", "d"),
+    ("RcMinWorks", f"{_RC}/min_works", "d"), ("RcTrWorks", f"{_RC}/works_with_tr_affiliation", "d"),
+    ("RcAcademics", f"{_RC}/all/academics", "d"), ("RcCatalogue", f"{_RC}/all/catalogue", "d"),
+    ("RcRecallCat", f"{_RC}/all/recall_catalogue_pct", ".0f"), ("RcRecallRec", f"{_RC}/all/recall_recorded_pct", ".0f"),
+    ("RcUnlinked", f"{_RC}/unlinked_tr_authors_min_works", "d"),
+    ("RcNameAcademics", f"{_RC}/with_name_links/all/academics", "d"),
+    ("RcNameRecallCat", f"{_RC}/with_name_links/all/recall_catalogue_pct", ".0f"),
+    ("RsgPeople", "recall/rsg/people", "d"), ("RsgAcademics", "recall/rsg/academics", "d"),
+    ("RsgCatalogue", "recall/rsg/catalogue", "d"),
+    ("RsgOutside", "recall/rsg/recorded_not_catalogue", "d"),
+    ("RsgNoMatch", "recall/rsg/not_recorded", "d"),
+    ("RsgUnresolved", "recall/rsg/not_a_yok_academic_or_unresolved", "d"),
+    ("RsgRecallCat", "recall/rsg/recall_catalogue_pct", ".0f"), ("RsgRecallRec", "recall/rsg/recall_recorded_pct", ".0f"),
+]
+
+# Written only when the value exists: labellers or result parts added later (Codex, the human panel, the
+# non-match reasons). The text uses such a macro only once it exists, so LaTeX stops on a missing one.
+_VC, _NM = "validation/community", "nonmatch"
+CONDITIONAL_MACROS: List[Tuple[str, str, str]] = [
+    # Sample size belongs to the task design. Agreement still requires two annotators.
+    ("AuditIdentityItems", "panel/identity/items", "d"),
+    # The first author's identity labels while no second annotator has finished (the consensus is then that one
+    # annotator's label). Replace them by the Panel* macros once two annotators have finished.
+    ("AuditIdentityCorrect", "panel/identity/consensus/correct", "d"),
+    ("AuditIdentityMixed", "panel/identity/consensus/mixed", "d"),
+    ("AuditIdentityWrong", "panel/identity/consensus/wrong", "d"),
+    # The Database paper's portal timings and identity hand check (repository-only files of its snapshot).
+    ("LatApiList", "performance/median_ms/api_list_50", "d"),
+    ("LatApiRecord", "performance/median_ms/api_record", "d"),
+    ("LatSuggest", "performance/median_ms/api_suggestions", "d"),
+    ("LatProfile", "performance/median_ms/profile_page", "d"),
+    ("LatCatalogue", "performance/median_ms/catalogue_page", "d"),
+    ("LatCatalogueEn", "performance/median_ms/catalogue_page_english", "d"),
     ("IdCheckSampled", "hand_check/sampled", "d"),
     ("IdCheckCorrect", "hand_check/correct", "d"),
     ("IdCheckWrong", "hand_check/wrong", "d"),
@@ -204,7 +322,130 @@ OPTIONAL_MACROS: List[Tuple[str, str, str]] = [
     ("IdCheckHigh", "hand_check/ci95_high", ".2f"),
     ("IdCheckMixed", "hand_check/mixed_records", "d"),
     ("IdCheckMixedPct", "hand_check/mixed_records_pct", ".0f"),
+    ("ValKappaCC", f"{_VC}/pairwise_kappa/claude~codex", ".2f"),
+    ("ValKappaXG", f"{_VC}/pairwise_kappa/codex~grok", ".2f"),
+    ("ValSubSamples", "validation/subfields/samples", "d"),
+    ("ValSamples", f"{_VC}/samples", "d"),
+    ("ValStrataCatalogue", f"{_VC}/strata/catalogue", "d"),
+    ("ValStrataNear", f"{_VC}/strata/near_miss", "d"),
+    ("ValStrataRandom", f"{_VC}/strata/random_outside", "d"),
+    ("ValTP", f"{_VC}/tp", "d"), ("ValFP", f"{_VC}/fp", "d"), ("ValFN", f"{_VC}/fn", "d"), ("ValTN", f"{_VC}/tn", "d"),
+    ("ValSplit", f"{_VC}/disagreement/split_pct", ".0f"),
+    ("ValSplitCatalogue", f"{_VC}/disagreement/split_by/stratum/catalogue/pct", ".0f"),
+    ("ValSplitNear", f"{_VC}/disagreement/split_by/stratum/near_miss/pct", ".0f"),
+    ("ValSplitRandom", f"{_VC}/disagreement/split_by/stratum/random_outside/pct", ".0f"),
+    ("ValDecidedNear", f"{_VC}/by_stratum/near_miss/decided", "d"),
+    ("ValDecidedCatalogue", f"{_VC}/by_stratum/catalogue/decided", "d"),
+    ("ValYesNear", f"{_VC}/by_stratum/near_miss/yes_pct", ".0f"),
+    ("ValDecidedRandom", f"{_VC}/by_stratum/random_outside/decided", "d"),
+    ("ValYesRandom", f"{_VC}/by_stratum/random_outside/yes_pct", ".0f"),
+    ("NmMembers", f"{_NM}/members", "d"), ("NmWorks", f"{_NM}/works", "d"),
+    ("NmFound", f"{_NM}/found_in_openalex_pct", ".0f"),
+    ("NmRuleType", f"{_NM}/rule_reason_pct/type_not_covered", ".0f"),
+    ("NmRuleOtherAuthor", f"{_NM}/rule_reason_pct/oa_other_author", ".0f"),
+    ("NmRuleSame", f"{_NM}/rule_reason_pct/title_mismatch_same", ".0f"),
+    ("NmRuleMissing", f"{_NM}/rule_reason_pct/oa_author_missing", ".0f"),
+    ("NmRuleRecord", f"{_NM}/rule_reason_pct/yok_record_error", ".0f"),
+    ("NmRuleNational", f"{_NM}/rule_reason_pct/national_not_in_oa", ".0f"),
+    ("NmAgreeClaude", f"{_NM}/rule_vs_labeller_agreement_pct/claude", ".0f"),
+    ("NmAgreeGrok", f"{_NM}/rule_vs_labeller_agreement_pct/grok", ".0f"),
+    ("NmLabelledGrok", f"{_NM}/labelled/grok", "d"),
+    ("NmPairItemsCG", f"{_NM}/pairwise/claude~grok/items", "d"),
+    ("NmAgreeCodex", f"{_NM}/rule_vs_labeller_agreement_pct/codex", ".0f"),
+    ("NmCodexOther", f"{_NM}/label_shares_pct/codex/other", ".0f"),
+    ("NmPairCG", f"{_NM}/pairwise/claude~grok/agreement_pct", ".0f"),
+    ("NmKappaCG", f"{_NM}/pairwise/claude~grok/kappa", ".2f"),
 ]
+
+
+def conditional(summary: Dict[str, Any], exact: Optional[Dict[str, float]] = None) -> List[Tuple[str, str]]:
+    """(macro, value) for the conditional macros whose value exists; ``exact``: shares recomputed from counts."""
+    out = []
+    for name, path, spec in CONDITIONAL_MACROS:
+        try:
+            value = get(summary, path)
+        except (KeyError, IndexError, TypeError):
+            continue
+        if value is not None:
+            out.append((name, half_up(exact[name]) if exact and name in exact and spec == ".0f"
+                        else fmt(value, spec)))
+    for name, value in summary.get("hibit", {}).get("macros", {}).items():      # national YOK records of HIBIT
+        if not (name.startswith("Hb") and name.isascii() and name.isalpha()
+                and type(value) in (int, float) and 0 <= value < float("inf")):
+            raise ValueError("Invalid HIBIT aggregate")
+        out.append((name, str(value)))
+    return out
+
+
+# The human panel (BIB revision, editor's comments 1-3; results/<label>/panel/panel.json from mbt.panel):
+# (macro, task, path inside the task, format). A task's macros are written only once at least two annotators
+# finished half of it, and each only when its value exists, so the text cannot cite a panel figure too early.
+PANEL_MIN_ANNOTATORS = 2
+PANEL_MACROS: List[Tuple[str, str, str, str]] = [
+    ("PanelBioAnnotators", "bio", "annotators", "d"), ("PanelBioItems", "bio", "items_all_labelled", "d"),
+    ("PanelBioAgree", "bio", "mean_pairwise_agreement_pct", ".0f"),
+    ("PanelBioKappa", "bio", "mean_pairwise_kappa", ".2f"), ("PanelBioFleiss", "bio", "fleiss_kappa", ".2f"),
+    ("PanelBioGwet", "bio", "mean_pairwise_ac1", ".2f"), ("PanelBioLlmGwet", "bio", "vs_llm_majority/ac1", ".2f"),
+    ("PanelBioDecided", "bio", "decided", "d"), ("PanelBioPrecision", "bio", "catalogue_precision_pct", ".0f"),
+    ("PanelBioSplit", "bio", "undecided", "d"),
+    ("PanelBioPrecisionLow", "bio", "catalogue_precision_bounds_pct/split_as_no", ".0f"),
+    ("PanelBioPrecisionHigh", "bio", "catalogue_precision_bounds_pct/split_as_yes", ".0f"),
+    ("PanelBioLlmItems", "bio", "vs_llm_majority/items", "d"),
+    ("PanelBioLlmAgree", "bio", "vs_llm_majority/agreement_pct", ".0f"),
+    ("PanelBioLlmKappa", "bio", "vs_llm_majority/kappa", ".2f"),
+    ("PanelAreaAnnotators", "areas", "annotators", "d"), ("PanelAreaItems", "areas", "items_all_labelled", "d"),
+    ("PanelAreaJaccard", "areas", "mean_pairwise_jaccard", ".2f"),
+    ("PanelAreaKappa", "areas", "mean_pairwise_area_kappa", ".2f"),
+    ("PanelAreaPerMember", "areas", "consensus_areas_per_member", ".1f"),
+    ("PanelAreaModelP", "areas", "model_vs_consensus/precision", ".2f"),
+    ("PanelAreaModelR", "areas", "model_vs_consensus/recall", ".2f"),
+    ("PanelAreaModelF", "areas", "model_vs_consensus/f1", ".2f"),
+    ("PanelAreaModelJaccard", "areas", "model_vs_consensus/mean_jaccard", ".2f"),
+    ("PanelAreaCommon", "areas", "common_area_items", "d"), ("PanelAreaSame", "areas", "same_areas_items", "d"),
+    ("PanelAreaModelFLow", "areas", "model_vs_annotator_f1/min", ".2f"),
+    ("PanelAreaModelFHigh", "areas", "model_vs_annotator_f1/max", ".2f"),
+    ("PanelAreaModelAny", "areas", "model_labels_chosen_pct/any", ".0f"),
+    ("PanelAreaModelAll", "areas", "model_labels_chosen_pct/all", ".0f"),
+    ("PanelIdAnnotators", "identity", "annotators", "d"), ("PanelIdItems", "identity", "items_all_labelled", "d"),
+    ("PanelIdAgree", "identity", "mean_pairwise_agreement_pct", ".0f"),
+    ("PanelIdKappa", "identity", "mean_pairwise_kappa", ".2f"), ("PanelIdFleiss", "identity", "fleiss_kappa", ".2f"),
+    ("PanelIdGwet", "identity", "mean_pairwise_ac1", ".2f"),
+    ("PanelIdDecided", "identity", "decided", "d"), ("PanelIdCorrect", "identity", "consensus_correct_pct", ".0f"),
+    ("PanelIdWrong", "identity", "consensus/wrong", "d"), ("PanelIdMixed", "identity", "consensus/mixed", "d"),
+    ("PanelNmAnnotators", "nonmatch", "annotators", "d"), ("PanelNmWorks", "nonmatch", "items_all_labelled", "d"),
+    ("PanelNmAgree", "nonmatch", "mean_pairwise_agreement_pct", ".0f"),
+    ("PanelNmKappa", "nonmatch", "mean_pairwise_kappa", ".2f"), ("PanelNmFleiss", "nonmatch", "fleiss_kappa", ".2f"),
+    ("PanelNmGwet", "nonmatch", "mean_pairwise_ac1", ".2f"),
+    ("PanelNmDecided", "nonmatch", "decided", "d"),
+    ("PanelNmNational", "nonmatch", "consensus_reason_pct/national_not_in_oa", ".0f"),
+    ("PanelNmOtherAuthor", "nonmatch", "consensus_reason_pct/oa_other_author", ".0f"),
+    ("PanelNmMissing", "nonmatch", "consensus_reason_pct/oa_author_missing", ".0f"),
+    ("PanelNmType", "nonmatch", "consensus_reason_pct/type_not_covered", ".0f"),
+    ("PanelNmRecord", "nonmatch", "consensus_reason_pct/yok_record_error", ".0f"),
+    ("PanelNmSame", "nonmatch", "consensus_reason_pct/title_mismatch_same", ".0f"),
+    ("PanelNmOther", "nonmatch", "consensus_reason_pct/other", ".0f"),
+    ("PanelNmClaude", "nonmatch", "models_vs_consensus/claude/agreement_pct", ".0f"),
+    ("PanelNmCodex", "nonmatch", "models_vs_consensus/codex/agreement_pct", ".0f"),
+    ("PanelNmGrok", "nonmatch", "models_vs_consensus/grok/agreement_pct", ".0f"),
+    ("PanelNmModelMajority", "nonmatch", "model_majority_vs_consensus/agreement_pct", ".0f"),
+    ("PanelNmCompared", "nonmatch", "model_majority_vs_consensus/items", "d"),
+]
+
+
+def panel(summary: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """(macro, value) for the human panel's tasks that at least two annotators finished."""
+    out = []
+    for name, task, path, spec in PANEL_MACROS:
+        part = (summary.get("panel") or {}).get(task) or {}
+        if (part.get("annotators") or 0) < PANEL_MIN_ANNOTATORS:
+            continue
+        try:
+            value = get(part, path)
+        except (KeyError, IndexError, TypeError):
+            continue
+        if value is not None:
+            out.append((name, fmt(value, spec)))
+    return out
 
 
 # Macros read from result CSVs: (macro, csv path, key column, key value, value column, format).
@@ -235,6 +476,8 @@ CSV_MACROS: List[Tuple[str, str, str, str, str, str]] = [
     ("RetBetweennessP", "training/returnees.csv", "indicator", "betweenness", "mannwhitney_p", ".3f"),
     ("RetFwciP", "training/returnees.csv", "indicator", "log_mean_fwci", "mannwhitney_p", ".3f"),
     ("CultureOther", "census/culture.csv", "value", "Other", "pct", ".0f"),
+    ("CultureOtherN", "census/culture.csv", "value", "Other", "n", ".0f"),
+    ("PhdDomesticShare", "census/phd_origin.csv", "value", "T\u00fcrkiye", "pct", ".0f"),
 ]
 
 # Step 58: analyses added from the professor's plan (core-periphery, rising stars, selection).
@@ -495,7 +738,13 @@ def derived_values(results: Path) -> Dict[str, Any]:
     hubs = sorted((u for u in g if int(unis[u]["members"]) >= 5),
                   key=lambda u: (-g.degree(u), -int(unis[u]["members"]), u))
     for tag, u in zip(("One", "Two", "Three"), hubs):
-        v["UniHub" + tag], v["UniHub" + tag + "Deg"] = uni_en(u), g.degree(u)
+        v["UniHub" + tag], v["UniHub" + tag + "Deg"] = uni_en(u), str(g.degree(u))
+    if len(hubs) > 3:   # Step 167: universities level with the third are named with it ("14 each")
+        third = [u for u in hubs[2:] if g.degree(u) == g.degree(hubs[2])]
+        if len(third) > 1:
+            names = [uni_en(u) for u in third]
+            v["UniHubThree"] = ", ".join(names[:-1]) + " and " + names[-1]
+            v["UniHubThreeDeg"] = f"{g.degree(hubs[2])} each"
 
     by_year = _rows(results, "international/by_year.csv")
     for tag, lo, hi in (("Early", 2011, 2015), ("Late", 2021, 2025)):
@@ -551,8 +800,8 @@ DERIVED_MACROS: List[Tuple[str, str]] = [
     ("RcaHighList", "s"), ("RcaLowList", "s"), ("RcaLowValue", ".2f"), ("RcaWorldTopList", "s"),
     ("UniBackboneNodes", "d"), ("UniBackboneCities", "d"), ("UniBackboneIstanbul", "d"),
     ("UniBackboneSameCity", "d"), ("UniBackboneWeight", ".0f"), ("UniLinked", "d"),
-    ("UniHubOne", "s"), ("UniHubOneDeg", "d"), ("UniHubTwo", "s"), ("UniHubTwoDeg", "d"),
-    ("UniHubThree", "s"), ("UniHubThreeDeg", "d"),
+    ("UniHubOne", "s"), ("UniHubOneDeg", "s"), ("UniHubTwo", "s"), ("UniHubTwoDeg", "s"),
+    ("UniHubThree", "s"), ("UniHubThreeDeg", "s"),
     ("OaShareEarly", ".0f"), ("OaShareLate", ".0f"),
     ("StructPre", ".1f"), ("StructPost", ".1f"), ("StructPreWorks", "d"), ("StructPostWorks", "d"),
     ("StructBroadPre", ".1f"), ("StructBroadPost", ".1f"),
@@ -585,6 +834,104 @@ def get(summary: Dict[str, Any], path: str) -> Any:
     return node
 
 
+def half_up(value: Any) -> str:
+    """A whole percent with halves rounded up (Python's format rounds 32.5 to 32 but 37.5 to 38)."""
+    return str(Decimal(repr(float(value))).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def whole_pct(pct: Any, n: Any) -> str:
+    """A one-decimal share of ``n`` items as a whole percent, rounded once from the count it stands for (Step 168,
+    figure labels: 28.5% of 256 is 73/256 = 28.52% and prints 29). Below 1,000 items one count per tenth of a
+    percent at most, so the count is certain; otherwise, or when no count fits, the stored share is rounded."""
+    value = float(pct)
+    try:
+        if 0 < float(n) < 1000:
+            exact = 100.0 * round(value * float(n) / 100.0) / float(n)
+            value = exact if round(exact, 1) == round(value, 1) else value
+    except (TypeError, ValueError):
+        pass
+    return half_up(value)
+
+
+def _consistent(exact: float, stored: Any) -> Optional[float]:
+    """``exact`` when it rounds to the stored one-decimal value, else None (then the stored value is used)."""
+    try:
+        return exact if round(exact, 1) == round(float(stored), 1) else None
+    except (TypeError, ValueError):
+        return None
+
+
+NM_RULE = {"NmRuleType": "type_not_covered", "NmRuleOtherAuthor": "oa_other_author",
+           "NmRuleSame": "title_mismatch_same", "NmRuleMissing": "oa_author_missing",
+           "NmRuleRecord": "yok_record_error", "NmRuleNational": "national_not_in_oa"}
+
+CULT_AREAS = (("Struct", "Structural bioinformatics"), ("Cancer", "Cancer genomics / bioinformatics"),
+              ("Comp", "Comparative genomics"), ("Omics", "Multi-omics integration"))
+
+
+def exact_shares(summary: Dict[str, Any], results: Optional[Path]) -> Dict[str, float]:
+    """Whole-percent macros recomputed from counts (Step 167). The result files keep one decimal, so 48/88 = 54.55
+    was stored as 54.5 and printed 54; recomputed, it prints 55. A recomputed share is used only when it agrees with
+    the stored one-decimal value; the other macros keep the stored value."""
+    out: Dict[str, float] = {}
+
+    def put(name: str, part: Any, whole: Any, stored: Any) -> None:
+        try:
+            value = _consistent(_pct(float(part), float(whole)), stored)
+        except (TypeError, ValueError):
+            return
+        if value is not None:
+            out[name] = value
+
+    tr = summary.get("training") or {}
+    put("PhdUsShare", (tr.get("phd_abroad_countries") or {}).get("US"), tr.get("phd_abroad"),
+        tr.get("phd_abroad_us_share_pct"))
+    # Step 168: the rule's reasons are shares of the works it decided, which are all the works once every work
+    # was looked up in OpenAlex (2026-12-03: 844 of 844). The counts follow from the one-decimal shares (below
+    # 1,000 works one count per tenth of a percent); they must reproduce every share and add up to the works:
+    # 190/844 = 22.51% prints 23.
+    nm = summary.get("nonmatch") or {}
+    shares, works = nm.get("rule_reason_pct") or {}, nm.get("works")
+    try:
+        counts = {k: round(float(v) * works / 100.0) for k, v in shares.items()} if works and works < 1000 else {}
+    except (TypeError, ValueError):
+        counts = {}
+    if counts and sum(counts.values()) == works and all(
+            round(100.0 * counts[k] / works, 1) == round(float(v), 1) for k, v in shares.items()):
+        for name, key in NM_RULE.items():
+            if key in counts:
+                put(name, counts[key], works, shares[key])
+    if results is None:
+        return out
+
+    def rows(rel: str) -> List[Dict[str, str]]:
+        return _rows(results, rel) if (results / rel).exists() else []
+
+    for r in rows("gender/by_rank.csv"):
+        if r.get("rank") == "Professor":
+            put("FemaleProfessor", r["female"], float(r["female"]) + float(r["male"]), r["female_pct"])
+    rank = rows("census/rank.csv")
+    for r in rank:
+        if r["value"] == "Assistant professor":
+            put("RankAssistant", r["n"], sum(float(x["n"]) for x in rank), r["pct"])
+    labelled = (summary.get("topics") or {}).get("labelled_members")
+    for r in rows("topics/areas.csv"):
+        if r["area"] == "Multi-omics integration" and labelled:
+            put("AreaMultiOmics", r["members"], labelled, r["pct_of_labelled"])
+    culture_n = {r["value"]: float(r["n"]) for r in rows("census/culture.csv")}
+    if labelled and labelled == sum(culture_n.values()):   # every member labelled: shares of each culture's members
+        prof = {r["area"]: r for r in rows("topics/culture_area_profiles.csv")}
+        for tag, area in CULT_AREAS:
+            for suffix, col in (("Comp", "Computational"), ("Life", "Life sciences & medicine"), ("Hybrid", "Hybrid")):
+                if area in prof and culture_n.get(col):
+                    n = culture_n[col]
+                    put("Cult" + tag + suffix, round(float(prof[area][col]) * n / 100.0), n, prof[area][col])
+    return out
+
+
+EXACT_DERIVED = ("ProfShareMolBio", "ProfShareCS", "ProfShareBioeng", "ProfShareMed")   # shares of counts
+
+
 def fmt(value: Any, spec: str) -> str:
     if spec == "s":
         return str(value)
@@ -606,25 +953,42 @@ EXTRA_RESULTS: Tuple[Tuple[str, str], ...] = (
     ("validation", "validation/scores.json"),
     ("performance", "portal/performance.json"),
     ("hand_check", "identity/hand_check.json"),   # the identity hand check (advisor 2026-11-11)
+    ("hibit", "recall/hibit.json"),                # BIB revision: HIBIT contributions in national YOK records
+    ("recall", "recall/recall_tr.json"),           # BIB revision: recall against the core venues and the RSG guide
+    ("nonmatch", "nonmatch/summary.json"),         # BIB revision: why YOK works have no OpenAlex counterpart
+    ("panel", "panel/panel.json"),                 # BIB revision: the human panel (mbt.panel)
 )
 
 
 def render(summary: Dict[str, Any], results: Optional[Path] = None) -> str:
     lines = [f"% Generated by mbt.numbers from summary.json ({summary['provenance']['label']}). Do not edit."]
+    exact = exact_shares(summary, results)
+
+    def show(name: str, value: Any, spec: str) -> str:
+        if spec == ".0f" and name in exact:
+            return half_up(exact[name])
+        return fmt(value, spec)
+
     for name, path, spec in MACROS:
-        lines.append(f"\\newcommand{{\\{name}}}{{{fmt(get(summary, path), spec)}}}")
+        lines.append(f"\\newcommand{{\\{name}}}{{{show(name, get(summary, path), spec)}}}")
     for name, path, spec in OPTIONAL_MACROS:
         try:
             value = fmt(get(summary, path), spec)
         except (KeyError, IndexError, TypeError):
             value = "??"
         lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
+    for name, value in conditional(summary, exact) + panel(summary):
+        lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
+    if "robustness" in summary:
+        for name, path, spec in REVISION_MACROS:
+            lines.append(f"\\newcommand{{\\{name}}}{{{fmt(get(summary, path), spec)}}}")
     if results is not None:
         for name, rel, key_col, key, col, spec in CSV_MACROS:
-            lines.append("\\newcommand{\\" + name + "}{" + fmt(csv_value(results, rel, key_col, key, col), spec) + "}")
+            lines.append("\\newcommand{\\" + name + "}{" + show(name, csv_value(results, rel, key_col, key, col), spec) + "}")
         values = derived_values(results)
         for name, spec in DERIVED_MACROS:
-            lines.append("\\newcommand{\\" + name + "}{" + fmt(values[name], spec) + "}")
+            value = half_up(values[name]) if name in EXACT_DERIVED and spec == ".0f" else show(name, values[name], spec)
+            lines.append("\\newcommand{\\" + name + "}{" + value + "}")
     return "\n".join(lines) + "\n"
 
 
@@ -639,7 +1003,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         if extra.exists():
             summary[key] = json.loads(extra.read_text(encoding="utf-8"))
     args.out.write_text(render(summary, args.results), encoding="utf-8", newline="\n")
-    print(f"{len(MACROS) + len(OPTIONAL_MACROS) + len(CSV_MACROS) + len(DERIVED_MACROS)} macros -> {args.out}")
+    revision = len(REVISION_MACROS) if "robustness" in summary else 0
+    total = len(MACROS) + len(OPTIONAL_MACROS) + len(conditional(summary)) + len(panel(summary)) + revision + len(CSV_MACROS) + len(DERIVED_MACROS)
+    print(f"{total} macros -> {args.out}")
     return 0
 
 

@@ -35,6 +35,10 @@ def test_bridging_and_same_attribute_share():
     for v in g:
         g.nodes[v]["u"] = "a" if v < 3 else "b"
     assert network.expected_same(g, "u")[0] == 1.0
+    h = nx.Graph([(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 1)])        # 7 ties, one within a group
+    nx.set_node_attributes(h, {1: "a", 2: "a", 3: "b", 4: "c", 5: "d", 6: "e", 7: "f"}, "u")
+    obs, exp = network.expected_same(h, "u")
+    assert obs == 1 / 7 and abs(exp - 9 / 49) < 1e-12                            # shares are not rounded here
 
 
 def test_run_on_synthetic(synthetic, tmp_path):

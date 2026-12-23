@@ -1,0 +1,39 @@
+{
+  "features": [
+    "neg_path_length",
+    "jaccard",
+    "subfield_jaccard",
+    "same_university"
+  ],
+  "mean": [
+    -6.898052,
+    0.002308,
+    0.115653,
+    0.014557
+  ],
+  "scale": [
+    0.600715,
+    0.035936,
+    0.183364,
+    0.119773
+  ],
+  "coef": [
+    0.04968,
+    0.166623,
+    0.640196,
+    0.411012
+  ],
+  "intercept": -0.584181,
+  "path_cap": 7,
+  "train_cutoffs": [
+    2011,
+    2014,
+    2017
+  ],
+  "horizon_years": 3,
+  "test_cutoff": 2020,
+  "test_roc_auc": 0.806,
+  "test_average_precision": 0.0794,
+  "test_precision_at_50": 0.26,
+  "test_base_rate": 0.004
+}

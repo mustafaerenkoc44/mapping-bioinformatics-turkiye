@@ -1,0 +1,31 @@
+{
+  "members": 256,
+  "with_openalex_author": 246,
+  "with_orcid": 255,
+  "match_methods": {
+    "orcid": 234,
+    "orcid_api_strict": 12,
+    "none": 10
+  },
+  "members_with_min_yok_works": 240,
+  "median_overlap": 0.609,
+  "overlap_at_least_half_pct": 68.8,
+  "low_overlap_members": 6,
+  "thresholds": {
+    "min_yok_works": 5,
+    "low_overlap": 0.2
+  },
+  "matched_vs_unmatched": {
+    "matched": 246,
+    "unmatched": 10,
+    "median_score_matched": 330.0,
+    "median_score_unmatched": 270.0,
+    "score_mannwhitney_p": 0.1124,
+    "professor_matched_pct": 35.0,
+    "professor_unmatched_pct": 20.0,
+    "computational_matched_pct": 43.9,
+    "computational_unmatched_pct": 30.0,
+    "state_matched_pct": 76.4,
+    "state_unmatched_pct": 70.0
+  }
+}

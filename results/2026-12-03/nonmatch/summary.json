@@ -1,0 +1,122 @@
+{
+  "works": 844,
+  "members": 30,
+  "found_in_openalex_pct": 47.6,
+  "found_by": {
+    "not_found": 442,
+    "title": 348,
+    "doi": 54
+  },
+  "labellers": [
+    "claude",
+    "codex",
+    "grok"
+  ],
+  "labelled": {
+    "claude": 844,
+    "codex": 844,
+    "grok": 687
+  },
+  "annotators": 3,
+  "items_all_labelled": 687,
+  "pairwise": {
+    "claude~codex": {
+      "items": 844,
+      "agreement_pct": 89.8,
+      "kappa": 0.857
+    },
+    "claude~grok": {
+      "items": 687,
+      "agreement_pct": 98.0,
+      "kappa": 0.97
+    },
+    "codex~grok": {
+      "items": 687,
+      "agreement_pct": 92.0,
+      "kappa": 0.885
+    }
+  },
+  "fleiss_kappa": 0.915,
+  "label_shares_pct": {
+    "claude": {
+      "national_not_in_oa": 2.1,
+      "oa_other_author": 22.5,
+      "oa_author_missing": 9.7,
+      "type_not_covered": 47.2,
+      "yok_record_error": 2.6,
+      "title_mismatch_same": 15.9,
+      "other": 0.0
+    },
+    "codex": {
+      "national_not_in_oa": 2.8,
+      "oa_other_author": 22.7,
+      "oa_author_missing": 9.5,
+      "type_not_covered": 45.7,
+      "yok_record_error": 3.8,
+      "title_mismatch_same": 7.5,
+      "other": 7.9
+    },
+    "grok": {
+      "national_not_in_oa": 1.9,
+      "oa_other_author": 23.3,
+      "oa_author_missing": 9.3,
+      "type_not_covered": 47.9,
+      "yok_record_error": 3.5,
+      "title_mismatch_same": 14.0,
+      "other": 0.1
+    }
+  },
+  "consensus": {
+    "type_not_covered": 335,
+    "oa_other_author": 160,
+    "title_mismatch_same": 95,
+    "national_not_in_oa": 13,
+    "yok_record_error": 21,
+    "oa_author_missing": 62,
+    "other": 1
+  },
+  "majority_reason_pct": {
+    "type_not_covered": 48.8,
+    "oa_other_author": 23.3,
+    "title_mismatch_same": 13.8,
+    "oa_author_missing": 9.0,
+    "yok_record_error": 3.1,
+    "national_not_in_oa": 1.9,
+    "other": 0.1
+  },
+  "majority_reason_by_yok_type": {
+    "article": {
+      "oa_other_author": 46,
+      "oa_author_missing": 35,
+      "title_mismatch_same": 17,
+      "national_not_in_oa": 13,
+      "yok_record_error": 4,
+      "type_not_covered": 1
+    },
+    "proceedings": {
+      "type_not_covered": 334,
+      "oa_other_author": 114,
+      "title_mismatch_same": 78,
+      "oa_author_missing": 27,
+      "yok_record_error": 17,
+      "other": 1
+    }
+  },
+  "rule_reason_pct": {
+    "type_not_covered": 45.9,
+    "oa_other_author": 22.5,
+    "title_mismatch_same": 15.5,
+    "oa_author_missing": 10.4,
+    "yok_record_error": 3.1,
+    "national_not_in_oa": 2.6
+  },
+  "rule_vs_majority": {
+    "works": 687,
+    "agreement_pct": 97.7
+  },
+  "rule_vs_labeller_agreement_pct": {
+    "claude": 97.4,
+    "codex": 88.2,
+    "grok": 97.5
+  }
+}

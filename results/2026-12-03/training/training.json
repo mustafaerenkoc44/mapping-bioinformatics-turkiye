@@ -1,0 +1,63 @@
+{
+  "phd_abroad": 88,
+  "phd_abroad_countries": {
+    "US": 48,
+    "GB": 12,
+    "DE": 11,
+    "NL": 3,
+    "CA": 2,
+    "IE": 2,
+    "CH": 2,
+    "IR": 2,
+    "NZ": 1,
+    "GR": 1,
+    "ES": 1,
+    "SE": 1,
+    "AZ": 1,
+    "IT": 1
+  },
+  "phd_abroad_us_share_pct": 54.5,
+  "unmapped_foreign_phd": 0,
+  "phd_domestic_universities": 51,
+  "returnee_models": {
+    "international_share": {
+      "coef": 0.2604,
+      "ci": [
+        0.1489,
+        0.3719
+      ],
+      "p": 0.0,
+      "n": 230
+    },
+    "log_mean_fwci": {
+      "coef": 0.0868,
+      "ci": [
+        -0.0656,
+        0.2393
+      ],
+      "p": 0.2642,
+      "n": 234
+    },
+    "degree": {
+      "coef": -0.2922,
+      "ci": [
+        -1.1644,
+        0.58
+      ],
+      "p": 0.5114,
+      "n": 251
+    }
+  },
+  "genealogy": {
+    "links": 125,
+    "links_within_catalogue": 47,
+    "members_with_advisor_in_records": 52,
+    "families": 75,
+    "largest_family": 14,
+    "max_generations": 3,
+    "evidence": {
+      "title": 118,
+      "university+year": 7
+    }
+  }
+}
